@@ -1,15 +1,72 @@
 {
-  "QUOTE": "The path is not for fragile hearts",
-  "ABOUT_ME": "About Me",
-  "CONTACT": "Contact",
-  "WORK": "Work",
-  "PROJECTS": "Projects",
-  "CERTIFICATES": "Certificates",
-  "COMPETITIONS": "Competitions",
-  "LANGUAGE": "Language",
-  "DOWNLOAD_CV": "Download CV",
-  "MY_TECH_STACK": "Technologies I Use",
-  "SEE_PROJECTS": "See projects",
-  "SEE_CERTIFICATES": "See certificates",
-  "SEE_CONTACT": "See contact"
+  "LANGUAGE_LABEL": "Language",
+  "NAV": {
+    "LABEL": "Main navigation",
+    "HOME_LABEL": "tinnlaroli — home",
+    "ABOUT": "About",
+    "PROJECTS": "Projects",
+    "TOOLKIT": "Toolkit",
+    "JOURNEY": "Journey",
+    "CONTACT": "Contact"
+  },
+  "HERO": {
+    "EYEBROW": "Software development student · aspiring developer",
+    "TITLE_START": "Ideas into",
+    "TITLE_END": "software.",
+    "DESCRIPTION": "I'm Martín, a developer in the making who enjoys bringing software, data, and creativity together to solve real problems.",
+    "PROJECTS_CTA": "Explore projects",
+    "ABOUT_CTA": "Get to know me",
+    "NOTE": "Learning, creating, and sharing the process.",
+    "ART_LABEL": "curiosity in motion"
+  },
+  "ABOUT": {
+    "EYEBROW": "A little about me",
+    "TITLE_START": "Curiosity with",
+    "TITLE_END": "purpose.",
+    "LEAD": "I like to understand the problem before writing the first line of code.",
+    "BODY": "I'm studying Software Development and Management Engineering. I've worked on web and data projects, and I enjoy learning by building: testing ideas, collaborating, and turning them into useful tools.",
+    "FOCUS_LABEL": "Areas I'm interested in",
+    "FOCUS_TITLE": "Web development, data, and machine learning."
+  },
+  "PROJECTS": {
+    "EYEBROW": "Selected work",
+    "TITLE_START": "Made to",
+    "TITLE_END": "make a difference.",
+    "INTRO": "A selection of projects where web development, data, and continuous learning meet.",
+    "SMARTUR_CATEGORY": "Digital platform · collaborative project",
+    "SMARTUR_DESCRIPTION": "A platform bringing together a web experience, API services, and machine learning. Its work is organized into modules to build and connect its different parts.",
+    "VIEW_CODE": "Explore on GitHub",
+    "MORE_KICKER": "More experiments and code",
+    "MORE_TITLE": "Always building something new.",
+    "MORE_LINK": "Browse repositories"
+  },
+  "TOOLKIT": {
+    "EYEBROW": "My toolbox",
+    "TITLE_START": "Technology to",
+    "TITLE_END": "make it happen.",
+    "WEB_TITLE": "Web development",
+    "DATA_TITLE": "Data and machine learning",
+    "WORKFLOW_TITLE": "Tools and collaboration"
+  },
+  "JOURNEY": {
+    "EYEBROW": "Learning by doing",
+    "TITLE_START": "Always",
+    "TITLE_END": "growing.",
+    "DESCRIPTION": "My studies bring together software fundamentals, teamwork, and curiosity about new areas of technology.",
+    "STUDIES": "Software Development and Management Engineering",
+    "SCRUM": "Scrum Fundamentals Certified",
+    "CISCO": "Cisco certifications: CCNA ITN, SRWE, and Introduction to IoT",
+    "ENGLISH": "EF SET · English level C2"
+  },
+  "CONTACT": {
+    "EYEBROW": "Let's make something good",
+    "TITLE_START": "Have an idea?",
+    "TITLE_END": "Let's talk.",
+    "DESCRIPTION": "I'm interested in discovering projects, collaborating, and learning from other developers.",
+    "BUTTON": "Find me on GitHub"
+  },
+  "FOOTER": {
+    "COPY": "Designed and built with curiosity · 2026",
+    "BACK_TOP": "Back to top"
+  }
 }

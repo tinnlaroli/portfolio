@@ -1,21 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
 :root {
-    --background-color: #282A36; 
-    --primary-color: #6272A4; 
-    --secondary-color: #44475A;
-    --text-color: #f8f8f2; 
-    --blue-color: #8BE9FD;
-    --green-color: #50fa7b;
-    --orange-color: #FFB86C;
-    --pink-color: #ff79c6;
-    --purple-color: #bd93f9;
-    --red-color: #ff5555;
-    --yellow-color: #f1fa8c;
-    --font-family: 'Red hat display', Courier, monospace;
+  color-scheme: dark;
+  --background-color: #171824;
+  --section-color: #1c1d2b;
+  --surface-color: #222333;
+  --text-color: #f4f3fa;
+  --muted-color: #a7a7b8;
+  --line-color: rgba(255, 255, 255, 0.1);
+  --ink-color: #181923;
+  --accent-lime: #c3ff6d;
+  --accent-violet: #a08bff;
+  --font-family: Inter, "Segoe UI", Arial, sans-serif;
+  --mono-font: "Cascadia Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
 body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: var(--font-family);
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 75% 3%, rgba(160, 139, 255, 0.07), transparent 27rem),
+    var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
 }
+
+button,
+a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--accent-lime); color: var(--ink-color); }

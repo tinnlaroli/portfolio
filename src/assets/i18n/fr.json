@@ -1,15 +1,72 @@
 {
-  "QUOTE": "Le chemin n'est pas pour les cœurs fragiles",
-  "ABOUT_ME": "À propos de moi",
-  "CONTACT": "Contact",
-  "WORK": "Travail",
-  "PROJECTS": "Projets",
-  "CERTIFICATES": "Certificats",
-  "COMPETITIONS": "Compétitions",
-  "LANGUAGE": "Langue",
-  "DOWNLOAD_CV": "Télécharger le CV",
-  "MY_TECH_STACK": "Technologies que j'utilise",
-  "SEE_PROJECTS": "Voir les projets",
-  "SEE_CERTIFICATES": "Voir les certificats",
-  "SEE_CONTACT": "Voir le contact"
+  "LANGUAGE_LABEL": "Langue",
+  "NAV": {
+    "LABEL": "Navigation principale",
+    "HOME_LABEL": "tinnlaroli — accueil",
+    "ABOUT": "À propos",
+    "PROJECTS": "Projets",
+    "TOOLKIT": "Technologies",
+    "JOURNEY": "Parcours",
+    "CONTACT": "Contact"
+  },
+  "HERO": {
+    "EYEBROW": "Étudiant en développement logiciel · développeur en devenir",
+    "TITLE_START": "Des idées au",
+    "TITLE_END": "logiciel.",
+    "DESCRIPTION": "Je suis Martín, un développeur en formation qui aime associer logiciel, données et créativité pour résoudre des problèmes concrets.",
+    "PROJECTS_CTA": "Découvrir les projets",
+    "ABOUT_CTA": "En savoir plus",
+    "NOTE": "Apprendre, créer et partager le parcours.",
+    "ART_LABEL": "la curiosité en mouvement"
+  },
+  "ABOUT": {
+    "EYEBROW": "Quelques mots sur moi",
+    "TITLE_START": "De la curiosité",
+    "TITLE_END": "avec un but.",
+    "LEAD": "J'aime comprendre le problème avant d'écrire la première ligne de code.",
+    "BODY": "J'étudie l'ingénierie en développement et gestion de logiciels. J'ai travaillé sur des projets web et de données, et j'aime apprendre en construisant : tester des idées, collaborer et en faire des outils utiles.",
+    "FOCUS_LABEL": "Mes centres d'intérêt",
+    "FOCUS_TITLE": "Développement web, données et apprentissage automatique."
+  },
+  "PROJECTS": {
+    "EYEBROW": "Projets sélectionnés",
+    "TITLE_START": "Créer pour",
+    "TITLE_END": "résoudre.",
+    "INTRO": "Une sélection de projets à la rencontre du développement web, des données et de l'apprentissage continu.",
+    "SMARTUR_CATEGORY": "Plateforme numérique · projet collaboratif",
+    "SMARTUR_DESCRIPTION": "Une plateforme réunissant une expérience web, des services API et l'apprentissage automatique. Le travail est organisé en modules pour construire et relier ses différentes parties.",
+    "VIEW_CODE": "Découvrir sur GitHub",
+    "MORE_KICKER": "Plus d'expériences et de code",
+    "MORE_TITLE": "Toujours quelque chose de nouveau à construire.",
+    "MORE_LINK": "Voir les dépôts"
+  },
+  "TOOLKIT": {
+    "EYEBROW": "Ma boîte à outils",
+    "TITLE_START": "La technologie pour",
+    "TITLE_END": "passer à l'action.",
+    "WEB_TITLE": "Développement web",
+    "DATA_TITLE": "Données et apprentissage automatique",
+    "WORKFLOW_TITLE": "Outils et collaboration"
+  },
+  "JOURNEY": {
+    "EYEBROW": "Apprendre en pratiquant",
+    "TITLE_START": "En constante",
+    "TITLE_END": "progression.",
+    "DESCRIPTION": "Ma formation associe les fondamentaux du logiciel, le travail d'équipe et la curiosité pour de nouveaux domaines technologiques.",
+    "STUDIES": "Ingénierie en développement et gestion de logiciels",
+    "SCRUM": "Scrum Fundamentals Certified",
+    "CISCO": "Certifications Cisco : CCNA ITN, SRWE et Introduction to IoT",
+    "ENGLISH": "EF SET · niveau d'anglais C2"
+  },
+  "CONTACT": {
+    "EYEBROW": "Créons quelque chose de bien",
+    "TITLE_START": "Une idée en tête ?",
+    "TITLE_END": "Parlons-en.",
+    "DESCRIPTION": "J'aime découvrir des projets, collaborer et apprendre auprès d'autres développeurs.",
+    "BUTTON": "Me retrouver sur GitHub"
+  },
+  "FOOTER": {
+    "COPY": "Conçu et réalisé avec curiosité · 2026",
+    "BACK_TOP": "Retour en haut"
+  }
 }
