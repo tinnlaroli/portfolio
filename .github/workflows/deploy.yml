@@ -1,4 +1,4 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy Astro portfolio to GitHub Pages
 
 on:
   push:
@@ -24,13 +24,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Angular app
+      - name: Build Astro site
         run: npm run build
 
       - name: Configure GitHub Pages
@@ -39,7 +39,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/portfolio-tinn/browser
+          path: dist
 
   deploy:
     environment:
