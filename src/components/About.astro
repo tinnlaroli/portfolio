@@ -1,11 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import { content, site, shared, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = content[lang];
 const a = t.about;
+const g = ui[lang].gaming;
 ---
 <section class="about-section section-pad" id={t.ids.about} aria-labelledby="about-title">
   <div class="wrap about-grid">
@@ -44,6 +46,27 @@ const a = t.about;
             {shared.interests.map((i) => <li>{i}</li>)}
           </ul>
         </div>
+        {site.gaming.length > 0 && (
+          <div class="about-card gaming-card">
+            <h3 class="block-label"><Icon name="gamepad" size={16} />{g.title}</h3>
+            <p class="interests-copy">{g.text}</p>
+            <ul class="gamer-tags" role="list">
+              {site.gaming.map((p) => (
+                <li>
+                  <span class="gamer-platform">{p.platform}</span>
+                  {p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener me" class="gamer-id">{p.id}<Icon name="arrow-up-right" size={14} /><span class="visually-hidden">{t.a11y.newTab}</span></a>
+                  ) : (
+                    <span class="gamer-id">{p.id}</span>
+                  )}
+                  <button type="button" class="gamer-copy" data-copy={p.id} data-copied={`${p.platform}: ${p.id}`} aria-label={`${g.copy} ${p.platform} ${p.id}`}>
+                    <span class="copy-icon"><Icon name="copy" size={14} /></span><span class="check-icon"><Icon name="check" size={14} /></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   </div>

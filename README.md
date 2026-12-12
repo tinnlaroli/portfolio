@@ -37,3 +37,27 @@ Si cambias el retrato o el texto de la tarjeta para redes, regenera los recursos
 ## Despliegue
 
 El workflow de GitHub Actions compila y publica `dist/` en GitHub Pages al actualizar `main`. El dominio personalizado es `tinnlaroli.dev` (`public/CNAME`).
+
+## Blog
+
+Los artículos viven en `src/content/blog/es/` y `src/content/blog/en/` como archivos `.md`. El nombre del archivo es la URL (`mi-post.md` → `/blog/mi-post/`).
+
+```md
+---
+title: Título del artículo
+description: Resumen corto (máx. 200 caracteres), se usa en la lista, SEO y RSS.
+date: 2026-12-12
+tags: [astro, web]
+accent: purple          # pink | purple | cyan | green | orange
+translationKey: mi-post # igual en la versión en inglés para enlazarlas
+draft: false            # true = solo visible en `npm run dev`
+---
+
+Contenido en Markdown. Los `##` y `###` forman el índice lateral.
+```
+
+El sitemap, el RSS (`/blog/rss.xml`, `/en/blog/rss.xml`) y el contador de lectura se generan solos.
+
+## Gaming
+
+Los IDs de juego están en `site.gaming` dentro de `src/i18n/content.ts`. Se muestran en "Sobre mí", el pie, la paleta (Ctrl+K) y el comando `games` de la terminal.

@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { blogPaths, content, shared, site, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const term = ui[lang].terminal;
+
+const data = {
+  lang,
+  strings: term,
+  stack: shared.stack,
+  projects: t.projects.items.map((p) => ({ name: p.name, year: p.year, lead: p.lead, href: p.link.href })),
+  gaming: site.gaming,
+  email: site.email,
+  socials: site.socials,
+  blog: blogPaths[lang],
+  cv: site.cv,
+  ids: t.ids,
+};
+---
+<section class="terminal-section section-pad" aria-labelledby="terminal-title">
+  <div class="wrap terminal-grid">
+    <div class="terminal-copy" data-reveal>
+      <p class="eyebrow"><span class="section-number">✳</span>{term.eyebrow}</p>
+      <h2 id="terminal-title">{term.title} <span class="heading-accent">{term.accent}</span></h2>
+      <p class="section-text">{term.text}</p>
+      <ul class="terminal-hints" role="list">
+        {term.hints.map((cmd) => (
+          <li><button type="button" class="chip" data-term-run={cmd}><span aria-hidden="true">$</span> {cmd}</button></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="terminal" data-terminal data-terminal-data={JSON.stringify(data)} data-reveal style="--d:1">
+      <div class="terminal-bar" aria-hidden="true">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="terminal-title"><Icon name="terminal" size={14} /> tinn@veracruz: ~</span>
+      </div>
+      <div class="terminal-body" data-terminal-body>
+        <div class="terminal-output" data-terminal-output role="log" aria-live="polite" aria-label={term.label}>
+          <p class="t-muted">{term.welcome}</p>
+        </div>
+        <form class="terminal-input" data-terminal-form>
+          <label for="terminal-input" class="t-prompt"><span class="t-user">tinn</span><span class="t-at">@</span><span class="t-host">veracruz</span> <span class="t-path">~</span> $</label>
+          <input
+            id="terminal-input"
+            name="command"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="send"
+            placeholder={term.placeholder}
+            aria-label={term.label}
+          />
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

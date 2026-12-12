@@ -1,6 +1,8 @@
 ---
-import Icon from './Icon.astro';
-import { content, paths, site, type Lang } from '../i18n/content';
+import Logo from './Logo.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { blogPaths, content, paths, site, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,7 +13,8 @@ const socials = [
   { name: 'LinkedIn', icon: 'linkedin', href: site.socials.linkedin },
   { name: 'Instagram', icon: 'instagram', href: site.socials.instagram },
   { name: 'Facebook', icon: 'facebook', href: site.socials.facebook },
-] as const;
+  ...site.gaming.filter((g) => g.href).map((g) => ({ name: g.platform, icon: 'gamepad', href: g.href! })),
+] as { name: string; icon: IconName; href: string }[];
 const year = new Date().getFullYear();
 ---
 <section class="contact-section section-pad" id={t.ids.contact} aria-labelledby="contact-title">
@@ -25,16 +28,21 @@ const year = new Date().getFullYear();
         <p class="contact-text">{c.text}</p>
 
         <div class="contact-actions">
-          <a class="button button-light" href={`mailto:${site.email}`}>
+          <a class="button button-primary" href={`mailto:${site.email}`}>
             <Icon name="mail" size={18} />
             {c.email}
           </a>
-          <button class="button button-outline-light" type="button" data-copy={site.email} data-copied={c.copied}>
+          <button class="button button-ghost" type="button" data-copy={site.email} data-copied={c.copied}>
             <span class="copy-icon"><Icon name="copy" size={18} /></span>
             <span class="check-icon"><Icon name="check" size={18} /></span>
             <span class="copy-email">{site.email}</span>
             <span class="visually-hidden">— {c.copy}</span>
           </button>
+          <a class="button button-ghost" href={site.cv} download>
+            <Icon name="download" size={18} />
+            {ui[lang].hero.cv}
+            <small class="button-meta">{ui[lang].hero.cvMeta}</small>
+          </a>
         </div>
 
         <p class="contact-elsewhere">{c.elsewhere}</p>
@@ -50,7 +58,7 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </div>
-      <div class="contact-signature" aria-hidden="true">ML<span>✳</span></div>
+      <Logo class="contact-signature" size={120} />
     </div>
   </div>
 </section>
@@ -58,15 +66,15 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
-      <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
-      <span class="wordmark-text">martín lara</span>
+      <Logo class="wordmark-symbol" size={34} eager />
+      <span class="wordmark-text">tinnlaroli<span>.dev</span></span>
     </a>
     <nav class="footer-nav" aria-label={lang === 'es' ? 'Navegación del pie de página' : 'Footer navigation'}>
-      {t.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {t.nav.map((item) => <a href={`${paths[lang]}${item.href}`}>{item.label}</a>)}
+      <a href={blogPaths[lang]}>Blog</a>
     </nav>
     <p class="footer-note">© {year} {site.name} · {t.footer.made}</p>
-    <a href="#inicio" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
+    <a href="#contenido" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
   </div>
 </footer>
 
-<div class="toast" role="status" aria-live="polite" data-toast></div>

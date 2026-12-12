@@ -1,0 +1,23 @@
+---
+import { type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = ui[lang].loader;
+---
+<!-- Escena de carga: solo se muestra si el script del <head> añade `intro-on` (primera visita de la sesión). -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-center">
+    <div class="intro-mark">
+      <svg viewBox="0 0 120 120" class="intro-ring"><circle cx="60" cy="60" r="54" /></svg>
+      <Logo class="intro-letter" size={64} eager />
+    </div>
+    <p class="intro-hello">{l.hello}</p>
+    <div class="intro-bars"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="intro-status"><span>{l.loading}</span><span class="intro-count" data-intro-count>0</span></p>
+  </div>
+  <button type="button" class="intro-skip" data-intro-skip tabindex="-1">{l.skip}</button>
+  <div class="intro-curtain"><span></span><span></span><span></span><span></span><span></span></div>
+</div>

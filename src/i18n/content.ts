@@ -6,13 +6,23 @@ export const site = {
   name: 'Martín Lara Olivares',
   handle: 'tinnlaroli',
   email: 'martinlaraolivares@gmail.com',
+  /** CV público (sin datos sensibles). Reemplaza el archivo en public/cv/ para actualizarlo. */
+  cv: '/cv/Martin_Lara_Olivares_CV.pdf',
   socials: {
     github: 'https://github.com/tinnlaroli',
     linkedin: 'https://www.linkedin.com/in/martinlaraolivares',
     instagram: 'https://www.instagram.com/tinnlaroli',
     facebook: 'https://www.facebook.com/tinnlaroli',
   },
+  /** Perfiles de juego. Añade `steam` o `epic` cuando tengas el ID: se muestran solos. */
+  gaming: [
+    { platform: 'Xbox', id: 'tinn505', href: 'https://play.xbox.com/user/tinn505' },
+    // { platform: 'Steam', id: 'TU_ID', href: 'https://steamcommunity.com/id/TU_ID' },
+    // { platform: 'Epic Games', id: 'TU_USUARIO', href: '' },
+  ] as { platform: string; id: string; href?: string }[],
 };
+
+export const blogPaths: Record<Lang, string> = { es: '/blog/', en: '/en/blog/' };
 
 export const paths: Record<Lang, string> = { es: '/', en: '/en/' };
 export const locales: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
@@ -76,9 +86,9 @@ export const content = {
     hero: {
       status: 'Abierto a colaborar',
       location: 'Córdoba, Veracruz · MX',
-      titleA: 'Tecnología',
-      titleB: 'que conecta',
-      titleC: 'personas e ideas.',
+      titleA: 'Código',
+      titleB: 'que deja huella',
+      titleC: 'en personas, comunidades y sectores.',
       lede:
         'Soy Martín Lara, desarrollador de software y estudiante de Ingeniería en Desarrollo y Gestión de Software. Convierto retos reales en productos digitales útiles, especialmente cuando la tecnología puede impulsar a las comunidades.',
       primary: 'Ver proyectos',
@@ -286,9 +296,9 @@ export const content = {
     hero: {
       status: 'Open to collaborate',
       location: 'Córdoba, Veracruz · MX',
-      titleA: 'Technology',
-      titleB: 'that connects',
-      titleC: 'people & ideas.',
+      titleA: 'Code that',
+      titleB: 'leaves a mark',
+      titleC: 'on people, communities and industries.',
       lede:
         "I'm Martín Lara, a software developer and Software Development & Management Engineering student. I turn real challenges into useful digital products, especially when technology can help local communities.",
       primary: 'Explore projects',

@@ -1,15 +1,31 @@
 import type { APIRoute } from 'astro';
-import { languages, paths, locales, site } from '../i18n/content';
+import { blogPaths, languages, locales, paths, site, type Lang } from '../i18n/content';
+import { getPosts, getTranslation, postLang, postUrl } from '../lib/blog';
 
-export const GET: APIRoute = () => {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const alternates = languages
-    .map((l) => `    <xhtml:link rel="alternate" hreflang="${locales[l]}" href="${site.url}${paths[l]}"/>`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/"/>`)
-    .join('\n');
-  const urls = languages
-    .map((l) => `  <url>\n    <loc>${site.url}${paths[l]}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`)
-    .join('\n');
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+type Entry = { loc: string; lastmod: Date; alternates: Partial<Record<Lang, string>> };
+
+const xmlEntry = ({ loc, lastmod, alternates }: Entry) => {
+  const links = languages
+    .filter((l) => alternates[l])
+    .map((l) => `    <xhtml:link rel="alternate" hreflang="${locales[l]}" href="${site.url}${alternates[l]}"/>`);
+  if (alternates.es) links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}${alternates.es}"/>`);
+  return `  <url>\n    <loc>${site.url}${loc}</loc>\n    <lastmod>${lastmod.toISOString().slice(0, 10)}</lastmod>\n${links.join('\n')}\n  </url>`;
+};
+
+export const GET: APIRoute = async () => {
+  const now = new Date();
+  const entries: Entry[] = [
+    ...languages.map((l) => ({ loc: paths[l], lastmod: now, alternates: paths })),
+    ...languages.map((l) => ({ loc: blogPaths[l], lastmod: now, alternates: blogPaths })),
+  ];
+  for (const lang of languages) {
+    for (const post of await getPosts(lang)) {
+      const translation = await getTranslation(post);
+      const alternates: Partial<Record<Lang, string>> = { [postLang(post)]: postUrl(post) };
+      if (translation) alternates[postLang(translation)] = postUrl(translation);
+      entries.push({ loc: postUrl(post), lastmod: post.data.updated ?? post.data.date, alternates });
+    }
+  }
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.map(xmlEntry).join('\n')}\n</urlset>\n`;
   return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 };

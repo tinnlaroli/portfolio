@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../Header.astro';
+import Contact from '../Contact.astro';
+import Icon from '../Icon.astro';
+import { blogPaths, locales, site, type Lang } from '../../i18n/content';
+import { ui } from '../../i18n/ui';
+import { formatDate, getPosts, postUrl, readingTime, tagSlug } from '../../lib/blog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const b = ui[lang].blog;
+const posts = await getPosts(lang);
+const topics = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, z) => a.localeCompare(z, lang));
+
+const schema = {
+  '@type': 'Blog',
+  '@id': `${site.url}${blogPaths[lang]}#blog`,
+  url: `${site.url}${blogPaths[lang]}`,
+  name: b.metaTitle,
+  description: b.metaDescription,
+  inLanguage: locales[lang],
+  author: { '@id': `${site.url}/#person` },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `${site.url}${postUrl(p)}`,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+---
+<BaseLayout lang={lang} title={b.metaTitle} description={b.metaDescription} alternates={blogPaths} ogType="website" schema={schema}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={b.metaTitle} href={`${blogPaths[lang]}rss.xml`} />
+  <Header lang={lang} page="blog" />
+  <main id="contenido" tabindex="-1" class="blog-main">
+    <section class="blog-hero wrap" aria-labelledby="blog-title">
+      <div class="blog-hero-panel" data-spotlight>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="blog-hero-copy">
+          <p class="eyebrow anim-in" style="--i:0"><span class="section-number">{b.title}</span>{b.eyebrow}</p>
+          <h1 id="blog-title" class="anim-in" style="--i:1">{b.heading} <span class="heading-accent">{b.accent}</span></h1>
+          <p class="blog-intro anim-in" style="--i:2">{b.intro}</p>
+          <dl class="blog-stats anim-in" style="--i:3">
+            <div><dt>{b.posts}</dt><dd data-count={posts.length}>{posts.length}</dd></div>
+            <div><dt>{b.topics}</dt><dd data-count={topics.length}>{topics.length}</dd></div>
+            <div class="blog-rss"><a href={`${blogPaths[lang]}rss.xml`}><Icon name="rss" size={16} />{b.rss}</a></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap blog-browser" aria-label={b.posts} data-blog-browser>
+      <div class="blog-toolbar">
+        <label class="blog-search">
+          <span class="visually-hidden">{b.search}</span>
+          <Icon name="search" size={18} />
+          <input type="search" placeholder={b.searchPlaceholder} data-blog-search autocomplete="off" aria-keyshortcuts="/" />
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        {topics.length > 0 && (
+          <div class="blog-topics" role="group" aria-label={b.topics}>
+            <button type="button" class="chip is-active" data-topic="" aria-pressed="true">{b.all}</button>
+            {topics.map((topic) => (
+              <button type="button" class="chip" data-topic={tagSlug(topic)} aria-pressed="false">{topic}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {posts.length === 0 ? (
+        <p class="blog-empty">{b.empty}</p>
+      ) : (
+        <ol class="post-list" role="list">
+          {posts.map((post, i) => (
+            <li
+              class="post-card"
+              data-reveal
+              style={`--d:${Math.min(i, 4)}; --accent: var(--${post.data.accent})`}
+              data-post
+              data-topics={post.data.tags.map(tagSlug).join(' ')}
+              data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
+            >
+              <a href={postUrl(post)} class="post-card-link" data-spotlight>
+                <span class="post-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div class="post-card-body">
+                  <p class="post-meta">
+                    {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+                  </p>
+                  <h2>{post.data.title}</h2>
+                  <p class="post-excerpt">{post.data.description}</p>
+                  <p class="post-footer">
+                    <span class="post-read">{b.read}<Icon name="arrow-right" size={16} /></span>
+                    <span class="post-time"><Icon name="clock" size={14} />{readingTime(post.body)} {b.minRead}</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="blog-empty" data-blog-noresults hidden>{b.noResults}</p>
+    </section>
+
+    <Contact lang={lang} />
+  </main>
+</BaseLayout>

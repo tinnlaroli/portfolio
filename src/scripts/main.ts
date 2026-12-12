@@ -1,42 +1,15 @@
-const root = document.documentElement;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const $ = <T extends Element = HTMLElement>(sel: string, ctx: ParentNode = document) => ctx.querySelector<T>(sel);
-const $$ = <T extends Element = HTMLElement>(sel: string, ctx: ParentNode = document) => [...ctx.querySelectorAll<T>(sel)];
+import { $, $$, copyText, reducedMotion, root, toast } from './dom';
+import { initTheme } from './theme';
+import { initHero, initIntro } from './hero';
+import { initTerminal } from './terminal';
+import { initPalette } from './palette';
+import { initBlog } from './blog';
+import { initKonami } from './effects';
 
-/* ---------- Theme ---------- */
-const themeButton = $<HTMLButtonElement>('[data-theme-toggle]');
-const syncThemeButton = () => {
-  if (!themeButton) return;
-  const dark = root.dataset.theme === 'dark';
-  themeButton.setAttribute('aria-label', (dark ? themeButton.dataset.labelLight : themeButton.dataset.labelDark) ?? '');
-  themeButton.setAttribute('aria-pressed', String(dark));
-};
-syncThemeButton();
+initIntro();
+initTheme();
 
-themeButton?.addEventListener('click', (event) => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  const apply = () => {
-    root.dataset.theme = next;
-    try { localStorage.setItem('portfolio-theme', next); } catch { /* storage unavailable */ }
-    syncThemeButton();
-  };
-  if (!document.startViewTransition || reducedMotion.matches) return apply();
-  const { clientX: x, clientY: y } = event;
-  root.style.setProperty('--vt-x', `${x || innerWidth - 60}px`);
-  root.style.setProperty('--vt-y', `${y || 40}px`);
-  document.startViewTransition(apply);
-});
-
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  let stored: string | null = null;
-  try { stored = localStorage.getItem('portfolio-theme'); } catch { /* noop */ }
-  if (!stored) {
-    root.dataset.theme = e.matches ? 'dark' : 'light';
-    syncThemeButton();
-  }
-});
-
-/* ---------- Header state ---------- */
+/* ---------- Header ---------- */
 const header = $('[data-header]');
 let ticking = false;
 const onScroll = () => {
@@ -50,7 +23,7 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Menú móvil ---------- */
 const menuButton = $<HTMLButtonElement>('[data-menu-toggle]');
 const nav = $('[data-nav]');
 const setMenu = (open: boolean, focusButton = false) => {
@@ -74,15 +47,6 @@ document.addEventListener('click', (e) => {
 });
 matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
-/* ---------- Language switch keeps the current section ---------- */
-$$<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
-  link.addEventListener('click', () => {
-    const map = JSON.parse(link.dataset.hashMap || '{}') as Record<string, string>;
-    const hash = (location.hash || `#${activeSection ?? ''}`).slice(1);
-    if (map[hash]) link.hash = map[hash];
-  });
-});
-
 /* ---------- Scrollspy ---------- */
 let activeSection: string | null = null;
 const navLinks = $$<HTMLAnchorElement>('[data-nav-link]');
@@ -98,53 +62,59 @@ const setActive = (id: string | null) => {
     else a.removeAttribute('aria-current');
   });
 };
-// La última sección puede no alcanzar el centro de la pantalla: se activa al llegar al final.
-addEventListener('scroll', () => {
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) setActive(spyTargets.at(-1)?.id ?? null);
-  else if (scrollY < innerHeight * 0.5) setActive(null);
-}, { passive: true });
-if ('IntersectionObserver' in window && spyTargets.length) {
+if (spyTargets.length) {
+  addEventListener('scroll', () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) setActive(spyTargets.at(-1)?.id ?? null);
+    else if (scrollY < innerHeight * 0.5) setActive(null);
+  }, { passive: true });
   const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    },
+    (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
     { rootMargin: '-45% 0px -50% 0px' },
   );
   spyTargets.forEach((el) => spy.observe(el));
 }
 
-/* ---------- Count-up numbers ---------- */
-const formatter = (decimals: number) =>
-  new Intl.NumberFormat(root.lang === 'en' ? 'en-US' : 'es-MX', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
+/* ---------- El cambio de idioma conserva la sección ---------- */
+$$<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (!link.dataset.hashMap) return;
+    const map = JSON.parse(link.dataset.hashMap) as Record<string, string>;
+    const hash = (location.hash || `#${activeSection ?? ''}`).slice(1);
+    if (map[hash]) link.hash = map[hash];
   });
+});
+
+/* ---------- Contadores ---------- */
 const countUp = (el: HTMLElement) => {
   const target = Number(el.dataset.count);
   if (!Number.isFinite(target) || reducedMotion.matches) return;
   const decimals = Number(el.dataset.decimals || 0);
   const suffix = el.dataset.suffix ?? '';
-  const fmt = formatter(decimals);
+  const fmt = new Intl.NumberFormat('en-US', { // igual que el texto final (9.74, 1,121)
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
   const final = el.textContent;
-  const duration = 1400;
   const start = performance.now();
   el.style.minWidth = `${el.offsetWidth}px`;
   const step = (now: number) => {
     // rAF puede entregar un timestamp anterior a `start`: se acota a [0, 1].
-    const p = Math.min(Math.max((now - start) / duration, 0), 1);
-    const eased = 1 - Math.pow(1 - p, 4);
-    el.textContent = fmt.format(target * eased) + suffix;
+    const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+    el.textContent = fmt.format(target * (1 - Math.pow(1 - p, 4))) + suffix;
     if (p < 1) requestAnimationFrame(step);
     else el.textContent = final;
   };
   requestAnimationFrame(step);
 };
 
-/* ---------- Reveal on scroll ---------- */
-const revealEls = $$('[data-reveal]');
-const counters = $$('[data-count]');
+/* ---------- Aparición al hacer scroll ---------- */
+// Listas que aparecen en cascada: cada hijo recibe su retraso.
+const staggerEls = $$('.tag-row, .project-stats, .skill-cloud, .terminal-hints, .contact-socials, .gamer-tags, .blog-topics, .article-tags');
+staggerEls.forEach((list) => {
+  list.setAttribute('data-stagger', '');
+  Array.from(list.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
+});
+const revealEls = [...$$('[data-reveal]'), ...staggerEls];
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries, obs) => {
@@ -157,10 +127,10 @@ if ('IntersectionObserver' in window) {
         obs.unobserve(el);
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
   );
   revealEls.forEach((el) => io.observe(el));
-  counters.filter((c) => !c.closest('[data-reveal]')).forEach((el) => io.observe(el));
+  $$('[data-count]').filter((c) => !c.closest('[data-reveal]')).forEach((el) => io.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
@@ -180,37 +150,21 @@ $$<HTMLButtonElement>('[data-lightbox]').forEach((btn) => {
     dialog.showModal();
   });
 });
-dialog?.addEventListener('click', (e) => {
-  if (e.target === dialog) dialog.close();
-});
+dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 dialog?.addEventListener('close', () => lastTrigger?.focus());
 
-/* ---------- Copy email ---------- */
-const toast = $('[data-toast]');
-let toastTimer: number | undefined;
-const showToast = (msg: string) => {
-  if (!toast) return;
-  toast.textContent = msg;
-  toast.classList.add('is-visible');
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
-};
+/* ---------- Copiar al portapapeles ---------- */
 $$<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', async () => {
-    const value = btn.dataset.copy ?? '';
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const range = document.createRange();
-      const target = $('.copy-email', btn);
-      if (!target) return;
-      range.selectNodeContents(target);
-      getSelection()?.removeAllRanges();
-      getSelection()?.addRange(range);
-      document.execCommand('copy');
-    }
+    if (!(await copyText(btn.dataset.copy ?? ''))) return;
     btn.classList.add('is-copied');
-    showToast(btn.dataset.copied ?? '');
+    toast(btn.dataset.copied ?? '');
     setTimeout(() => btn.classList.remove('is-copied'), 2600);
   });
 });
+
+initHero();
+initTerminal();
+initPalette();
+initBlog();
+initKonami();

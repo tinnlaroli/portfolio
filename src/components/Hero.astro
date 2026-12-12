@@ -3,68 +3,104 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import portrait from '../assets/images/martin-lara-portrait.jpg';
 import { content, site, shared, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = content[lang];
 const h = t.hero;
+const u = ui[lang].hero;
+const orbit = ['Python', 'Flutter', 'React', 'FastAPI', 'Docker', 'Astro'];
 ---
-<section class="hero wrap" id="inicio" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="hero-status anim-in" style="--i:0">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>{h.status}</span>
-      <span class="status-sep" aria-hidden="true"></span>
-      <span class="status-location">{h.location}</span>
-    </p>
-
-    <h1 id="hero-title" class="hero-title">
-      <span class="line anim-in" style="--i:1">{h.titleA}</span>{" "}
-      <span class="line anim-in" style="--i:2"><em>{h.titleB}</em><svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c50-8 104-11 160-9 46 2 90 6 134 3" /></svg></span>{" "}
-      <span class="line anim-in" style="--i:3">{h.titleC}</span>
-    </h1>
-
-    <p class="hero-lede anim-in" style="--i:4">{h.lede}</p>
-
-    <div class="hero-actions anim-in" style="--i:5">
-      <a class="button button-primary" href={`#${t.ids.projects}`}>
-        {h.primary}
-        <Icon name="arrow-down" size={18} />
-      </a>
-      <a class="button button-ghost" href={`#${t.ids.contact}`}>
-        {h.secondary}
-        <Icon name="arrow-up-right" size={18} />
-      </a>
-      <ul class="hero-social" role="list">
-        <li><a class="icon-button" href={site.socials.github} target="_blank" rel="noopener me" aria-label={`GitHub ${t.a11y.newTab}`}><Icon name="github" /></a></li>
-        <li><a class="icon-button" href={site.socials.linkedin} target="_blank" rel="noopener me" aria-label={`LinkedIn ${t.a11y.newTab}`}><Icon name="linkedin" /></a></li>
-      </ul>
-    </div>
-
-    <ul class="hero-focus anim-in" style="--i:6" role="list">
-      {h.focus.map((f) => <li>{f}</li>)}
-    </ul>
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+  <div class="hero-stage" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-aurora"><span></span><span></span><span></span></div>
+    <div class="hero-spotlight"></div>
   </div>
 
-  <div class="hero-portrait anim-in" style="--i:2">
-    <div class="portrait-halo" aria-hidden="true"></div>
-    <div class="portrait-frame">
-      <Picture
-        src={portrait}
-        alt={h.portraitAlt}
-        formats={['avif', 'webp']}
-        widths={[320, 480, 680]}
-        sizes="(max-width: 680px) 280px, 360px"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hero-status anim-in" style="--i:0">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{h.status}</span>
+        <span class="status-sep" aria-hidden="true"></span>
+        <span class="status-location">{h.location}</span>
+      </p>
+
+      <h1 id="hero-title" class="hero-title">
+        <span class="visually-hidden">{h.titleA} {h.titleB} {h.titleC}</span>
+        <span aria-hidden="true">
+          <span class="line anim-in" style="--i:1">{h.titleA}</span>
+          <span class="line anim-in" style="--i:2"><em>{h.titleB}</em><svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14c50-8 104-11 160-9 46 2 90 6 134 3" /></svg></span>
+          <span class="line anim-in rotator-line" style="--i:3">
+            <span class="rotator" data-rotator>
+              {u.rotating.map((word, i) => <span class:list={['rotator-word', { 'is-active': i === 0 }]}>{word}<i>.</i></span>)}
+            </span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero-lede anim-in" style="--i:4">{h.lede}</p>
+
+      <div class="hero-actions anim-in" style="--i:5">
+        <a class="button button-primary" href={`#${t.ids.projects}`} data-magnetic>
+          {h.primary}
+          <Icon name="arrow-down" size={18} />
+        </a>
+        <a class="button button-ghost" href={`#${t.ids.contact}`} data-magnetic>
+          {h.secondary}
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+        <a class="button button-ghost button-cv" href={site.cv} download data-magnetic>
+          <Icon name="download" size={18} />
+          {u.cv}
+        </a>
+        <ul class="hero-social" role="list">
+          <li><a class="icon-button" href={site.socials.github} target="_blank" rel="noopener me" aria-label={`GitHub ${t.a11y.newTab}`}><Icon name="github" /></a></li>
+          <li><a class="icon-button" href={site.socials.linkedin} target="_blank" rel="noopener me" aria-label={`LinkedIn ${t.a11y.newTab}`}><Icon name="linkedin" /></a></li>
+        </ul>
+      </div>
+
+      <p class="hero-shortcut anim-in" style="--i:6">
+        {u.shortcut} <button type="button" class="kbd-inline" data-palette-open><kbd data-mod-key>Ctrl</kbd><kbd>K</kbd></button> {u.shortcutAfter}
+      </p>
     </div>
-    <div class="portrait-note note-top" aria-hidden="true"><span class="note-star">✳</span>{h.noteTop}</div>
-    <div class="portrait-note note-bottom" aria-hidden="true"><span class="note-mini">Veracruz, MX</span><Icon name="arrow-up-right" size={16} /></div>
+
+    <div class="hero-visual anim-in" style="--i:2" data-tilt>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-ring">
+          {orbit.map((tech, i) => (
+            <span class="orbit-item" style={`--a:${(360 / orbit.length) * i}deg`}><span>{tech}</span></span>
+          ))}
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <Picture
+          src={portrait}
+          alt={h.portraitAlt}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 680]}
+          sizes="(max-width: 760px) 260px, 340px"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="portrait-shine" aria-hidden="true"></div>
+      </div>
+      <div class="float-badge badge-award" aria-hidden="true">
+        <span class="badge-icon">✦</span>
+        <span><b>MILSET</b><small>{u.badgeAward}</small></span>
+      </div>
+      <div class="float-badge badge-stat" aria-hidden="true">
+        <span class="badge-number">3</span>
+        <small>{u.badgeYears}</small>
+      </div>
+      <div class="float-badge badge-note" aria-hidden="true"><span class="note-star">✳</span>{h.noteTop}</div>
+    </div>
   </div>
 
-  <a class="hero-scroll" href={`#${t.ids.projects}`} aria-hidden="true" tabindex="-1"><span class="scroll-line"></span>{h.scroll}</a>
+  <a class="hero-scroll" href={`#${t.ids.projects}`} aria-hidden="true" tabindex="-1"><span class="scroll-mouse"></span>{h.scroll}</a>
 </section>
 
 <div class="color-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
