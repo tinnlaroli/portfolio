@@ -1,0 +1,66 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import expoEstatal from '../assets/images/welltur-expociencias-estatal-2026.jpeg';
+import expoNacional from '../assets/images/expociencias-nacional-2026.jpeg';
+import githubTalk from '../assets/images/github-presentacion.jpeg';
+import { content, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const f = t.field;
+
+const sources = [expoEstatal, expoNacional, githubTalk];
+const photos = await Promise.all(
+  f.items.map(async (item, i) => ({
+    ...item,
+    src: sources[i],
+    full: await getImage({ src: sources[i], width: 1600, format: 'webp', quality: 82 }),
+  })),
+);
+---
+<section class="field-section section-pad" id={t.ids.field} aria-labelledby="field-title">
+  <div class="wrap">
+    <SectionHeading id="field-title" number="03" eyebrow={f.eyebrow} title={f.title} accent={f.accent} text={f.text} />
+    <ul class="field-gallery" role="list">
+      {photos.map((photo, i) => (
+        <li class:list={['field-card', { 'field-card-wide': i === 0 }]} data-reveal style={`--d:${i}`}>
+          <button
+            type="button"
+            class="field-trigger"
+            data-lightbox={photo.full.src}
+            data-alt={photo.alt}
+            data-caption={photo.caption}
+            aria-label={`${t.a11y.enlarge}: ${photo.caption}`}
+          >
+            <Picture
+              src={photo.src}
+              alt={photo.alt}
+              formats={['avif', 'webp']}
+              widths={i === 0 ? [480, 800, 1200] : [400, 640, 900]}
+              sizes={i === 0 ? '(max-width: 680px) 100vw, 640px' : '(max-width: 680px) 100vw, 520px'}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="field-caption">
+              <span>{photo.caption}</span>
+              <span class="field-expand"><Icon name="expand" size={16} /></span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label={f.eyebrow}>
+    <form method="dialog" class="lightbox-close-form">
+      <button class="icon-button lightbox-close" aria-label={t.a11y.close}><Icon name="close" /></button>
+    </form>
+    <figure>
+      <img alt="" data-lightbox-img decoding="async" />
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+  </dialog>
+</section>

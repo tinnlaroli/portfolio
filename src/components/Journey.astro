@@ -1,0 +1,31 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { content, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const j = t.journey;
+const pins = ['pink', 'purple', 'cyan', 'orange'];
+---
+<section class="journey-section section-pad" id={t.ids.journey} aria-labelledby="journey-title">
+  <div class="wrap journey-grid">
+    <SectionHeading class="journey-heading" id="journey-title" number="05" eyebrow={j.eyebrow} title={j.title} accent={j.accent} text={j.text} />
+    <ol class="timeline" role="list">
+      {j.items.map((item, i) => (
+        <li class="timeline-item" data-reveal style={`--d:${i}; --pin: var(--${pins[i % pins.length]})`}>
+          <span class="timeline-pin" aria-hidden="true"></span>
+          <p class="timeline-year">
+            {item.period}
+            {'current' in item && item.current && <span class="timeline-now">{j.now}</span>}
+          </p>
+          <div class="timeline-body">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            {'tags' in item && item.tags && <p class="timeline-tags">{item.tags}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

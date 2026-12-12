@@ -1,7 +1,30 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://tinnlaroli.dev',
   output: 'static',
-  build: { assets: '_astro' },
+  trailingSlash: 'ignore',
+  build: { assets: '_astro', inlineStylesheets: 'auto' },
+  prefetch: { prefetchAll: true },
+  image: { responsiveStyles: false },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Nunito Sans',
+      cssVariable: '--font-body',
+      weights: ['400 900'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'DM Serif Display',
+      cssVariable: '--font-display',
+      weights: [400],
+      styles: ['normal', 'italic'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+  ],
 });

@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { content, paths, site, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const c = t.contact;
+const socials = [
+  { name: 'GitHub', icon: 'github', href: site.socials.github },
+  { name: 'LinkedIn', icon: 'linkedin', href: site.socials.linkedin },
+  { name: 'Instagram', icon: 'instagram', href: site.socials.instagram },
+  { name: 'Facebook', icon: 'facebook', href: site.socials.facebook },
+] as const;
+const year = new Date().getFullYear();
+---
+<section class="contact-section section-pad" id={t.ids.contact} aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card" data-reveal>
+      <div class="contact-orbit orbit-one" aria-hidden="true"></div>
+      <div class="contact-orbit orbit-two" aria-hidden="true"></div>
+      <div class="contact-content">
+        <p class="eyebrow"><span class="section-number">06</span>{c.eyebrow}</p>
+        <h2 id="contact-title">{c.title} <span class="contact-accent">{c.accent}</span></h2>
+        <p class="contact-text">{c.text}</p>
+
+        <div class="contact-actions">
+          <a class="button button-light" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={18} />
+            {c.email}
+          </a>
+          <button class="button button-outline-light" type="button" data-copy={site.email} data-copied={c.copied}>
+            <span class="copy-icon"><Icon name="copy" size={18} /></span>
+            <span class="check-icon"><Icon name="check" size={18} /></span>
+            <span class="copy-email">{site.email}</span>
+            <span class="visually-hidden">— {c.copy}</span>
+          </button>
+        </div>
+
+        <p class="contact-elsewhere">{c.elsewhere}</p>
+        <ul class="contact-socials" role="list">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener me">
+                <Icon name={s.icon} size={18} />
+                <span>{s.name}</span>
+                <span class="visually-hidden">{t.a11y.newTab}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="contact-signature" aria-hidden="true">ML<span>✳</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
+      <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
+      <span class="wordmark-text">martín lara</span>
+    </a>
+    <nav class="footer-nav" aria-label={lang === 'es' ? 'Navegación del pie de página' : 'Footer navigation'}>
+      {t.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <p class="footer-note">© {year} {site.name} · {t.footer.made}</p>
+    <a href="#inicio" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>

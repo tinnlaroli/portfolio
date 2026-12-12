@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { content, languages, paths, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const other = languages.find((l) => l !== lang)!;
+const hashMap = Object.fromEntries(
+  Object.keys(t.ids).map((k) => [t.ids[k as keyof typeof t.ids], content[other].ids[k as keyof typeof t.ids]]),
+);
+---
+<a class="skip-link" href="#contenido">{t.a11y.skip}</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
+      <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
+      <span class="wordmark-text">martín lara</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" data-nav aria-label={t.a11y.nav}>
+      <ul>
+        {t.nav.map((item) => (
+          <li><a href={item.href} data-nav-link>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="nav-cta button button-primary button-sm" href={`#${t.ids.contact}`}>
+        {t.hero.secondary}
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="language-switch" role="group" aria-label={t.a11y.language}>
+        {languages.map((l) =>
+          l === lang ? (
+            <span class="is-active" aria-current="page">{l.toUpperCase()}</span>
+          ) : (
+            <a href={paths[l]} hreflang={l} lang={l} aria-label={t.a11y.switchTo} data-lang-link data-hash-map={JSON.stringify(hashMap)}>
+              {l.toUpperCase()}
+            </a>
+          ),
+        )}
+      </div>
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-label-dark={t.a11y.themeDark}
+        data-label-light={t.a11y.themeLight}
+        aria-label={t.a11y.themeDark}
+      >
+        <Icon name="sun" class="sun-icon" />
+        <Icon name="moon" class="moon-icon" />
+      </button>
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="main-nav"
+        aria-expanded="false"
+        data-label-open={t.a11y.menuOpen}
+        data-label-close={t.a11y.menuClose}
+        aria-label={t.a11y.menuOpen}
+      >
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>

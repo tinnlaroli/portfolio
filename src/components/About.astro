@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { content, site, shared, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const a = t.about;
+---
+<section class="about-section section-pad" id={t.ids.about} aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-heading" data-reveal>
+      <p class="eyebrow"><span class="section-number">04</span>{a.eyebrow}</p>
+      <h2 id="about-title">{a.title} <span class="heading-accent">{a.accent}</span></h2>
+      <a class="button button-ghost" href={site.socials.linkedin} target="_blank" rel="noopener me">
+        <Icon name="linkedin" size={16} />
+        {a.cta}
+        <span class="visually-hidden">{t.a11y.newTab}</span>
+      </a>
+    </div>
+
+    <div class="about-body">
+      <p class="about-lead" data-reveal>{a.lead}</p>
+      <p class="about-text" data-reveal>{a.body}</p>
+
+      <div class="about-block" data-reveal>
+        <h3 class="block-label">{a.skillsLabel}</h3>
+        <ul class="skill-cloud" role="list">
+          {shared.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+
+      <div class="about-cards" data-reveal>
+        <div class="about-card">
+          <h3 class="block-label">{a.languagesLabel}</h3>
+          <ul class="language-list" role="list">
+            {a.languages.map((l) => <li><span>{l.name}</span><b>{l.level}</b></li>)}
+          </ul>
+        </div>
+        <div class="about-card">
+          <h3 class="block-label">{a.interestsLabel}</h3>
+          <p class="interests-copy">{a.interests}</p>
+          <ul class="interest-tags" role="list">
+            {shared.interests.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers-band" aria-label={a.eyebrow}>
+  <dl class="wrap numbers-grid">
+    {t.numbers.map((n, i) => (
+      <div data-reveal style={`--d:${i}`}>
+        <dt>{n.label}</dt>
+        <dd data-count={'count' in n ? n.count : undefined} data-decimals={'decimals' in n ? n.decimals : undefined}>{n.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
