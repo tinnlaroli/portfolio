@@ -1,59 +1,91 @@
 ---
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { content, languages, paths, type Lang } from '../i18n/content';
+import { blogPaths, content, languages, paths, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** Página actual: en "home" los enlaces son anclas; en otras apuntan a la portada. */
+  page?: 'home' | 'blog';
+  /** Ruta equivalente en el otro idioma (para páginas del blog). */
+  altPath?: string;
+}
+const { lang, page = 'home', altPath } = Astro.props;
 const t = content[lang];
+const u = ui[lang];
 const other = languages.find((l) => l !== lang)!;
+const isHome = page === 'home';
 const hashMap = Object.fromEntries(
   Object.keys(t.ids).map((k) => [t.ids[k as keyof typeof t.ids], content[other].ids[k as keyof typeof t.ids]]),
 );
+const href = (hash: string) => (isHome ? hash : `${paths[lang]}${hash}`);
+const otherHref = altPath ?? (page === 'blog' ? blogPaths[other] : paths[other]);
 ---
 <a class="skip-link" href="#contenido">{t.a11y.skip}</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
-      <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
-      <span class="wordmark-text">martín lara</span>
+      <Logo class="wordmark-symbol" size={34} eager />
+      <span class="wordmark-text">tinnlaroli<span>.dev</span></span>
     </a>
 
     <nav class="main-nav" id="main-nav" data-nav aria-label={t.a11y.nav}>
       <ul>
         {t.nav.map((item) => (
-          <li><a href={item.href} data-nav-link>{item.label}</a></li>
+          <li><a href={href(item.href)} data-nav-link={isHome ? '' : undefined}>{item.label}</a></li>
         ))}
+        <li>
+          <a href={blogPaths[lang]} class:list={{ 'is-active': page === 'blog' }} aria-current={page === 'blog' ? 'page' : undefined}>
+            {u.blogNav}
+          </a>
+        </li>
       </ul>
-      <a class="nav-cta button button-primary button-sm" href={`#${t.ids.contact}`}>
+      <a class="nav-cta button button-primary button-sm" href={href(`#${t.ids.contact}`)}>
         {t.hero.secondary}
         <Icon name="arrow-up-right" size={16} />
       </a>
     </nav>
 
     <div class="header-tools">
+      <button class="kbd-trigger" type="button" data-palette-open aria-label={u.palette.label} aria-keyshortcuts="Control+K Meta+K">
+        <Icon name="search" size={16} />
+        <kbd data-mod-key>Ctrl</kbd><kbd>K</kbd>
+      </button>
+
       <div class="language-switch" role="group" aria-label={t.a11y.language}>
         {languages.map((l) =>
           l === lang ? (
             <span class="is-active" aria-current="page">{l.toUpperCase()}</span>
           ) : (
-            <a href={paths[l]} hreflang={l} lang={l} aria-label={t.a11y.switchTo} data-lang-link data-hash-map={JSON.stringify(hashMap)}>
+            <a href={otherHref} hreflang={l} lang={l} aria-label={t.a11y.switchTo} data-lang-link data-hash-map={isHome ? JSON.stringify(hashMap) : undefined}>
               {l.toUpperCase()}
             </a>
           ),
         )}
       </div>
-      <button
-        class="icon-button theme-toggle"
-        type="button"
-        data-theme-toggle
-        data-label-dark={t.a11y.themeDark}
-        data-label-light={t.a11y.themeLight}
-        aria-label={t.a11y.themeDark}
-      >
-        <Icon name="sun" class="sun-icon" />
-        <Icon name="moon" class="moon-icon" />
-      </button>
+
+      <div class="theme-picker" data-theme-picker>
+        <button
+          class="icon-button theme-toggle"
+          type="button"
+          data-theme-button
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="theme-menu"
+          aria-label={u.theme.label}
+        >
+          <Icon name="sun" class="sun-icon" />
+          <Icon name="moon" class="moon-icon" />
+        </button>
+        <div class="theme-menu" id="theme-menu" role="radiogroup" aria-label={u.theme.label} hidden>
+          <button type="button" role="radio" data-theme-choice="light" aria-checked="false"><Icon name="sun" size={16} />{u.theme.light}</button>
+          <button type="button" role="radio" data-theme-choice="dark" aria-checked="false"><Icon name="moon" size={16} />{u.theme.dark}</button>
+          <button type="button" role="radio" data-theme-choice="system" aria-checked="false"><Icon name="monitor" size={16} />{u.theme.system}</button>
+        </div>
+      </div>
+
       <button
         class="icon-button menu-toggle"
         type="button"

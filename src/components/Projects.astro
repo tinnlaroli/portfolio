@@ -1,10 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
-import wellturResults from '../assets/images/welltur-results.png';
-import wellturArch from '../assets/images/welltur-architecture.png';
-import smarturLogo from '../assets/images/smartur-logo.png';
+import ProjectArt from './ProjectArt.astro';
 import { content, type Lang } from '../i18n/content';
 
 interface Props { lang: Lang }
@@ -19,30 +16,8 @@ const p = t.projects;
     <ol class="project-list" role="list">
       {p.items.map((project, index) => (
         <li class:list={['project-feature', `project-${project.id}`]} data-reveal>
-          <div class="project-media">
-            {project.id === 'welltur' && (
-              <>
-                <Picture src={wellturResults} alt={p.art.welltur.resultsAlt} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 900px) 100vw, 580px" loading="lazy" decoding="async" class="media-main" />
-                <Picture src={wellturArch} alt={p.art.welltur.archAlt} formats={['avif', 'webp']} widths={[320, 480]} sizes="200px" loading="lazy" decoding="async" class="architecture-inset" />
-              </>
-            )}
-            {project.id === 'smartur' && (
-              <div class="brand-art smartur-art">
-                <span class="brand-art-meta">{p.art.smartur.meta}</span>
-                <div class="brand-art-orbit">
-                  <Picture src={smarturLogo} alt={p.art.smartur.logoAlt} formats={['avif', 'webp']} widths={[120, 240]} sizes="120px" loading="lazy" decoding="async" />
-                </div>
-                <span class="brand-art-title" aria-hidden="true">SMARTUR<small>{p.art.smartur.tagline}</small></span>
-              </div>
-            )}
-            {project.id === 'kalev' && (
-              <div class="brand-art kalev-art">
-                <span class="brand-art-meta">{p.art.kalev.meta}</span>
-                <div class="kalev-sun" aria-hidden="true">✳</div>
-                <span class="brand-art-title" aria-hidden="true">KALEV<small>{p.art.kalev.tagline}</small></span>
-              </div>
-            )}
-            <span class="media-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} — {project.label}</span>
+          <div class="project-media" data-tilt-soft>
+            <ProjectArt id={project.id} lang={lang} index={index} label={project.label} />
           </div>
 
           <div class="project-copy">

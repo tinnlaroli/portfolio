@@ -1,0 +1,151 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../Header.astro';
+import Icon from '../Icon.astro';
+import portrait from '../../assets/images/martin-lara-portrait.jpg';
+import { blogPaths, content, locales, paths, site, type Lang } from '../../i18n/content';
+import { ui } from '../../i18n/ui';
+import { formatDate, getPosts, getTranslation, postLang, postUrl, readingTime, type Post } from '../../lib/blog';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const lang: Lang = postLang(post);
+const b = ui[lang].blog;
+const t = content[lang];
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const minutes = readingTime(post.body);
+
+const posts = await getPosts(lang);
+const index = posts.findIndex((p) => p.id === post.id);
+const newer = posts[index - 1];
+const older = posts[index + 1];
+
+const translation = await getTranslation(post);
+const alternates: Partial<Record<Lang, string>> = { [lang]: postUrl(post) };
+if (translation) alternates[postLang(translation)] = postUrl(translation);
+const url = `${site.url}${postUrl(post)}`;
+
+const schema = {
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: post.data.title,
+  description: post.data.description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  inLanguage: locales[lang],
+  keywords: post.data.tags.join(', '),
+  author: { '@id': `${site.url}/#person` },
+  publisher: { '@id': `${site.url}/#person` },
+  isPartOf: { '@id': `${site.url}${blogPaths[lang]}#blog` },
+  image: `${site.url}/og-${lang}.jpg`,
+  wordCount: post.body?.split(/\s+/).length,
+};
+---
+<BaseLayout
+  lang={lang}
+  title={`${post.data.title} — Martín Lara`}
+  description={post.data.description}
+  alternates={alternates}
+  ogType="article"
+  schema={schema}
+  article={{ published: post.data.date, modified: post.data.updated, tags: post.data.tags }}
+>
+  <Header lang={lang} page="blog" altPath={translation ? postUrl(translation) : undefined} />
+  <main id="contenido" tabindex="-1" class="article-main" style={`--accent: var(--${post.data.accent})`}>
+    <article class="article wrap" data-article>
+      <header class="article-header">
+        <a class="back-link anim-in" style="--i:0" href={blogPaths[lang]}><Icon name="arrow-left" size={16} />{b.back}</a>
+        {post.data.tags.length > 0 && (
+          <ul class="article-tags anim-in" style="--i:1" role="list">
+            {post.data.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )}
+        <h1 class="anim-in" style="--i:2">{post.data.title}</h1>
+        <p class="article-lede anim-in" style="--i:3">{post.data.description}</p>
+        <div class="article-byline anim-in" style="--i:4">
+          <Picture src={portrait} alt="" formats={['avif', 'webp']} widths={[96]} sizes="48px" class="byline-avatar" />
+          <div>
+            <a href={paths[lang]} class="byline-name">{site.name}</a>
+            <p class="byline-meta">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{minutes} {b.minRead}</span>
+              {post.data.updated && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{b.updated} <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated, lang)}</time></span>
+                </>
+              )}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        {toc.length > 1 && (
+          <aside class="article-toc" aria-labelledby="toc-title">
+            <p class="block-label" id="toc-title">{b.toc}</p>
+            <ol role="list">
+              {toc.map((h) => (
+                <li class:list={[`toc-depth-${h.depth}`]}><a href={`#${h.slug}`} data-toc-link>{h.text}</a></li>
+              ))}
+            </ol>
+          </aside>
+        )}
+
+        <div class="prose" data-prose data-copy-label={b.copyCode} data-copied-label={b.copiedCode}>
+          <Content />
+        </div>
+      </div>
+
+      <footer class="article-footer">
+        <div class="article-actions">
+          <p class="block-label">{b.helpful}</p>
+          <div class="article-buttons">
+            <button type="button" class="react-button" data-react={post.id} data-thanks={b.thanks} aria-pressed="false">
+              <Icon name="heart" size={18} />
+              <span>{b.thanks.replace('!', '').replace('¡', '')}</span>
+            </button>
+            <button type="button" class="button button-ghost button-sm" data-copy={url} data-copied={b.shared}>
+              <span class="copy-icon"><Icon name="link" size={16} /></span><span class="check-icon"><Icon name="check" size={16} /></span>
+              {b.share}
+            </button>
+          </div>
+        </div>
+
+        <nav class="post-nav" aria-label={b.title}>
+          {older ? (
+            <a href={postUrl(older)} class="post-nav-link"><small><Icon name="arrow-left" size={14} />{b.prev}</small><span>{older.data.title}</span></a>
+          ) : <span></span>}
+          {newer && (
+            <a href={postUrl(newer)} class="post-nav-link is-next"><small>{b.next}<Icon name="arrow-right" size={14} /></small><span>{newer.data.title}</span></a>
+          )}
+        </nav>
+
+        <div class="author-card">
+          <Picture src={portrait} alt="" formats={['avif', 'webp']} widths={[160]} sizes="72px" class="author-avatar" />
+          <div>
+            <p class="byline-name">{site.name}</p>
+            <p>{t.meta.description}</p>
+            <a class="project-link" href={`${paths[lang]}#${t.ids.contact}`}>{t.hero.secondary}<Icon name="arrow-up-right" size={18} /></a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
+        <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
+        <span class="wordmark-text">martín lara</span>
+      </a>
+      <p class="footer-note">© {new Date().getFullYear()} {site.name} · {t.footer.made}</p>
+      <a href="#contenido" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
+    </div>
+  </footer>
+</BaseLayout>

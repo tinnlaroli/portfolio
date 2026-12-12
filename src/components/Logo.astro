@@ -1,0 +1,15 @@
+---
+// Símbolo de tinnlaroli.dev con variante para cada tema (los trazos oscuros se aclaran en modo oscuro).
+import { Image } from 'astro:assets';
+import markLight from '../assets/brand/mark-light.png';
+import markDark from '../assets/brand/mark-dark.png';
+
+interface Props { size?: number; class?: string; eager?: boolean }
+const { size = 36, class: className, eager = false } = Astro.props;
+const height = Math.round((size * markLight.height) / markLight.width);
+const loading = eager ? 'eager' : 'lazy';
+---
+<span class:list={['logo-mark', className]} style={`--logo-size:${size}px`} aria-hidden="true">
+  <Image src={markLight} class="logo-light" alt="" width={size} height={height} densities={[1, 2]} loading={loading} decoding="async" />
+  <Image src={markDark} class="logo-dark" alt="" width={size} height={height} densities={[1, 2]} loading={loading} decoding="async" />
+</span>

@@ -7,6 +7,10 @@ export default defineConfig({
   build: { assets: '_astro', inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: true },
   image: { responsiveStyles: false },
+  markdown: {
+    // Resaltado con tema claro y oscuro: global.css elige uno según data-theme.
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' }, defaultColor: false, wrap: true },
+  },
   fonts: [
     {
       provider: fontProviders.google(),

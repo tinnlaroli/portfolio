@@ -1,0 +1,95 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { blogPaths, content, languages, paths, site, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const p = ui[lang].palette;
+const other = languages.find((l) => l !== lang)!;
+
+type Item = { label: string; icon: IconName; href?: string; action?: string; value?: string; external?: boolean; download?: boolean; keywords?: string };
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: p.groups.nav,
+    items: [
+      { label: p.home, icon: 'arrow-up', href: paths[lang] },
+      ...t.nav.map((n) => ({ label: n.label, icon: 'arrow-right' as IconName, href: `${paths[lang]}${n.href}` })),
+      { label: p.blog, icon: 'rss', href: blogPaths[lang], keywords: 'blog articles artículos posts' },
+    ],
+  },
+  {
+    title: p.groups.actions,
+    items: [
+      { label: p.themeToggle, icon: 'moon', action: 'theme', keywords: 'dark light oscuro claro tema theme' },
+      { label: p.copy, icon: 'copy', action: 'copy-email', value: site.email, keywords: `email correo ${site.email}` },
+      { label: ui[lang].hero.cv, icon: 'download', href: site.cv, download: true, keywords: 'cv curriculum resume pdf descargar download' },
+      { label: p.lang, icon: 'link', href: paths[other], keywords: 'idioma language english español' },
+      { label: 'Terminal', icon: 'terminal', href: `${paths[lang]}#terminal-title`, keywords: 'terminal comandos commands' },
+    ],
+  },
+  {
+    title: p.groups.social,
+    items: [
+      { label: 'GitHub', icon: 'github', href: site.socials.github, external: true },
+      { label: 'LinkedIn', icon: 'linkedin', href: site.socials.linkedin, external: true },
+      { label: 'Instagram', icon: 'instagram', href: site.socials.instagram, external: true },
+      ...site.gaming.filter((g) => g.href).map((g) => ({ label: `${g.platform} · ${g.id}`, icon: 'gamepad' as IconName, href: g.href, external: true, keywords: 'games juegos gaming' })),
+    ],
+  },
+];
+---
+<dialog class="palette" data-palette aria-label={p.label}>
+  <div class="palette-search">
+    <Icon name="search" size={18} />
+    <input
+      type="text"
+      data-palette-input
+      placeholder={p.placeholder}
+      aria-label={p.placeholder}
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <kbd>Esc</kbd>
+  </div>
+  <div class="palette-list" id="palette-list" role="listbox" aria-label={p.label} data-palette-list>
+    {groups.map((g) => (
+      <div class="palette-group" role="group" aria-label={g.title}>
+        <p class="palette-group-title" aria-hidden="true">{g.title}</p>
+        {g.items.map((item) => (
+          <a
+            class="palette-item"
+            role="option"
+            aria-selected="false"
+            href={item.href ?? '#'}
+            data-palette-item
+            download={item.download ? '' : undefined}
+            data-action={item.action}
+            data-value={item.value}
+            data-done={item.action === 'copy-email' ? t.contact.copied : undefined}
+            data-keywords={`${item.label} ${item.keywords ?? ''}`.toLowerCase()}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener' : undefined}
+            tabindex="-1"
+          >
+            <span class="palette-icon"><Icon name={item.icon} size={16} /></span>
+            <span>{item.label}</span>
+            {item.external && <Icon name="arrow-up-right" size={14} class="palette-ext" />}
+          </a>
+        ))}
+      </div>
+    ))}
+    <p class="palette-empty" data-palette-empty hidden>{p.empty}</p>
+  </div>
+  <div class="palette-footer" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd></span>
+    <span><kbd>↵</kbd></span>
+    <span class="palette-brand"><Logo size={20} />tinnlaroli<span>.dev</span></span>
+  </div>
+</dialog>

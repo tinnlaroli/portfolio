@@ -1,6 +1,9 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import Loader from '../components/Loader.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { ui } from '../i18n/ui';
 import { content, languages, locales, paths, site, shared, type Lang } from '../i18n/content';
 
 interface Props {
@@ -8,14 +11,24 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Rutas de esta página por idioma (para canonical y hreflang). Por defecto, la portada. */
+  alternates?: Partial<Record<Lang, string>>;
+  /** Muestra la escena de carga en la primera visita de la sesión. */
+  intro?: boolean;
+  /** Datos estructurados adicionales (p. ej. BlogPosting). */
+  schema?: Record<string, unknown>;
+  ogType?: 'profile' | 'website' | 'article';
+  ogImage?: string;
+  article?: { published: Date; modified?: Date; tags?: string[] };
 }
 
-const { lang, noindex = false } = Astro.props;
+const { lang, noindex = false, intro = false, schema, ogType = 'profile', article } = Astro.props;
+const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? paths;
 const t = content[lang];
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
-const canonical = new URL(paths[lang], site.url).href;
-const ogImage = new URL(`/og-${lang}.jpg`, site.url).href;
+const canonical = new URL(alternates[lang] ?? paths[lang], site.url).href;
+const ogImage = new URL(Astro.props.ogImage ?? `/og-${lang}.jpg`, site.url).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,7 +41,7 @@ const jsonLd = {
       alternateName: site.handle,
       inLanguage: languages.map((l) => locales[l]),
     },
-    {
+    schema ?? {
       '@type': 'ProfilePage',
       '@id': `${canonical}#profile`,
       url: canonical,
@@ -51,7 +64,7 @@ const jsonLd = {
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Tecnológica del Centro de Veracruz', alternateName: 'UTCV' },
       knowsAbout: [...shared.stack, 'Recommender systems', 'Smart tourism', 'Data analysis', 'Mobile development'],
       knowsLanguage: ['es', 'en', 'fr'],
-      sameAs: Object.values(site.socials),
+      sameAs: [...Object.values(site.socials), ...site.gaming.flatMap((g) => (g.href ? [g.href] : []))],
     },
   ],
 };
@@ -66,10 +79,10 @@ const jsonLd = {
     <meta name="author" content={site.name} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {!noindex && languages.map((l) => <link rel="alternate" hreflang={locales[l]} href={new URL(paths[l], site.url).href} />)}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />}
+    {!noindex && languages.filter((l) => alternates[l]).map((l) => <link rel="alternate" hreflang={locales[l]} href={new URL(alternates[l]!, site.url).href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(alternates.es ?? paths.es, site.url).href} />}
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -80,16 +93,23 @@ const jsonLd = {
     <meta property="og:image:alt" content={t.meta.ogAlt} />
     <meta property="og:locale" content={locales[lang].replace('-', '_')} />
     {languages.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={locales[l].replace('-', '_')} />)}
-    <meta property="profile:first_name" content="Martín" />
-    <meta property="profile:last_name" content="Lara Olivares" />
-    <meta property="profile:username" content={site.handle} />
+    {ogType === 'profile' && (
+      <>
+        <meta property="profile:first_name" content="Martín" />
+        <meta property="profile:last_name" content="Lara Olivares" />
+        <meta property="profile:username" content={site.handle} />
+      </>
+    )}
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+    {article && <meta property="article:author" content={site.name} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f7f3" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -97,14 +117,19 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <script is:inline>
+    <script is:inline define:vars={{ intro }}>
       (function () {
-        var theme;
-        try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
-        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         var root = document.documentElement;
+        var mode, seen;
+        try { mode = localStorage.getItem('portfolio-theme'); seen = sessionStorage.getItem('portfolio-intro'); } catch (e) {}
+        if (mode !== 'dark' && mode !== 'light') mode = 'system';
+        var theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
         root.dataset.theme = theme;
+        root.dataset.themeMode = mode;
         root.classList.add('js');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0f1419' : '#f8f7f3';
+        if (intro && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
       })();
     </script>
 
@@ -112,9 +137,13 @@ const jsonLd = {
     <Font cssVariable="--font-display" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body>
+    {intro && <Loader lang={lang} />}
     <slot />
+    <CommandPalette lang={lang} />
+    <div class="toast" role="status" aria-live="polite" data-toast data-konami={ui[lang].konami}></div>
     <script>
       import '../scripts/main';
     </script>

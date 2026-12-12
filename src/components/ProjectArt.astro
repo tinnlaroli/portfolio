@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import wellturLogo from '../assets/images/welltur-logo.png';
+import smarturLogo from '../assets/images/smartur-logo.png';
+import kalevGame from '../assets/images/kalev-game.png';
+import kalevLogo from '../assets/images/kalev-logo.png';
+import type { Lang, ProjectId } from '../i18n/content';
+import { ui } from '../i18n/ui';
+
+interface Props { id: ProjectId; lang: Lang; index: number; label: string }
+const { id, lang, index, label } = Astro.props;
+const a = ui[lang].projectArt;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const services = ['smartur-api', 'smartur-plataforma', 'smartur-modelo', 'smartur-landing', 'smartur-movil', 'postgres'];
+const files = { welltur: a.welltur.file, smartur: a.smartur.file, kalev: a.kalev.file };
+---
+<div class:list={['window', `window-${id}`]}>
+  <div class="window-bar" aria-hidden="true">
+    <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+    <span class="window-file">{files[id]}</span>
+    <span class="window-index">{String(index + 1).padStart(2, '0')} · {label}</span>
+  </div>
+
+  <div class="window-body">
+    {id === 'welltur' && (
+      <div class="wt">
+        <div class="wt-head">
+          <Picture src={wellturLogo} alt="" formats={['avif', 'webp']} widths={[96, 192]} sizes="48px" class="wt-logo" loading="lazy" />
+          <div class="wt-kpi"><strong data-count="80" data-suffix="%">80%</strong><span>{a.welltur.accuracy}</span></div>
+        </div>
+        <div class="wt-chart" role="img" aria-label={`${a.welltur.accuracy}: ${a.welltur.random} 0.34, ${a.welltur.model} 0.80`}>
+          <div class="wt-bar" style="--v:0.34"><span>0.34</span><i></i><small>{a.welltur.random}</small></div>
+          <div class="wt-bar is-model" style="--v:0.80"><span>0.80</span><i></i><small>{a.welltur.model}</small></div>
+        </div>
+        <ul class="wt-tiles" role="list">
+          <li><strong>96%</strong><span>{a.welltur.satisfaction}</span></li>
+          <li><strong>49%</strong><span>{a.welltur.stress}</span></li>
+          <li><strong>{fmt(1121)}</strong><span>{a.welltur.businesses}</span></li>
+        </ul>
+      </div>
+    )}
+
+    {id === 'smartur' && (
+      <div class="st">
+        <svg class="st-map" viewBox="0 0 400 240" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path class="st-contour" style={`--i:${i}`} d={`M-10 ${200 - i * 26} C 70 ${150 - i * 30}, 120 ${215 - i * 24}, 200 ${140 - i * 28} S 330 ${170 - i * 26}, 410 ${110 - i * 22}`} />
+          ))}
+          <path class="st-route" d="M40 190 C 90 150, 130 170, 170 120 S 260 80, 300 104 S 350 70, 372 46" />
+          <g class="st-pins">
+            <circle cx="40" cy="190" r="5" /><circle cx="170" cy="120" r="5" /><circle cx="300" cy="104" r="5" /><circle cx="372" cy="46" r="6" class="is-end" />
+          </g>
+        </svg>
+        <div class="st-brand">
+          <Picture src={smarturLogo} alt="" formats={['avif', 'webp']} widths={[96, 192]} sizes="56px" loading="lazy" />
+          <span>{a.smartur.region}</span>
+        </div>
+        <ul class="st-ps" role="list">
+          {services.map((name, i) => (
+            <li style={`--i:${i}`}><span class="st-name">{name}</span><span class="st-status">● {a.smartur.running}</span></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {id === 'kalev' && (
+      <div class="kv">
+        <div class="kv-phone">
+          <Picture src={kalevGame} alt={a.kalev.shot} formats={['avif', 'webp']} widths={[240, 387]} sizes="190px" loading="lazy" />
+        </div>
+        <div class="kv-side">
+          <Picture src={kalevLogo} alt={a.kalev.logo} formats={['avif', 'webp']} widths={[280, 560]} sizes="260px" class="kv-logo" loading="lazy" />
+          <ul class="kv-styles" role="list">
+            {a.kalev.styles.map((st, i) => <li style={`--i:${i}`}>{st}</li>)}
+          </ul>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
