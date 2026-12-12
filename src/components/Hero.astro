@@ -1,0 +1,87 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import portrait from '../assets/images/martin-lara-portrait.jpg';
+import { content, site, shared, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const h = t.hero;
+---
+<section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-status anim-in" style="--i:0">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>{h.status}</span>
+      <span class="status-sep" aria-hidden="true"></span>
+      <span class="status-location">{h.location}</span>
+    </p>
+
+    <h1 id="hero-title" class="hero-title">
+      <span class="line anim-in" style="--i:1">{h.titleA}</span>{" "}
+      <span class="line anim-in" style="--i:2"><em>{h.titleB}</em><svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c50-8 104-11 160-9 46 2 90 6 134 3" /></svg></span>{" "}
+      <span class="line anim-in" style="--i:3">{h.titleC}</span>
+    </h1>
+
+    <p class="hero-lede anim-in" style="--i:4">{h.lede}</p>
+
+    <div class="hero-actions anim-in" style="--i:5">
+      <a class="button button-primary" href={`#${t.ids.projects}`}>
+        {h.primary}
+        <Icon name="arrow-down" size={18} />
+      </a>
+      <a class="button button-ghost" href={`#${t.ids.contact}`}>
+        {h.secondary}
+        <Icon name="arrow-up-right" size={18} />
+      </a>
+      <ul class="hero-social" role="list">
+        <li><a class="icon-button" href={site.socials.github} target="_blank" rel="noopener me" aria-label={`GitHub ${t.a11y.newTab}`}><Icon name="github" /></a></li>
+        <li><a class="icon-button" href={site.socials.linkedin} target="_blank" rel="noopener me" aria-label={`LinkedIn ${t.a11y.newTab}`}><Icon name="linkedin" /></a></li>
+      </ul>
+    </div>
+
+    <ul class="hero-focus anim-in" style="--i:6" role="list">
+      {h.focus.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+
+  <div class="hero-portrait anim-in" style="--i:2">
+    <div class="portrait-halo" aria-hidden="true"></div>
+    <div class="portrait-frame">
+      <Picture
+        src={portrait}
+        alt={h.portraitAlt}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 680]}
+        sizes="(max-width: 680px) 280px, 360px"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="portrait-note note-top" aria-hidden="true"><span class="note-star">✳</span>{h.noteTop}</div>
+    <div class="portrait-note note-bottom" aria-hidden="true"><span class="note-mini">Veracruz, MX</span><Icon name="arrow-up-right" size={16} /></div>
+  </div>
+
+  <a class="hero-scroll" href={`#${t.ids.projects}`} aria-hidden="true" tabindex="-1"><span class="scroll-line"></span>{h.scroll}</a>
+</section>
+
+<div class="color-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="stack-marquee" aria-label={t.stackLabel}>
+  <div class="marquee-track">
+    <ul class="marquee-group" role="list">
+      {shared.stack.map((s) => <li>{s}</li>)}
+    </ul>
+    <ul class="marquee-group" aria-hidden="true">
+      {shared.stack.map((s) => <li>{s}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="intro-strip wrap" aria-label={t.intro.eyebrow}>
+  <p class="eyebrow" data-reveal><span class="section-number">01</span>{t.intro.eyebrow}</p>
+  <blockquote class="intro-statement" data-reveal style="--d:1"><p>{t.intro.statement}</p></blockquote>
+  <p class="intro-aside" data-reveal style="--d:2"><span class="asterisk" aria-hidden="true">✳</span>{t.intro.aside}</p>
+</section>

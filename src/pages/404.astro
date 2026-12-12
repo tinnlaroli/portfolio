@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { content } from '../i18n/content';
+
+const es = content.es.notFound;
+const en = content.en.notFound;
+---
+<BaseLayout lang="es" title={`404 — ${es.title} | Martín Lara`} description={es.text} noindex>
+  <main class="not-found wrap" id="contenido">
+    <p class="eyebrow"><span class="section-number">404</span>{es.title} · <span lang="en">{en.title}</span></p>
+    <h1>Ups<span class="heading-accent">.</span></h1>
+    <p class="not-found-text">{es.text}<br /><span lang="en">{en.text}</span></p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/">{es.cta}<Icon name="arrow-up-right" size={18} /></a>
+      <a class="button button-ghost" href="/en/" lang="en">{en.cta}<Icon name="arrow-up-right" size={18} /></a>
+    </div>
+    <div class="color-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </main>
+</BaseLayout>

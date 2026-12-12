@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  number: string;
+  eyebrow: string;
+  title: string;
+  accent: string;
+  text?: string;
+  class?: string;
+}
+const { id, number, eyebrow, title, accent, text, class: className } = Astro.props;
+---
+<div class:list={['section-heading', className]} data-reveal>
+  <div>
+    <p class="eyebrow"><span class="section-number">{number}</span>{eyebrow}</p>
+    <h2 id={id}>{title} <span class="heading-accent">{accent}</span></h2>
+  </div>
+  {text && <p class="section-text">{text}</p>}
+  <slot />
+</div>
