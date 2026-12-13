@@ -38,7 +38,7 @@ const schema = {
   keywords: project.tags.join(', '),
   author: { '@id': `${site.url}/#person` },
   creator: { '@id': `${site.url}/#person` },
-  image: `${site.url}${shots[0]?.full.src ?? ''}`,
+  ...(shots[0] ? { image: `${site.url}${shots[0].full.src}` } : {}),
 };
 ---
 <BaseLayout lang={lang} title={title} description={`${project.lead} ${project.description}`.slice(0, 158)} alternates={alternates} ogType="website" schema={schema}>
@@ -55,9 +55,11 @@ const schema = {
         <div><dt>{u.year}</dt><dd>{project.year}</dd></div>
       </dl>
       <div class="project-page-actions anim-in" style="--i:5">
-        <a class="button button-primary" href={project.link.href} target="_blank" rel="noopener">
-          {u.repo}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
-        </a>
+        {project.link && (
+          <a class="button button-primary" href={project.link.href} target="_blank" rel="noopener">
+            {u.repo}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
+          </a>
+        )}
         {project.award && <p class="project-award">{project.award}</p>}
       </div>
     </section>
@@ -86,7 +88,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="wrap project-gallery-section" aria-labelledby="gallery-title">
+    {shots.length > 0 && <section class="wrap project-gallery-section" aria-labelledby="gallery-title">
       <p class="eyebrow">{u.gallery}</p>
       <h2 id="gallery-title" class="visually-hidden">{u.gallery} · {project.name}</h2>
       <ul class="project-gallery" role="list">
@@ -100,7 +102,7 @@ const schema = {
         ))}
       </ul>
       {shots.length < 3 && <p class="gallery-note">{u.morePhotos}</p>}
-    </section>
+    </section>}
 
     <section class="wrap project-next section-pad">
       <a class="next-card" href={projectUrl(lang, next.id)}>

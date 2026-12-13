@@ -13,7 +13,7 @@ import { content, type Lang, type ProjectId } from '../i18n/content';
 /** Rutas de las páginas de proyecto por idioma. */
 export const projectPaths: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 export const projectUrl = (lang: Lang, id: ProjectId) => `${projectPaths[lang]}${id}/`;
-export const projectIds: ProjectId[] = ['welltur', 'smartur', 'kalev'];
+export const projectIds: ProjectId[] = ['welltur', 'smartur', 'mdsystems', 'kalev'];
 
 type Shot = { src: ImageMetadata; caption: Record<Lang, string>; alt: Record<Lang, string>; fit?: 'contain' };
 
@@ -66,6 +66,7 @@ export const gallery: Record<ProjectId, Shot[]> = {
       alt: { es: 'Logotipo de SMARTUR', en: 'SMARTUR logo' },
     },
   ],
+  mdsystems: [],
   kalev: [
     {
       src: kalevGame,
@@ -98,6 +99,11 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Desplegué 6 servicios con Docker y Nginx en un VPS, con CI/CD en GitHub Actions.',
       'El proyecto fue acreditado a ExpoCiencias Nacional 2025.',
     ],
+    mdsystems: [
+      'Automaticé 3 etapas del alta de tiendas en un ERP: registro, pagos con Mercado Pago y aprovisionamiento.',
+      'Implementé el aprovisionamiento de una base de datos MySQL por tienda en una arquitectura multi-tenant.',
+      'Configuré un periodo de prueba de 15 días y colaboré en el despliegue del módulo en un VPS Ubuntu.',
+    ],
     kalev: [
       'Desarrollé una app educativa para niñas y niños de primaria con Android y Angular.',
       'Convertimos contenidos escolares en actividades interactivas pensadas para distintos estilos de aprendizaje.',
@@ -117,6 +123,11 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Collaborated on the hybrid recommendation engine (Python/FastAPI): collaborative filtering, TF-IDF and ML.',
       'Deployed 6 services with Docker and Nginx on a VPS, with CI/CD on GitHub Actions.',
       'The project was accredited to National ExpoCiencias 2025.',
+    ],
+    mdsystems: [
+      'Automated 3 stages of store onboarding in an ERP: sign-up, Mercado Pago payments and provisioning.',
+      'Implemented provisioning of a dedicated MySQL database per store in a multi-tenant architecture.',
+      'Set up a 15-day free trial and helped deploy the module on an Ubuntu VPS.',
     ],
     kalev: [
       'Built an educational app for elementary school children with Android and Angular.',

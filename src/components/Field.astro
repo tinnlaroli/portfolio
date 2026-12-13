@@ -5,6 +5,8 @@ import SectionHeading from './SectionHeading.astro';
 import expoEstatal from '../assets/images/welltur-expociencias-estatal-2026.jpeg';
 import expoNacional from '../assets/images/expociencias-nacional-2026.jpeg';
 import githubTalk from '../assets/images/github-presentacion.jpeg';
+import congreso from '../assets/images/congreso-mesa-dialogo.jpeg';
+import hackathon from '../assets/images/hackathon-utcv-2024.jpeg';
 import { content, type Lang } from '../i18n/content';
 
 interface Props { lang: Lang }
@@ -12,7 +14,7 @@ const { lang } = Astro.props;
 const t = content[lang];
 const f = t.field;
 
-const sources = [expoEstatal, expoNacional, githubTalk];
+const sources = [expoEstatal, expoNacional, githubTalk, congreso, hackathon];
 const photos = await Promise.all(
   f.items.map(async (item, i) => ({
     ...item,
@@ -24,6 +26,9 @@ const photos = await Promise.all(
 <section class="field-section section-pad" id={t.ids.field} aria-labelledby="field-title">
   <div class="wrap">
     <SectionHeading id="field-title" eyebrow={f.eyebrow} title={f.title} accent={f.accent} text={f.text} />
+    <div class="field-story" data-reveal>
+      {f.story.map((para) => <p>{para}</p>)}
+    </div>
     <ul class="field-gallery" role="list">
       {photos.map((photo, i) => (
         <li class:list={['field-card', { 'field-card-wide': i === 0 }]} data-reveal style={`--d:${i}`}>
@@ -32,7 +37,7 @@ const photos = await Promise.all(
             class="field-trigger"
             data-lightbox={photo.full.src}
             data-alt={photo.alt}
-            data-caption={photo.caption}
+            data-caption={`${photo.caption} — ${photo.story}`}
             aria-label={`${t.a11y.enlarge}: ${photo.caption}`}
           >
             <Picture
@@ -45,7 +50,10 @@ const photos = await Promise.all(
               decoding="async"
             />
             <span class="field-caption">
-              <span>{photo.caption}</span>
+              <span class="field-text">
+                <span class="field-title">{photo.caption}</span>
+                <span class="field-story-text">{photo.story}</span>
+              </span>
               <span class="field-expand"><Icon name="expand" size={16} /></span>
             </span>
           </button>

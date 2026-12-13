@@ -27,7 +27,7 @@ export const blogPaths: Record<Lang, string> = { es: '/blog/', en: '/en/blog/' }
 export const paths: Record<Lang, string> = { es: '/', en: '/en/' };
 export const locales: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
 
-export type ProjectId = 'welltur' | 'smartur' | 'kalev';
+export type ProjectId = 'welltur' | 'smartur' | 'mdsystems' | 'kalev';
 
 export interface Project {
   id: ProjectId;
@@ -41,7 +41,7 @@ export interface Project {
   team: string;
   stats?: { value: string; count?: number; decimals?: number; label: string }[];
   tags: string[];
-  link: { href: string; label: string };
+  link?: { href: string; label: string };
   award?: string;
 }
 
@@ -155,6 +155,24 @@ export const content = {
           award: 'Acreditado a ExpoCiencias Nacional 2025',
         },
         {
+          id: 'mdsystems',
+          name: 'MDSystems',
+          year: '2025',
+          category: 'Experiencia profesional',
+          label: 'Estadía profesional',
+          lead: 'Abrir una tienda en el ERP pasó de ser un trámite manual a un flujo automático.',
+          description:
+            'En mi estadía de TSU trabajé como desarrollador web en MDSystems. Automaticé el alta de tiendas en su ERP de principio a fin: registro, cobro con Mercado Pago y aprovisionamiento de una base de datos MySQL propia para cada tienda, en una arquitectura multi-tenant. Fue mi primer contacto con un producto real, con clientes reales esperando del otro lado.',
+          role: 'Desarrollador web',
+          team: 'MDSystems · Veracruz',
+          stats: [
+            { value: '3', count: 3, label: 'etapas automatizadas' },
+            { value: '1', count: 1, label: 'base de datos por tienda' },
+            { value: '15', count: 15, label: 'días de prueba gratis' },
+          ],
+          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'Ubuntu VPS'],
+        },
+        {
           id: 'kalev',
           name: 'KALEV',
           year: '2024',
@@ -180,11 +198,17 @@ export const content = {
       eyebrow: 'En el camino',
       title: 'Ideas que salen',
       accent: 'del laboratorio.',
-      text: 'Proyectos, aprendizajes y personas que me han acompañado en el camino.',
+      text: 'Lo que pasa cuando una idea sale de la pantalla y se encuentra con personas reales.',
+      story: [
+        'Detrás de cada proyecto hay noches de código, encuestas aplicadas una por una y equipos que creyeron en algo que todavía no existía. Estas fotos guardan los momentos en que todo ese trabajo por fin se vio desde afuera.',
+        'Presentar frente a jueces, explicarle un modelo a alguien que nunca ha programado o ver a una persona usar por primera vez algo que construimos: ahí es donde recuerdo para qué escribo código.',
+      ],
       items: [
-        { caption: 'WELLTUR · ExpoCiencias Estatal 2026', alt: 'Martín y su equipo presentan WELLTUR en ExpoCiencias Estatal 2026' },
-        { caption: 'ExpoCiencias Nacional · 2026', alt: 'Martín con su acreditación de ExpoCiencias Nacional 2026' },
-        { caption: 'Compartiendo lo que aprendo · GitHub', alt: 'Martín impartiendo una presentación sobre GitHub' },
+        { caption: 'WELLTUR · ExpoCiencias Estatal 2026', story: 'Llegamos con un cartel, una app y muchos nervios. Salimos con la certeza de que WELLTUR tenía algo que contar y con ganas de llevarlo más lejos.', alt: 'Martín y su equipo presentan WELLTUR en ExpoCiencias Estatal 2026' },
+        { caption: 'ExpoCiencias Nacional · 2026', story: 'En Monterrey, entre proyectos de todo el país, recibimos la acreditación internacional a MILSET Brasil 2027. Una idea nacida en Veracruz demostró que puede llegar mucho más lejos.', alt: 'Martín con su acreditación de ExpoCiencias Nacional 2026' },
+        { caption: 'Compartiendo lo que aprendo · GitHub', story: 'Lo que aprendo, lo comparto. Las herramientas que me abrieron puertas también pueden abrírselas a alguien más, y explicarlas es mi forma de devolver lo que recibí.', alt: 'Martín impartiendo una presentación sobre GitHub' },
+        { caption: '7º Congreso Multidisciplinario · Staff de TI', story: 'Lideré al equipo de staff de TI en una mesa de diálogo: llevamos el control digital de cada respuesta para formar un expediente completo. Ahí aprendí que coordinar personas también es parte de hacer tecnología.', alt: 'Martín con el equipo de staff de TI en el 7º Congreso Multidisciplinario' },
+        { caption: 'Hackathon UTCV · 2024', story: 'Ideas, café y código contra el reloj. Mi paso por el hackathon de la UTCV me enseñó que un buen equipo vale más que el plan perfecto.', alt: 'Martín y su equipo llegando al hackathon de la UTCV en 2024' },
       ],
     },
     about: {
@@ -381,6 +405,24 @@ export const content = {
           award: 'Accredited to National ExpoCiencias 2025',
         },
         {
+          id: 'mdsystems',
+          name: 'MDSystems',
+          year: '2025',
+          category: 'Professional experience',
+          label: 'Internship',
+          lead: 'Opening a store in the ERP went from a manual chore to an automated flow.',
+          description:
+            'During my TSU internship I worked as a web developer at MDSystems. I automated store onboarding in their ERP end to end: sign-up, payment through Mercado Pago and provisioning a dedicated MySQL database for each store in a multi-tenant architecture. It was my first time building for a real product, with real customers waiting on the other side.',
+          role: 'Web developer',
+          team: 'MDSystems · Veracruz',
+          stats: [
+            { value: '3', count: 3, label: 'automated stages' },
+            { value: '1', count: 1, label: 'database per store' },
+            { value: '15', count: 15, label: 'day free trial' },
+          ],
+          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'Ubuntu VPS'],
+        },
+        {
           id: 'kalev',
           name: 'KALEV',
           year: '2024',
@@ -406,11 +448,17 @@ export const content = {
       eyebrow: 'Along the way',
       title: 'Ideas that leave',
       accent: 'the lab.',
-      text: 'Projects, lessons, and people who have been part of the journey.',
+      text: 'What happens when an idea leaves the screen and meets real people.',
+      story: [
+        'Behind every project there are late nights of code, surveys collected one by one and teams who believed in something that did not exist yet. These photos hold the moments when all that work was finally seen from the outside.',
+        'Presenting to judges, explaining a model to someone who has never coded, or watching a person use something we built for the first time: that is where I remember why I write code.',
+      ],
       items: [
-        { caption: 'WELLTUR · State ExpoCiencias 2026', alt: 'Martín and his team presenting WELLTUR at the 2026 State ExpoCiencias' },
-        { caption: 'National ExpoCiencias · 2026', alt: 'Martín holding his 2026 National ExpoCiencias accreditation' },
-        { caption: 'Sharing what I learn · GitHub', alt: 'Martín giving a presentation about GitHub' },
+        { caption: 'WELLTUR · State ExpoCiencias 2026', story: 'We showed up with a poster, an app and plenty of nerves. We left knowing WELLTUR had a story worth telling, and eager to take it further.', alt: 'Martín and his team presenting WELLTUR at the 2026 State ExpoCiencias' },
+        { caption: 'National ExpoCiencias · 2026', story: 'In Monterrey, among projects from all over the country, we earned international accreditation to MILSET Brazil 2027. An idea born in Veracruz proved it can travel much further.', alt: 'Martín holding his 2026 National ExpoCiencias accreditation' },
+        { caption: 'Sharing what I learn · GitHub', story: 'What I learn, I share. The tools that opened doors for me can open them for someone else, and teaching them is my way of giving back.', alt: 'Martín giving a presentation about GitHub' },
+        { caption: '7th Multidisciplinary Congress · IT staff', story: 'I led the IT staff team at a dialogue panel: we kept digital track of every response to build a complete record. It taught me that coordinating people is part of building technology too.', alt: 'Martín with the IT staff team at the 7th Multidisciplinary Congress' },
+        { caption: 'UTCV Hackathon · 2024', story: 'Ideas, coffee and code against the clock. The UTCV hackathon taught me that a good team is worth more than the perfect plan.', alt: 'Martín and his team arriving at the 2024 UTCV hackathon' },
       ],
     },
     about: {
@@ -463,7 +511,7 @@ export const content = {
         {
           period: '2026 — Now', current: true,
           title: 'Development lead · WELLTUR',
-          text: 'Cross-functional team leadership, recommendation models and tourism data analysis.',
+          text: 'Cross-functional team leadership, recommendation models and data analysis.',
           tags: 'Python · Flutter · FastAPI · scikit-learn',
         },
         {

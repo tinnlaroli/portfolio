@@ -78,7 +78,7 @@ const g = ui[lang].gaming;
   {site.gaming.map((p) => (
     <div class="wrap gamer-card" data-reveal>
       <div class="gamer-info">
-        <p class="gamer-kicker">{g.kicker} · {p.platform}</p>
+        <p class="gamer-kicker">{g.kicker} · {p.platform} <span class="gamer-kicker-note">{g.kickerAfter}</span></p>
         <p class="gamer-tag">{p.id}</p>
         <p class="gamer-playing">{g.playing}: <b>{g.games.join(' · ')}</b></p>
       </div>
