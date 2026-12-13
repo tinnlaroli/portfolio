@@ -12,7 +12,7 @@ const { id, lang, index, label } = Astro.props;
 const a = ui[lang].projectArt;
 const fmt = (n: number) => n.toLocaleString('en-US');
 const services = ['smartur-api', 'smartur-plataforma', 'smartur-modelo', 'smartur-landing', 'smartur-movil', 'postgres'];
-const files = { welltur: a.welltur.file, smartur: a.smartur.file, kalev: a.kalev.file };
+const files = { welltur: a.welltur.file, smartur: a.smartur.file, mdsystems: a.mdsystems.file, kalev: a.kalev.file };
 ---
 <div class:list={['window', `window-${id}`]}>
   <div class="window-bar" aria-hidden="true">
@@ -60,6 +60,19 @@ const files = { welltur: a.welltur.file, smartur: a.smartur.file, kalev: a.kalev
             <li style={`--i:${i}`}><span class="st-name">{name}</span><span class="st-status">● {a.smartur.running}</span></li>
           ))}
         </ul>
+      </div>
+    )}
+
+    {id === 'mdsystems' && (
+      <div class="md">
+        <ol class="md-flow" role="list">
+          {a.mdsystems.steps.map((step, i) => (
+            <li style={`--i:${i}`}><span class="md-step">{step}</span><span class="md-ok">✓ {a.mdsystems.done}</span></li>
+          ))}
+        </ol>
+        <pre class="md-sql"><code><span class="md-k">CREATE DATABASE</span> tienda_cordoba;
+<span class="md-k">GRANT ALL ON</span> tienda_cordoba.* <span class="md-k">TO</span> 'tienda'@'%';
+<span class="md-c">-- {a.mdsystems.trial}</span></code></pre>
       </div>
     )}
 

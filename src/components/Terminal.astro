@@ -1,4 +1,5 @@
 ---
+import { projectUrl } from '../lib/projects';
 import { blogPaths, content, shared, site, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -11,7 +12,7 @@ const data = {
   lang,
   strings: term,
   stack: shared.stack,
-  projects: t.projects.items.map((p) => ({ name: p.name, year: p.year, lead: p.lead, href: p.link.href })),
+  projects: t.projects.items.map((p) => ({ name: p.name, year: p.year, lead: p.lead, href: p.link?.href ?? projectUrl(lang, p.id) })),
   gaming: site.gaming,
   email: site.email,
   socials: site.socials,
