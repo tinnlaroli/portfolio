@@ -1,4 +1,5 @@
 ---
+import TechList from './TechList.astro';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import portrait from '../assets/images/martin-lara-about.jpg';
@@ -41,9 +42,7 @@ const g = ui[lang].gaming;
 
       <div class="about-block" data-reveal>
         <h3 class="block-label">{a.skillsLabel}</h3>
-        <ul class="skill-cloud" role="list">
-          {shared.stack.map((s) => <li>{s}</li>)}
-        </ul>
+        <TechList class="skill-cloud" items={shared.stack} label={a.skillsLabel} size={22} />
       </div>
 
       <div class="about-block education-block" data-reveal>

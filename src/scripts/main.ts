@@ -109,12 +109,12 @@ const countUp = (el: HTMLElement) => {
 
 /* ---------- Aparición al hacer scroll ---------- */
 // Listas que aparecen en cascada: cada hijo recibe su retraso.
-const staggerEls = $$('.tag-row, .project-stats, .skill-cloud, .terminal-hints, .contact-socials, .gamer-tags, .blog-topics, .article-tags');
+const staggerEls = $$('.tag-row, .project-stats, .skill-cloud, .terminal-hints, .contact-socials, .gamer-tags, .blog-topics, .article-tags, .education-list, .cert-list, .interest-tags, .contact-row, .footer-top, .lang-meter, .footer-socials');
 staggerEls.forEach((list) => {
   list.setAttribute('data-stagger', '');
   Array.from(list.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
 });
-const revealEls = [...$$('[data-reveal]'), ...staggerEls];
+const revealEls = [...$$('[data-reveal]'), ...staggerEls, ...$$('[data-drop]')];
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries, obs) => {

@@ -117,7 +117,30 @@ function initRotator() {
   }, wait);
 }
 
+/** El botón de contacto alterna entre WhatsApp y correo. */
+function initContactSwap() {
+  const btn = $<HTMLAnchorElement>('[data-contact-swap]');
+  if (!btn || reducedMotion.matches) return;
+  let paused = false;
+  btn.addEventListener('pointerenter', () => (paused = true));
+  btn.addEventListener('pointerleave', () => (paused = false));
+  btn.addEventListener('focus', () => (paused = true));
+  btn.addEventListener('blur', () => (paused = false));
+  const set = (state: 'wa' | 'mail') => {
+    btn.dataset.state = state;
+    btn.href = btn.dataset[state === 'wa' ? 'waHref' : 'mailHref']!;
+    btn.setAttribute('aria-label', btn.dataset[state === 'wa' ? 'waLabel' : 'mailLabel']!);
+    if (state === 'wa') { btn.target = '_blank'; } else { btn.removeAttribute('target'); }
+  };
+  const start = root.classList.contains('intro-on') ? 5200 : 3800;
+  setTimeout(function tick() {
+    if (!paused && !document.hidden) set(btn.dataset.state === 'wa' ? 'mail' : 'wa');
+    setTimeout(tick, 3200);
+  }, start);
+}
+
 export function initHero() {
+  initContactSwap();
   initSpotlight();
   initTilt();
   initMagnetic();

@@ -29,6 +29,7 @@ const groups: { title: string; items: Item[] }[] = [
     title: p.groups.actions,
     items: [
       { label: p.themeToggle, icon: 'moon', action: 'theme', keywords: 'dark light oscuro claro tema theme' },
+      { label: ui[lang].hero.waLabel, icon: 'whatsapp', href: `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(ui[lang].hero.waText)}`, external: true, keywords: 'whatsapp mensaje message contacto contact telefono phone' },
       { label: p.copy, icon: 'copy', action: 'copy-email', value: site.email, keywords: `email correo ${site.email}` },
       { label: ui[lang].hero.cv, icon: 'download', href: site.cv, download: true, keywords: 'cv curriculum resume pdf descargar download' },
       { label: p.lang, icon: 'link', href: paths[other], keywords: 'idioma language english español' },

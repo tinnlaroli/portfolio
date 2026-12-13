@@ -1,4 +1,5 @@
 ---
+import TechList from './TechList.astro';
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
 import ProjectArt from './ProjectArt.astro';
@@ -27,9 +28,7 @@ const u = ui[lang].project;
               <p class="project-kicker"><span class="project-dot" aria-hidden="true"></span>{project.year} · {project.category}</p>
               <h3>{project.name}</h3>
               <p class="project-lead">{project.lead}</p>
-              <ul class="tag-row" aria-label={p.stackLabel}>
-                {project.tags.slice(0, 5).map((tag) => <li>{tag}</li>)}
-              </ul>
+              <TechList class="tag-row" items={project.tags.slice(0, 6)} label={p.stackLabel} />
               <span class="project-more">{u.view}<Icon name="arrow-right" size={18} /></span>
             </div>
           </a>
