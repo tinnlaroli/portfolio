@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import portrait from '../assets/images/martin-lara-portrait.jpg';
+import portrait from '../assets/images/martin-lara-cutout.png';
 import { content, site, shared, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -80,8 +80,8 @@ const orbit = ['Python', 'Flutter', 'React', 'FastAPI', 'Docker', 'Astro'];
           src={portrait}
           alt={h.portraitAlt}
           formats={['avif', 'webp']}
-          widths={[320, 480, 680]}
-          sizes="(max-width: 760px) 260px, 340px"
+          widths={[440, 660, 900]}
+          sizes="(max-width: 760px) 340px, 440px"
           loading="eager"
           fetchpriority="high"
           decoding="async"

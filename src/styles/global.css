@@ -27,7 +27,8 @@
   --orange-ink: #9a6700;
 
   /* Superficies que cambian con el tema */
-  --portrait-bg: linear-gradient(145deg, #f6f8fa, #eef1f5);
+  --portrait-bg: linear-gradient(160deg, #f3eeff, #e6f1ff);
+  --portrait-glow: rgb(164 117 249 / 0.32);
   --band-bg: transparent;
   --band-line: var(--line);
   --grid-line: rgb(31 35 40 / 0.055);
@@ -102,7 +103,8 @@
   --cyan-ink: #56d4dd;
   --green-ink: #56d364;
   --orange-ink: #e3b341;
-  --portrait-bg: linear-gradient(145deg, #161b22, #0d1117);
+  --portrait-bg: linear-gradient(160deg, #1d1630, #0f1b2e);
+  --portrait-glow: rgb(188 140 255 / 0.38);
   --band-bg: transparent;
   --grid-line: rgb(240 246 252 / 0.045);
   --grid-glow: rgb(88 166 255 / 0.4);
@@ -682,18 +684,36 @@ kbd {
   position: relative;
   width: 72%;
   aspect-ratio: 0.78;
-  overflow: hidden;
-  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
-  background: var(--portrait-bg);
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   transition: transform 0.4s var(--ease-out);
 }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 38%, var(--portrait-glow), transparent 62%),
+    var(--portrait-bg);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
+}
+.portrait-frame picture { position: absolute; inset: 0; }
+.portrait-frame img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 132%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  clip-path: inset(-40% 12.12% 0 12.12% round 0 0 var(--radius-lg) var(--radius-lg));
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.18));
+}
 .portrait-shine {
   position: absolute;
   inset: 0;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
   background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.35), transparent 45%);
   mix-blend-mode: soft-light;
   opacity: 0;
@@ -774,7 +794,7 @@ kbd {
   color: var(--orange-ink);
 }
 .badge-number { font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: var(--cyan-ink); }
-.badge-award { top: 16%; left: -2%; rotate: -4deg; animation: bob 6s ease-in-out infinite; }
+.badge-award { top: 50%; left: -8%; rotate: -4deg; animation: bob 6s ease-in-out infinite; }
 .badge-stat { right: -4%; bottom: 18%; rotate: 3deg; animation: bob 7s 1s ease-in-out infinite; }
 .badge-stat small { max-width: 8rem; white-space: normal; line-height: 1.25; }
 .badge-note { left: 6%; bottom: 4%; rotate: -2deg; animation: bob 8s 0.5s ease-in-out infinite; }

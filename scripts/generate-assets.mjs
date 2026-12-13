@@ -68,11 +68,19 @@ const og = {
   en: { eyebrow: 'SOFTWARE DEVELOPER · VERACRUZ, MX', line: 'Code that leaves a mark.' },
 };
 const W = 1200, H = 630;
-const portrait = path('src/assets/images/martin-lara-portrait.jpg');
+const portrait = path('src/assets/images/martin-lara-cutout.png');
 const frame = { x: 800, y: 80, w: 320, h: 470 };
-const archMask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${frame.w}" height="${frame.h}">
-  <path d="M0 ${frame.w / 2} A${frame.w / 2} ${frame.w / 2} 0 0 1 ${frame.w} ${frame.w / 2} V${frame.h - 16} Q${frame.w} ${frame.h} ${frame.w - 16} ${frame.h} H16 Q0 ${frame.h} 0 ${frame.h - 16} Z" fill="#fff"/></svg>`);
-const photo = await sharp(portrait).resize(frame.w, frame.h, { fit: 'cover', position: 'top' }).composite([{ input: archMask, blend: 'dest-in' }]).png().toBuffer();
+const r = frame.w / 2;
+const archPath = `M${frame.x} ${frame.y + r} A${r} ${r} 0 0 1 ${frame.x + frame.w} ${frame.y + r} V${frame.y + frame.h - 16} Q${frame.x + frame.w} ${frame.y + frame.h} ${frame.x + frame.w - 16} ${frame.y + frame.h} H${frame.x + 16} Q${frame.x} ${frame.y + frame.h} ${frame.x} ${frame.y + frame.h - 16} Z`;
+// Recorte con fondo transparente: la cabeza sobresale del arco y los lados se recortan al marco.
+const cw = Math.round(frame.w * 1.55);
+const resized = await sharp(portrait).resize({ width: cw }).png().toBuffer({ resolveWithObject: true });
+const ch = resized.info.height;
+const cropped = await sharp(resized.data).extract({ left: Math.round((cw - frame.w) / 2), top: 0, width: frame.w, height: ch }).png().toBuffer();
+const sideMask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${frame.w}" height="${ch}">
+  <path d="M0 0H${frame.w}V${ch - 16}Q${frame.w} ${ch} ${frame.w - 16} ${ch}H16Q0 ${ch} 0 ${ch - 16}Z" fill="#fff"/></svg>`);
+const photo = await sharp(cropped).composite([{ input: sideMask, blend: 'dest-in' }]).png().toBuffer();
+const photoTop = frame.y + frame.h - ch;
 const ogMark = await sharp(markDark).resize({ height: 92 }).png().toBuffer();
 
 for (const [lang, t] of Object.entries(og)) {
@@ -89,6 +97,8 @@ for (const [lang, t] of Object.entries(og)) {
     <rect width="${W}" height="${H}" fill="${BG}"/>
     <rect width="${W}" height="${H}" fill="url(#g)"/>
     <circle cx="960" cy="300" r="300" fill="url(#h)"/>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1630"/><stop offset="1" stop-color="#0f1b2e"/></linearGradient>
+    <path d="${archPath}" fill="url(#a)" stroke="#f0f6fc" stroke-opacity=".08"/>
     <text x="180" y="122" font-family="Verdana, 'Nunito Sans', sans-serif" font-size="34" font-weight="700" fill="#e6edf3">tinnlaroli<tspan fill="#58a6ff">.dev</tspan></text>
     <text x="182" y="156" font-family="Verdana, 'Nunito Sans', sans-serif" font-size="16" font-weight="700" letter-spacing="2.2" fill="#8d96a0">${t.eyebrow}</text>
     <text x="80" y="300" font-family="Georgia, 'DM Serif Display', serif" font-size="84" fill="#e6edf3" letter-spacing="-2">Martín Lara</text>
@@ -99,7 +109,7 @@ for (const [lang, t] of Object.entries(og)) {
   await sharp(Buffer.from(bg))
     .composite([
       { input: ogMark, left: 80, top: 70 },
-      { input: photo, left: frame.x, top: frame.y },
+      { input: photo, left: frame.x, top: photoTop },
     ])
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(out(`og-${lang}.jpg`));
