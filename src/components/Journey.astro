@@ -10,7 +10,7 @@ const pins = ['pink', 'purple', 'cyan', 'orange'];
 ---
 <section class="journey-section section-pad" id={t.ids.journey} aria-labelledby="journey-title">
   <div class="wrap journey-grid">
-    <SectionHeading class="journey-heading" id="journey-title" number="05" eyebrow={j.eyebrow} title={j.title} accent={j.accent} text={j.text} />
+    <SectionHeading class="journey-heading" id="journey-title" eyebrow={j.eyebrow} title={j.title} accent={j.accent} text={j.text} />
     <ol class="timeline" role="list">
       {j.items.map((item, i) => (
         <li class="timeline-item" data-reveal style={`--d:${i}; --pin: var(--${pins[i % pins.length]})`}>

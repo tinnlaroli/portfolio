@@ -50,15 +50,15 @@ const shared = {
     'TypeScript', 'React', 'Astro', 'Python', 'Flutter', 'Node.js', 'FastAPI',
     'PostgreSQL', 'Docker', 'scikit-learn', 'Linux', 'GitHub Actions',
   ],
-  interests: ['✦ Star Wars', '✦ Marvel', '▦ Minecraft', '❀ Stardew Valley', '♫ Duki', '♫ Arctic Monkeys', '♫ twenty one pilots'],
+  interests: ['Star Wars', 'Marvel', 'Minecraft', 'Stardew Valley', 'Duki', 'Arctic Monkeys', 'twenty one pilots'],
 };
 
 export const content = {
   es: {
     meta: {
-      title: 'Martín Lara Olivares — Desarrollador de Software | Veracruz',
+      title: 'Martín Lara Olivares (tinnlaroli) · Desarrollador de Software en Veracruz',
       description:
-        'Martín Lara Olivares, desarrollador de software en Córdoba, Veracruz. Lidero proyectos de turismo inteligente, datos y apps móviles como WELLTUR y SMARTUR.',
+        'Portafolio de Martín Lara Olivares (tinnlaroli), desarrollador de software en Córdoba, Veracruz. Proyectos WELLTUR y SMARTUR, formación en la UTCV, blog y CV.',
       ogAlt: 'Martín Lara Olivares — Desarrollador de software',
       jobTitle: 'Desarrollador de software',
     },
@@ -200,6 +200,22 @@ export const content = {
       interestsLabel: 'Y cuando cierro la laptop…',
       interests:
         'me pierdo en una galaxia muy, muy lejana, construyo mundos, cuido mi granja o pongo música para el camino.',
+      portraitAlt: 'Martín Lara Olivares (tinnlaroli) sonriendo, con saco negro y camisa blanca',
+      educationLabel: 'Formación',
+      education: [
+        { school: 'Universidad Tecnológica del Centro de Veracruz (UTCV)', degree: 'Ingeniería en Desarrollo y Gestión de Software', detail: 'Promedio 9.74', period: '2025 — 2027' },
+        { school: 'Universidad Tecnológica del Centro de Veracruz (UTCV)', degree: 'TSU en Desarrollo de Software Multiplataforma', detail: 'Promedio 9.4', period: '2023 — 2025' },
+        { school: 'CBTis No. 47 · Córdoba, Veracruz', degree: 'Técnico en Programación', period: '2023' },
+      ],
+      certsLabel: 'Certificaciones',
+      certs: [
+        'Scrum Fundamentals Certified (SFC) · SCRUMstudy',
+        'Cisco CCNA: Introduction to Networks',
+        'Cisco CCNA: Switching, Routing and Wireless Essentials',
+        'Cisco: Introduction to IoT',
+        'Introduction to GitHub · Microsoft',
+        'Introduction to SQL · DataCamp',
+      ],
       languagesLabel: 'También me comunico en',
       languages: [
         { name: 'Español', level: 'nativo' },
@@ -245,10 +261,10 @@ export const content = {
       now: 'Actual',
     },
     contact: {
-      eyebrow: '¿Construimos algo juntos?',
-      title: 'Las buenas ideas',
-      accent: 'empiezan hablando.',
-      text: 'Abierto a colaborar, compartir ideas y conocer nuevos retos. Respondo en español, inglés o francés.',
+      eyebrow: 'Contacto',
+      title: 'Mi bandeja está',
+      accent: 'siempre abierta.',
+      text: 'Prácticas, proyectos, colaboraciones o una buena idea: escríbeme y te respondo en español, inglés o francés.',
       email: 'Escríbeme',
       copy: 'Copiar correo',
       copied: 'Correo copiado al portapapeles',
@@ -266,9 +282,9 @@ export const content = {
   },
   en: {
     meta: {
-      title: 'Martín Lara Olivares — Software Developer | Veracruz, MX',
+      title: 'Martín Lara Olivares (tinnlaroli) · Software Developer in Veracruz, MX',
       description:
-        'Martín Lara Olivares, software developer from Córdoba, Veracruz. I lead smart tourism, data and mobile app projects such as WELLTUR and SMARTUR.',
+        'Portfolio of Martín Lara Olivares (tinnlaroli), software developer from Córdoba, Veracruz, Mexico. WELLTUR and SMARTUR projects, UTCV education, blog and CV.',
       ogAlt: 'Martín Lara Olivares — Software developer',
       jobTitle: 'Software developer',
     },
@@ -409,6 +425,22 @@ export const content = {
       skillsLabel: 'Everyday tools',
       interestsLabel: 'When I close the laptop…',
       interests: 'I get lost in a galaxy far, far away, build worlds, tend my farm, or put on some music for the ride.',
+      portraitAlt: 'Martín Lara Olivares (tinnlaroli) smiling, wearing a black blazer and white shirt',
+      educationLabel: 'Education',
+      education: [
+        { school: 'Universidad Tecnológica del Centro de Veracruz (UTCV)', degree: 'B.Eng. in Software Development and Management', detail: '9.74 GPA (out of 10)', period: '2025 — 2027' },
+        { school: 'Universidad Tecnológica del Centro de Veracruz (UTCV)', degree: 'Higher Technician in Multiplatform Software Development', detail: '9.4 GPA (out of 10)', period: '2023 — 2025' },
+        { school: 'CBTis No. 47 · Córdoba, Veracruz', degree: 'Programming Technician', period: '2023' },
+      ],
+      certsLabel: 'Certifications',
+      certs: [
+        'Scrum Fundamentals Certified (SFC) · SCRUMstudy',
+        'Cisco CCNA: Introduction to Networks',
+        'Cisco CCNA: Switching, Routing and Wireless Essentials',
+        'Cisco: Introduction to IoT',
+        'Introduction to GitHub · Microsoft',
+        'Introduction to SQL · DataCamp',
+      ],
       languagesLabel: 'I also communicate in',
       languages: [
         { name: 'Español', level: 'native' },
@@ -454,10 +486,10 @@ export const content = {
       now: 'Current',
     },
     contact: {
-      eyebrow: 'Shall we build something together?',
-      title: 'Good ideas',
-      accent: 'start with a conversation.',
-      text: "Open to collaborating, exchanging ideas and taking on new challenges. I reply in Spanish, English or French.",
+      eyebrow: 'Contact',
+      title: 'My inbox is',
+      accent: 'always open.',
+      text: 'Internships, projects, collaborations or just a good idea: write to me and I will reply in Spanish, English or French.',
       email: 'Email me',
       copy: 'Copy email',
       copied: 'Email copied to clipboard',

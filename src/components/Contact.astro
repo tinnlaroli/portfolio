@@ -1,7 +1,6 @@
 ---
-import Logo from './Logo.astro';
 import Icon, { type IconName } from './Icon.astro';
-import { blogPaths, content, paths, site, type Lang } from '../i18n/content';
+import { content, site, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -15,66 +14,38 @@ const socials = [
   { name: 'Facebook', icon: 'facebook', href: site.socials.facebook },
   ...site.gaming.filter((g) => g.href).map((g) => ({ name: g.platform, icon: 'gamepad', href: g.href! })),
 ] as { name: string; icon: IconName; href: string }[];
-const year = new Date().getFullYear();
 ---
 <section class="contact-section section-pad" id={t.ids.contact} aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="contact-card" data-reveal>
-      <div class="contact-orbit orbit-one" aria-hidden="true"></div>
-      <div class="contact-orbit orbit-two" aria-hidden="true"></div>
-      <div class="contact-content">
-        <p class="eyebrow"><span class="section-number">06</span>{c.eyebrow}</p>
-        <h2 id="contact-title">{c.title} <span class="contact-accent">{c.accent}</span></h2>
-        <p class="contact-text">{c.text}</p>
+  <div class="wrap contact-block" data-reveal>
+    <div class="contact-head">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="contact-title">{c.title} <span class="contact-accent">{c.accent}</span></h2>
+      <p class="contact-text">{c.text}</p>
+    </div>
 
-        <div class="contact-actions">
-          <a class="button button-primary" href={`mailto:${site.email}`}>
-            <Icon name="mail" size={18} />
-            {c.email}
-          </a>
-          <button class="button button-ghost" type="button" data-copy={site.email} data-copied={c.copied}>
-            <span class="copy-icon"><Icon name="copy" size={18} /></span>
-            <span class="check-icon"><Icon name="check" size={18} /></span>
-            <span class="copy-email">{site.email}</span>
-            <span class="visually-hidden">— {c.copy}</span>
-          </button>
-          <a class="button button-ghost" href={site.cv} download>
-            <Icon name="download" size={18} />
-            {ui[lang].hero.cv}
-            <small class="button-meta">{ui[lang].hero.cvMeta}</small>
-          </a>
-        </div>
+    <div class="contact-mail">
+      <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <button class="button button-ghost" type="button" data-copy={site.email} data-copied={c.copied}>
+        <span class="copy-icon"><Icon name="copy" size={18} /></span>
+        <span class="check-icon"><Icon name="check" size={18} /></span>
+        {c.copy}
+      </button>
+    </div>
 
-        <p class="contact-elsewhere">{c.elsewhere}</p>
-        <ul class="contact-socials" role="list">
-          {socials.map((s) => (
-            <li>
-              <a href={s.href} target="_blank" rel="noopener me">
-                <Icon name={s.icon} size={18} />
-                <span>{s.name}</span>
-                <span class="visually-hidden">{t.a11y.newTab}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <Logo class="contact-signature" size={120} />
+    <div class="contact-row">
+      <a class="contact-tile" href={site.cv} download>
+        <span class="tile-label">{ui[lang].hero.cv}</span>
+        <span class="tile-meta">{ui[lang].hero.cvMeta}</span>
+        <Icon name="download" size={20} />
+      </a>
+      {socials.slice(0, 2).map((s) => (
+        <a class="contact-tile" href={s.href} target="_blank" rel="noopener me">
+          <span class="tile-label">{s.name}</span>
+          <span class="tile-meta">{s.href.replace('https://', '').replace('www.', '')}</span>
+          <Icon name="arrow-up-right" size={20} />
+          <span class="visually-hidden">{t.a11y.newTab}</span>
+        </a>
+      ))}
     </div>
   </div>
 </section>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
-      <Logo class="wordmark-symbol" size={34} eager />
-      <span class="wordmark-text">tinnlaroli<span>.dev</span></span>
-    </a>
-    <nav class="footer-nav" aria-label={lang === 'es' ? 'Navegación del pie de página' : 'Footer navigation'}>
-      {t.nav.map((item) => <a href={`${paths[lang]}${item.href}`}>{item.label}</a>)}
-      <a href={blogPaths[lang]}>Blog</a>
-    </nav>
-    <p class="footer-note">© {year} {site.name} · {t.footer.made}</p>
-    <a href="#contenido" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
-  </div>
-</footer>
-

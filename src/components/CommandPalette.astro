@@ -3,6 +3,7 @@ import Icon, { type IconName } from './Icon.astro';
 import { blogPaths, content, languages, paths, site, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 import Logo from './Logo.astro';
+import { projectUrl } from '../lib/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +20,10 @@ const groups: { title: string; items: Item[] }[] = [
       ...t.nav.map((n) => ({ label: n.label, icon: 'arrow-right' as IconName, href: `${paths[lang]}${n.href}` })),
       { label: p.blog, icon: 'rss', href: blogPaths[lang], keywords: 'blog articles artículos posts' },
     ],
+  },
+  {
+    title: ui[lang].footer.projects,
+    items: t.projects.items.map((pr) => ({ label: `${pr.name} · ${pr.category}`, icon: 'arrow-right' as IconName, href: projectUrl(lang, pr.id), keywords: 'proyecto project' })),
   },
   {
     title: p.groups.actions,

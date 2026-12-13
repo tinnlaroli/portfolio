@@ -1,0 +1,125 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import ProjectArt from './ProjectArt.astro';
+import { content, languages, paths, site, type Lang, type ProjectId } from '../i18n/content';
+import { ui } from '../i18n/ui';
+import { gallery, getProject, highlights, projectIds, projectUrl } from '../lib/projects';
+
+interface Props { lang: Lang; id: ProjectId }
+const { lang, id } = Astro.props;
+const t = content[lang];
+const u = ui[lang].project;
+const project = getProject(lang, id);
+const other = languages.find((l) => l !== lang)!;
+const alternates = { [lang]: projectUrl(lang, id), [other]: projectUrl(other, id) } as Record<Lang, string>;
+const next = getProject(lang, projectIds[(projectIds.indexOf(id) + 1) % projectIds.length]);
+
+const shots = await Promise.all(
+  gallery[id].map(async (shot) => ({
+    ...shot,
+    full: await getImage({ src: shot.src, width: Math.min(shot.src.width, 1800), format: 'webp', quality: 82 }),
+  })),
+);
+
+const title = `${project.name} · ${project.category} — ${site.name}`;
+const schema = {
+  '@type': 'CreativeWork',
+  '@id': `${site.url}${projectUrl(lang, id)}#project`,
+  name: project.name,
+  headline: `${project.name}: ${project.lead}`,
+  description: project.description,
+  inLanguage: lang,
+  dateCreated: project.year,
+  url: `${site.url}${projectUrl(lang, id)}`,
+  keywords: project.tags.join(', '),
+  author: { '@id': `${site.url}/#person` },
+  creator: { '@id': `${site.url}/#person` },
+  image: `${site.url}${shots[0]?.full.src ?? ''}`,
+};
+---
+<BaseLayout lang={lang} title={title} description={`${project.lead} ${project.description}`.slice(0, 158)} alternates={alternates} ogType="website" schema={schema}>
+  <Header lang={lang} page="project" altPath={projectUrl(other, id)} />
+  <main id="contenido" tabindex="-1" class:list={['project-page', `project-${id}`]}>
+    <section class="wrap project-hero">
+      <a class="back-link anim-in" style="--i:0" href={`${paths[lang]}#${t.ids.projects}`}><Icon name="arrow-left" size={16} />{u.back}</a>
+      <p class="eyebrow anim-in" style="--i:1">{project.year} · {project.category}</p>
+      <h1 class="project-title anim-in" style="--i:2">{project.name}</h1>
+      <p class="project-page-lead anim-in" style="--i:3">{project.lead}</p>
+      <dl class="project-page-meta anim-in" style="--i:4">
+        <div><dt>{t.projects.roleLabel}</dt><dd>{project.role}</dd></div>
+        <div><dt>{t.projects.teamLabel}</dt><dd>{project.team}</dd></div>
+        <div><dt>{u.year}</dt><dd>{project.year}</dd></div>
+      </dl>
+      <div class="project-page-actions anim-in" style="--i:5">
+        <a class="button button-primary" href={project.link.href} target="_blank" rel="noopener">
+          {u.repo}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
+        </a>
+        {project.award && <p class="project-award">{project.award}</p>}
+      </div>
+    </section>
+
+    <section class="wrap project-preview anim-in" style="--i:6" aria-label={project.label}>
+      <ProjectArt id={id} lang={lang} index={0} label={project.label} />
+    </section>
+
+    <section class="wrap project-body section-pad" aria-labelledby="about-project">
+      <div>
+        <p class="eyebrow">{u.about}</p>
+        <h2 id="about-project" class="project-body-title">{project.description}</h2>
+      </div>
+      <div>
+        <h3 class="block-label">{u.did}</h3>
+        <ul class="project-highlights" role="list">
+          {highlights[lang][id].map((h) => <li>{h}</li>)}
+        </ul>
+        {project.stats && (
+          <dl class="project-stats">
+            {project.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+        )}
+        <h3 class="block-label">{u.stack}</h3>
+        <ul class="tag-row" role="list">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap project-gallery-section" aria-labelledby="gallery-title">
+      <p class="eyebrow">{u.gallery}</p>
+      <h2 id="gallery-title" class="visually-hidden">{u.gallery} · {project.name}</h2>
+      <ul class="project-gallery" role="list">
+        {shots.map((shot, i) => (
+          <li class:list={['shot', { 'shot-wide': i === 0 && shots.length > 2, 'shot-contain': shot.fit === 'contain' }]}>
+            <button type="button" class="shot-trigger" data-lightbox={shot.full.src} data-alt={shot.alt[lang]} data-caption={shot.caption[lang]} aria-label={`${t.a11y.enlarge}: ${shot.caption[lang]}`}>
+              <Picture src={shot.src} alt={shot.alt[lang]} formats={['avif', 'webp']} widths={[480, 800, 1200].filter((w) => w <= shot.src.width).concat(shot.src.width < 480 ? [shot.src.width] : [])} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" />
+            </button>
+            <p class="shot-caption">{shot.caption[lang]}</p>
+          </li>
+        ))}
+      </ul>
+      {shots.length < 3 && <p class="gallery-note">{u.morePhotos}</p>}
+    </section>
+
+    <section class="wrap project-next section-pad">
+      <a class="next-card" href={projectUrl(lang, next.id)}>
+        <span class="eyebrow">{u.next}</span>
+        <span class="next-name">{next.name}</span>
+        <span class="next-lead">{next.lead}</span>
+        <Icon name="arrow-right" size={28} />
+      </a>
+    </section>
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label={u.gallery}>
+      <form method="dialog" class="lightbox-close-form">
+        <button class="icon-button lightbox-close" aria-label={t.a11y.close}><Icon name="close" /></button>
+      </form>
+      <figure>
+        <img alt="" data-lightbox-img decoding="async" />
+        <figcaption data-lightbox-caption></figcaption>
+      </figure>
+    </dialog>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

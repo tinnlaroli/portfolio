@@ -23,7 +23,7 @@ const photos = await Promise.all(
 ---
 <section class="field-section section-pad" id={t.ids.field} aria-labelledby="field-title">
   <div class="wrap">
-    <SectionHeading id="field-title" number="03" eyebrow={f.eyebrow} title={f.title} accent={f.accent} text={f.text} />
+    <SectionHeading id="field-title" eyebrow={f.eyebrow} title={f.title} accent={f.accent} text={f.text} />
     <ul class="field-gallery" role="list">
       {photos.map((photo, i) => (
         <li class:list={['field-card', { 'field-card-wide': i === 0 }]} data-reveal style={`--d:${i}`}>

@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
+import portrait from '../assets/images/martin-lara-about.jpg';
 import { content, site, shared, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -12,8 +14,20 @@ const g = ui[lang].gaming;
 <section class="about-section section-pad" id={t.ids.about} aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div class="about-heading" data-reveal>
-      <p class="eyebrow"><span class="section-number">04</span>{a.eyebrow}</p>
+      <p class="eyebrow">{a.eyebrow}</p>
       <h2 id="about-title">{a.title} <span class="heading-accent">{a.accent}</span></h2>
+      <figure class="about-portrait" data-reveal="scale">
+        <Picture
+          src={portrait}
+          alt={a.portraitAlt}
+          formats={['avif', 'webp']}
+          widths={[320, 400]}
+          sizes="(max-width: 760px) 300px, 340px"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{site.name} <span>· {site.handle}</span></figcaption>
+      </figure>
       <a class="button button-ghost" href={site.socials.linkedin} target="_blank" rel="noopener me">
         <Icon name="linkedin" size={16} />
         {a.cta}
@@ -32,53 +46,52 @@ const g = ui[lang].gaming;
         </ul>
       </div>
 
-      <div class="about-cards" data-reveal>
-        <div class="about-card">
-          <h3 class="block-label">{a.languagesLabel}</h3>
-          <ul class="language-list" role="list">
-            {a.languages.map((l) => <li><span>{l.name}</span><b>{l.level}</b></li>)}
-          </ul>
-        </div>
-        <div class="about-card">
-          <h3 class="block-label">{a.interestsLabel}</h3>
-          <p class="interests-copy">{a.interests}</p>
-          <ul class="interest-tags" role="list">
-            {shared.interests.map((i) => <li>{i}</li>)}
-          </ul>
-        </div>
-        {site.gaming.length > 0 && (
-          <div class="about-card gaming-card">
-            <h3 class="block-label"><Icon name="gamepad" size={16} />{g.title}</h3>
-            <p class="interests-copy">{g.text}</p>
-            <ul class="gamer-tags" role="list">
-              {site.gaming.map((p) => (
-                <li>
-                  <span class="gamer-platform">{p.platform}</span>
-                  {p.href ? (
-                    <a href={p.href} target="_blank" rel="noopener me" class="gamer-id">{p.id}<Icon name="arrow-up-right" size={14} /><span class="visually-hidden">{t.a11y.newTab}</span></a>
-                  ) : (
-                    <span class="gamer-id">{p.id}</span>
-                  )}
-                  <button type="button" class="gamer-copy" data-copy={p.id} data-copied={`${p.platform}: ${p.id}`} aria-label={`${g.copy} ${p.platform} ${p.id}`}>
-                    <span class="copy-icon"><Icon name="copy" size={14} /></span><span class="check-icon"><Icon name="check" size={14} /></span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      <div class="about-block education-block" data-reveal>
+        <h3 class="block-label">{a.educationLabel}</h3>
+        <ol class="education-list" role="list">
+          {a.education.map((e) => (
+            <li>
+              <span class="edu-period">{e.period}</span>
+              <div>
+                <p class="edu-degree">{e.degree}</p>
+                <p class="edu-school">{e.school}{'detail' in e && e.detail && <span> · {e.detail}</span>}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3 class="block-label cert-label">{a.certsLabel}</h3>
+        <ul class="cert-list" role="list">
+          {a.certs.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+
+      <div class="about-block" data-reveal>
+        <h3 class="block-label">{a.interestsLabel}</h3>
+        <p class="interests-copy">{a.interests}</p>
+        <ul class="interest-tags" role="list">
+          {shared.interests.map((i) => <li>{i}</li>)}
+        </ul>
       </div>
     </div>
   </div>
-</section>
 
-<section class="numbers-band" aria-label={a.eyebrow}>
-  <dl class="wrap numbers-grid">
-    {t.numbers.map((n, i) => (
-      <div data-reveal style={`--d:${i}`}>
-        <dt>{n.label}</dt>
-        <dd data-count={'count' in n ? n.count : undefined} data-decimals={'decimals' in n ? n.decimals : undefined}>{n.value}</dd>
+  {site.gaming.map((p) => (
+    <div class="wrap gamer-card" data-reveal>
+      <div class="gamer-info">
+        <p class="gamer-kicker">{g.kicker} · {p.platform}</p>
+        <p class="gamer-tag">{p.id}</p>
+        <p class="gamer-playing">{g.playing}: <b>{g.games.join(' · ')}</b></p>
       </div>
-    ))}
-  </dl>
+      <div class="gamer-actions">
+        {p.href && (
+          <a class="button button-primary" href={p.href} target="_blank" rel="noopener me">{g.open}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span></a>
+        )}
+        <button type="button" class="button button-ghost" data-copy={p.id} data-copied={`${p.platform}: ${p.id}`}>
+          <span class="copy-icon"><Icon name="copy" size={18} /></span><span class="check-icon"><Icon name="check" size={18} /></span>
+          {g.copy} {g.label}
+        </button>
+      </div>
+      <span class="gamer-ghost" aria-hidden="true">{p.id}</span>
+    </div>
+  ))}
 </section>

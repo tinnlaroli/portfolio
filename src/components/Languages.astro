@@ -1,0 +1,28 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = ui[lang].langs;
+const scale = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+---
+<section class="langs-section section-pad" aria-labelledby="langs-title">
+  <div class="wrap">
+    <SectionHeading id="langs-title" eyebrow={l.eyebrow} title={l.title} accent={l.accent} text={l.text} />
+    <ul class="lang-grid" role="list">
+      {l.items.map((item, i) => (
+        <li class:list={['lang-card', `lang-${i}`]} data-reveal style={`--d:${i}`}>
+          <p class="lang-hello" lang={['es', 'en', 'fr'][i]} aria-hidden="true">{item.hello}</p>
+          <h3 class="lang-name">{item.name}</h3>
+          <p class="lang-level">{item.level}</p>
+          <div class="lang-meter" role="img" aria-label={`${l.scale}: ${item.level}`}>
+            {scale.map((s, j) => <span class:list={{ 'is-on': j < item.cefr }}>{s}</span>)}
+          </div>
+          <p class="lang-note">{item.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
