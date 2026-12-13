@@ -33,9 +33,9 @@ const files = { welltur: a.welltur.file, smartur: a.smartur.file, mdsystems: a.m
           <div class="wt-bar is-model" style="--v:0.80"><span>0.80</span><i></i><small>{a.welltur.model}</small></div>
         </div>
         <ul class="wt-tiles" role="list">
-          <li><strong>96%</strong><span>{a.welltur.satisfaction}</span></li>
-          <li><strong>49%</strong><span>{a.welltur.stress}</span></li>
-          <li><strong>{fmt(1121)}</strong><span>{a.welltur.businesses}</span></li>
+          <li><strong data-count="96" data-suffix="%">96%</strong><span>{a.welltur.satisfaction}</span></li>
+          <li><strong data-count="49" data-suffix="%">49%</strong><span>{a.welltur.stress}</span></li>
+          <li><strong data-count="1121">{fmt(1121)}</strong><span>{a.welltur.businesses}</span></li>
         </ul>
       </div>
     )}

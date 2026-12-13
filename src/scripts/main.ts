@@ -85,9 +85,22 @@ $$<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
 });
 
 /* ---------- Contadores ---------- */
+/** Espera a que la pantalla de carga se vaya, para que el conteo se vea. */
+const afterIntro = (fn: () => void) => {
+  if (!root.classList.contains('intro-on') || root.classList.contains('intro-done')) return fn();
+  const mo = new MutationObserver(() => {
+    if (!root.classList.contains('intro-on') || root.classList.contains('intro-done')) {
+      mo.disconnect();
+      setTimeout(fn, 250);
+    }
+  });
+  mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+};
+
 const countUp = (el: HTMLElement) => {
   const target = Number(el.dataset.count);
-  if (!Number.isFinite(target) || reducedMotion.matches) return;
+  if (!Number.isFinite(target) || reducedMotion.matches || el.dataset.counted) return;
+  el.dataset.counted = '1';
   const decimals = Number(el.dataset.decimals || 0);
   const suffix = el.dataset.suffix ?? '';
   const fmt = new Intl.NumberFormat('en-US', { // igual que el texto final (9.74, 1,121)
@@ -95,16 +108,37 @@ const countUp = (el: HTMLElement) => {
     maximumFractionDigits: decimals,
   });
   const final = el.textContent;
-  const start = performance.now();
   el.style.minWidth = `${el.offsetWidth}px`;
-  const step = (now: number) => {
-    // rAF puede entregar un timestamp anterior a `start`: se acota a [0, 1].
-    const p = Math.min(Math.max((now - start) / 1400, 0), 1);
-    el.textContent = fmt.format(target * (1 - Math.pow(1 - p, 4))) + suffix;
-    if (p < 1) requestAnimationFrame(step);
-    else el.textContent = final;
-  };
-  requestAnimationFrame(step);
+  if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+  el.textContent = fmt.format(0) + suffix;
+  // Números chicos suben de uno en uno, con un pequeño salto en cada paso.
+  const small = decimals === 0 && target <= 12;
+  const duration = small ? 350 + target * 230 : 1600;
+  let last = '';
+  afterIntro(() => {
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(Math.max((now - start) / duration, 0), 1);
+      const eased = small ? p : 1 - Math.pow(1 - p, 4);
+      const value = small ? Math.round(target * eased) : target * eased;
+      const text = fmt.format(value) + suffix;
+      if (text !== last) {
+        el.textContent = text;
+        if (small) {
+          el.classList.remove('count-tick');
+          void el.offsetWidth;
+          el.classList.add('count-tick');
+        }
+        last = text;
+      }
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        el.textContent = final;
+        el.classList.add('count-done');
+      }
+    };
+    requestAnimationFrame(step);
+  });
 };
 
 /* ---------- Aparición al hacer scroll ---------- */

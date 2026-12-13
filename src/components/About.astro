@@ -1,4 +1,6 @@
 ---
+import InterestIcon from './InterestIcon.astro';
+import { techIcon } from '../lib/tech';
 import TechList from './TechList.astro';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -60,7 +62,19 @@ const g = ui[lang].gaming;
         </ol>
         <h3 class="block-label cert-label">{a.certsLabel}</h3>
         <ul class="cert-list" role="list">
-          {a.certs.map((c) => <li>{c}</li>)}
+          {a.certs.map((c, i) => {
+            const ic = 'icon' in c && c.icon ? techIcon(c.icon) : null;
+            return (
+              <li class="cert-badge" style={`--i:${i};--brand:${ic ? ic.color : 'var(--pink)'}`} title={c.full}>
+                <span class="cert-medal" aria-hidden="true">
+                  {ic ? <svg viewBox="0 0 24 24" width="26" height="26"><path d={ic.path} /></svg> : <span class="cert-mark">{'mark' in c ? c.mark : ''}</span>}
+                </span>
+                <span class="cert-name">{c.short}</span>
+                <span class="cert-issuer">{c.issuer}</span>
+                <span class="visually-hidden">{c.full}</span>
+              </li>
+            );
+          })}
         </ul>
         <a class="credly-link" href={site.socials.credly} target="_blank" rel="noopener">
           <Icon name="badge" size={20} />
@@ -73,8 +87,8 @@ const g = ui[lang].gaming;
       <div class="about-block" data-reveal>
         <h3 class="block-label">{a.interestsLabel}</h3>
         <p class="interests-copy">{a.interests}</p>
-        <ul class="interest-tags" role="list">
-          {shared.interests.map((i) => <li>{i}</li>)}
+        <ul class="interest-tags tech-row" role="list">
+          {shared.interests.map((i) => <li class="tech-chip interest-chip" data-name={i}><InterestIcon name={i} /><span class="visually-hidden">{i}</span></li>)}
         </ul>
       </div>
     </div>
