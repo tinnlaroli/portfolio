@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../Header.astro';
+import Footer from '../Footer.astro';
 import Icon from '../Icon.astro';
 import portrait from '../../assets/images/martin-lara-profile.jpg';
 import { blogPaths, content, locales, paths, site, type Lang } from '../../i18n/content';
@@ -138,14 +139,5 @@ const schema = {
       </footer>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
-        <span class="wordmark-symbol" aria-hidden="true">m<span>.</span></span>
-        <span class="wordmark-text">martín lara</span>
-      </a>
-      <p class="footer-note">© {new Date().getFullYear()} {site.name} · {t.footer.made}</p>
-      <a href="#contenido" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
-    </div>
-  </footer>
+  <Footer lang={lang} />
 </BaseLayout>

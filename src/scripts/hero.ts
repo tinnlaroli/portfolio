@@ -1,21 +1,22 @@
-import { $, $$, finePointer, reducedMotion, root, storage } from './dom';
+import { $, $$, finePointer, reducedMotion, root } from './dom';
 
-/** Escena de carga: contador, cortina y bandera de sesión para no repetirla. */
+/** Pantalla de carga: se muestra en cada carga y se va cuando la página terminó (mín. 1.5 s, máx. 3.5 s). */
 export function initIntro() {
   const intro = $('[data-intro]');
   if (!intro || !root.classList.contains('intro-on')) {
     intro?.remove();
     return;
   }
-  storage.set('portfolio-intro', '1', true);
   const count = $('[data-intro-count]', intro);
-  const duration = 1200;
+  const minTime = 1500;
   const start = performance.now();
+  let loaded = document.readyState === 'complete';
   let done = false;
 
   const finish = () => {
     if (done) return;
     done = true;
+    if (count) count.textContent = '100';
     root.classList.add('intro-done');
     setTimeout(() => {
       root.classList.remove('intro-on', 'intro-done');
@@ -23,11 +24,16 @@ export function initIntro() {
     }, 900);
   };
   const tick = (now: number) => {
-    const p = Math.min(Math.max((now - start) / duration, 0), 1);
-    if (count) count.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * 100));
-    if (p < 1 && !done) requestAnimationFrame(tick);
-    else setTimeout(finish, 150);
+    if (done) return;
+    const elapsed = now - start;
+    // Avanza hasta 90 % solo; el último tramo llega cuando la página cargó.
+    const p = Math.min(elapsed / minTime, 1);
+    const shown = loaded ? p : Math.min(p, 0.9);
+    if (count) count.textContent = String(Math.round((1 - Math.pow(1 - shown, 3)) * 100));
+    if ((loaded && p >= 1) || elapsed > 3500) setTimeout(finish, 180);
+    else requestAnimationFrame(tick);
   };
+  addEventListener('load', () => (loaded = true), { once: true });
   requestAnimationFrame(tick);
   $('[data-intro-skip]', intro)?.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });

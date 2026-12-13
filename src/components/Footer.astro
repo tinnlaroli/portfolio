@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { blogPaths, content, paths, site, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+import { projectUrl } from '../lib/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const f = ui[lang].footer;
+const year = new Date().getFullYear();
+const socials = [
+  { name: 'GitHub', icon: 'github', href: site.socials.github },
+  { name: 'LinkedIn', icon: 'linkedin', href: site.socials.linkedin },
+  { name: 'Instagram', icon: 'instagram', href: site.socials.instagram },
+  { name: 'Facebook', icon: 'facebook', href: site.socials.facebook },
+] as { name: string; icon: IconName; href: string }[];
+---
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="wordmark" href={paths[lang]} aria-label={t.a11y.home}>
+        <Logo class="wordmark-symbol" size={40} />
+        <span class="wordmark-text">tinnlaroli<span>.dev</span></span>
+      </a>
+      <p class="footer-slogan">{f.slogan}</p>
+      <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>{f.status} · {t.hero.location}</p>
+    </div>
+
+    <nav class="footer-col" aria-label={f.explore}>
+      <p class="footer-title">{f.explore}</p>
+      <ul role="list">
+        {t.nav.map((item) => <li><a href={`${paths[lang]}${item.href}`}>{item.label}</a></li>)}
+        <li><a href={blogPaths[lang]}>Blog</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label={f.projects}>
+      <p class="footer-title">{f.projects}</p>
+      <ul role="list">
+        {t.projects.items.map((p) => <li><a href={projectUrl(lang, p.id)}>{p.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <p class="footer-title">{f.contact}</p>
+      <ul role="list">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.cv} download>{ui[lang].hero.cv}</a></li>
+      </ul>
+      <ul class="footer-socials" role="list">
+        {socials.map((s) => (
+          <li><a class="icon-button" href={s.href} target="_blank" rel="noopener me" aria-label={`${s.name} ${t.a11y.newTab}`}><Icon name={s.icon} size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <p class="footer-giant" aria-hidden="true">tinnlaroli<span>.dev</span></p>
+
+  <div class="wrap footer-bottom">
+    <p>© {year} {site.name} ({site.handle}) · {f.built}</p>
+    <a href="#contenido" class="back-top">{t.footer.top}<Icon name="arrow-up" size={16} /></a>
+  </div>
+</footer>

@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { blogPaths, content, shared, site, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -24,7 +23,7 @@ const data = {
 <section class="terminal-section section-pad" aria-labelledby="terminal-title">
   <div class="wrap terminal-grid">
     <div class="terminal-copy" data-reveal>
-      <p class="eyebrow"><span class="section-number">✳</span>{term.eyebrow}</p>
+      <p class="eyebrow">{term.eyebrow}</p>
       <h2 id="terminal-title">{term.title} <span class="heading-accent">{term.accent}</span></h2>
       <p class="section-text">{term.text}</p>
       <ul class="terminal-hints" role="list">
@@ -37,7 +36,7 @@ const data = {
     <div class="terminal" data-terminal data-terminal-data={JSON.stringify(data)} data-reveal style="--d:1">
       <div class="terminal-bar" aria-hidden="true">
         <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-        <span class="terminal-title"><Icon name="terminal" size={14} /> tinn@veracruz: ~</span>
+        <span class="terminal-title">tinn@veracruz: ~</span>
       </div>
       <div class="terminal-body" data-terminal-body>
         <div class="terminal-output" data-terminal-output role="log" aria-live="polite" aria-label={term.label}>

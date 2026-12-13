@@ -3,62 +3,38 @@ import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
 import ProjectArt from './ProjectArt.astro';
 import { content, type Lang } from '../i18n/content';
+import { ui } from '../i18n/ui';
+import { projectUrl } from '../lib/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = content[lang];
 const p = t.projects;
+const u = ui[lang].project;
 ---
 <section class="projects-section section-pad" id={t.ids.projects} aria-labelledby="projects-title">
   <div class="wrap">
-    <SectionHeading id="projects-title" number="02" eyebrow={p.eyebrow} title={p.title} accent={p.accent} text={p.text} />
+    <SectionHeading id="projects-title" eyebrow={p.eyebrow} title={p.title} accent={p.accent} text={p.text} />
 
-    <ol class="project-list" role="list">
+    <ul class="project-grid" role="list">
       {p.items.map((project, index) => (
-        <li class:list={['project-feature', `project-${project.id}`]} data-reveal>
-          <div class="project-media" data-tilt-soft>
-            <ProjectArt id={project.id} lang={lang} index={index} label={project.label} />
-          </div>
-
-          <div class="project-copy">
-            <p class="project-kicker"><span class="project-dot" aria-hidden="true"></span>{project.year} · {project.category}</p>
-            <h3>{project.name}</h3>
-            <p class="project-lead">{project.lead}</p>
-            <p class="project-description">{project.description}</p>
-
-            <dl class="project-meta">
-              <div><dt>{p.roleLabel}</dt><dd>{project.role}</dd></div>
-              <div><dt>{p.teamLabel}</dt><dd>{project.team}</dd></div>
-            </dl>
-
-            {project.stats && (
-              <dl class="project-stats">
-                {project.stats.map((s) => (
-                  <div>
-                    <dt>{s.label}</dt>
-                    <dd data-count={s.count} data-decimals={s.decimals} data-suffix={s.value.endsWith('%') ? '%' : undefined}>{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-
-            <ul class="tag-row" aria-label={p.stackLabel}>
-              {project.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-
-            <div class="project-footer">
-              <a class="project-link" href={project.link.href} target="_blank" rel="noopener">
-                {project.link.label}
-                <span class="visually-hidden">{t.a11y.newTab}</span>
-                <Icon name="arrow-up-right" size={18} />
-              </a>
-              {project.award && (
-                <p class="project-award"><Icon name="spark" size={16} />{project.award}</p>
-              )}
+        <li class:list={['project-card', `project-${project.id}`, { 'is-featured': index === 0 }]} data-reveal style={`--d:${index}`}>
+          <a href={projectUrl(lang, project.id)} class="project-card-link">
+            <div class="project-card-media" aria-hidden="true">
+              <ProjectArt id={project.id} lang={lang} index={index} label={project.label} />
             </div>
-          </div>
+            <div class="project-card-copy">
+              <p class="project-kicker"><span class="project-dot" aria-hidden="true"></span>{project.year} · {project.category}</p>
+              <h3>{project.name}</h3>
+              <p class="project-lead">{project.lead}</p>
+              <ul class="tag-row" aria-label={p.stackLabel}>
+                {project.tags.slice(0, 5).map((tag) => <li>{tag}</li>)}
+              </ul>
+              <span class="project-more">{u.view}<Icon name="arrow-right" size={18} /></span>
+            </div>
+          </a>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>

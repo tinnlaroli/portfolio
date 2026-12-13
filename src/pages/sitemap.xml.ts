@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { blogPaths, languages, locales, paths, site, type Lang } from '../i18n/content';
 import { getPosts, getTranslation, postLang, postUrl } from '../lib/blog';
+import { projectIds, projectUrl } from '../lib/projects';
 
 type Entry = { loc: string; lastmod: Date; alternates: Partial<Record<Lang, string>> };
 
@@ -17,6 +18,10 @@ export const GET: APIRoute = async () => {
   const entries: Entry[] = [
     ...languages.map((l) => ({ loc: paths[l], lastmod: now, alternates: paths })),
     ...languages.map((l) => ({ loc: blogPaths[l], lastmod: now, alternates: blogPaths })),
+    ...projectIds.flatMap((id) => {
+      const alternates = Object.fromEntries(languages.map((l) => [l, projectUrl(l, id)])) as Record<Lang, string>;
+      return languages.map((l) => ({ loc: projectUrl(l, id), lastmod: now, alternates }));
+    }),
   ];
   for (const lang of languages) {
     for (const post of await getPosts(lang)) {

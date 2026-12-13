@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean;
   /** Rutas de esta página por idioma (para canonical y hreflang). Por defecto, la portada. */
   alternates?: Partial<Record<Lang, string>>;
-  /** Muestra la escena de carga en la primera visita de la sesión. */
+  /** Muestra la pantalla de carga en cada carga de página (por defecto, sí). */
   intro?: boolean;
   /** Datos estructurados adicionales (p. ej. BlogPosting). */
   schema?: Record<string, unknown>;
@@ -22,7 +22,7 @@ interface Props {
   article?: { published: Date; modified?: Date; tags?: string[] };
 }
 
-const { lang, noindex = false, intro = false, schema, ogType = 'profile', article } = Astro.props;
+const { lang, noindex = false, intro = true, schema, ogType = 'profile', article } = Astro.props;
 const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? paths;
 const t = content[lang];
 const title = Astro.props.title ?? t.meta.title;
@@ -37,8 +37,8 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
       url: `${site.url}/`,
-      name: site.name,
-      alternateName: site.handle,
+      name: `${site.name} · ${site.handle}`,
+      alternateName: [site.handle, 'tinnlaroli.dev', site.name],
       inLanguage: languages.map((l) => locales[l]),
     },
     schema ?? {
@@ -55,13 +55,33 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${site.url}/#person`,
       name: site.name,
-      alternateName: site.handle,
+      givenName: 'Martín',
+      familyName: 'Lara Olivares',
+      alternateName: [site.handle, 'Tinn Laroli', 'Martin Lara Olivares', 'Martín Lara', 'Martin Lara'],
       jobTitle: t.meta.jobTitle,
+      description: t.meta.description,
       url: `${site.url}/`,
-      image: ogImage,
+      mainEntityOfPage: `${site.url}/`,
+      image: {
+        '@type': 'ImageObject',
+        url: `${site.url}/martin-lara-olivares.jpg`,
+        width: 640,
+        height: 640,
+        caption: site.name,
+      },
       email: `mailto:${site.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Córdoba', addressRegion: 'Veracruz', addressCountry: 'MX' },
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Tecnológica del Centro de Veracruz', alternateName: 'UTCV' },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universidad Tecnológica del Centro de Veracruz', alternateName: 'UTCV', address: { '@type': 'PostalAddress', addressLocality: 'Cuitláhuac', addressRegion: 'Veracruz', addressCountry: 'MX' } },
+        { '@type': 'HighSchool', name: 'CBTis No. 47', address: { '@type': 'PostalAddress', addressLocality: 'Córdoba', addressRegion: 'Veracruz', addressCountry: 'MX' } },
+      ],
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'TSU en Desarrollo de Software Multiplataforma', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'UTCV' } },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'Scrum Fundamentals Certified (SFC)' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'Cisco CCNA: Introduction to Networks' },
+      ],
+      award: ['Acreditación internacional a MILSET Brasil 2027 (ExpoCiencias Nacional 2026)'],
       knowsAbout: [...shared.stack, 'Recommender systems', 'Smart tourism', 'Data analysis', 'Mobile development'],
       knowsLanguage: ['es', 'en', 'fr'],
       sameAs: [...Object.values(site.socials), ...site.gaming.flatMap((g) => (g.href ? [g.href] : []))],
@@ -77,6 +97,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
+    <meta name="application-name" content="tinnlaroli.dev" />
+    <meta name="apple-mobile-web-app-title" content="tinnlaroli.dev" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {!noindex && languages.filter((l) => alternates[l]).map((l) => <link rel="alternate" hreflang={locales[l]} href={new URL(alternates[l]!, site.url).href} />)}
@@ -109,7 +131,7 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#f8f7f3" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -120,21 +142,22 @@ const jsonLd = {
     <script is:inline define:vars={{ intro }}>
       (function () {
         var root = document.documentElement;
-        var mode, seen;
-        try { mode = localStorage.getItem('portfolio-theme'); seen = sessionStorage.getItem('portfolio-intro'); } catch (e) {}
+        var mode;
+        try { mode = localStorage.getItem('portfolio-theme'); } catch (e) {}
         if (mode !== 'dark' && mode !== 'light') mode = 'system';
         var theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
         root.dataset.theme = theme;
         root.dataset.themeMode = mode;
         root.classList.add('js');
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = theme === 'dark' ? '#0f1419' : '#f8f7f3';
-        if (intro && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
+        if (meta) meta.content = theme === 'dark' ? '#0d1117' : '#ffffff';
+        if (intro && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
       })();
     </script>
 
-    <Font cssVariable="--font-body" preload={[{ weight: '400 900', style: 'normal', subset: 'latin' }]} />
-    <Font cssVariable="--font-display" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-body" preload={[{ weight: '400 800', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-display" preload={[{ weight: '500 800', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-code" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <slot name="head" />

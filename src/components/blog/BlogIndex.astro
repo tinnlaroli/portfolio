@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../Header.astro';
+import Footer from '../Footer.astro';
 import Contact from '../Contact.astro';
 import Icon from '../Icon.astro';
 import { blogPaths, locales, site, type Lang } from '../../i18n/content';
@@ -36,7 +37,6 @@ const schema = {
     <section class="blog-hero wrap" aria-labelledby="blog-title">
       <div class="blog-hero-panel" data-spotlight>
         <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="blog-hero-copy">
           <p class="eyebrow anim-in" style="--i:0"><span class="section-number">{b.title}</span>{b.eyebrow}</p>
           <h1 id="blog-title" class="anim-in" style="--i:1">{b.heading} <span class="heading-accent">{b.accent}</span></h1>
@@ -82,7 +82,6 @@ const schema = {
               data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
             >
               <a href={postUrl(post)} class="post-card-link" data-spotlight>
-                <span class="post-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div class="post-card-body">
                   <p class="post-meta">
                     {post.data.tags[0] && <span class="post-tag">{post.data.tags[0]}</span>}
@@ -105,4 +104,5 @@ const schema = {
 
     <Contact lang={lang} />
   </main>
+  <Footer lang={lang} />
 </BaseLayout>
