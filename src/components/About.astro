@@ -63,6 +63,12 @@ const g = ui[lang].gaming;
         <ul class="cert-list" role="list">
           {a.certs.map((c) => <li>{c}</li>)}
         </ul>
+        <a class="credly-link" href={site.socials.credly} target="_blank" rel="noopener">
+          <Icon name="badge" size={20} />
+          <span>{a.credly}</span>
+          <Icon name="arrow-up-right" size={16} />
+          <span class="visually-hidden">{t.a11y.newTab}</span>
+        </a>
       </div>
 
       <div class="about-block" data-reveal>

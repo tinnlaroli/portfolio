@@ -2600,3 +2600,22 @@ a.gamer-id:hover { color: var(--purple-ink); }
   .hero-mark { display: none; }
 }
 .gamer-kicker-note { opacity: 0.7; font-weight: 500; text-transform: none; letter-spacing: 0; }
+
+.credly-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); font-size: var(--fs-sm); font-weight: 800; transition: border-color .2s, color .2s, background-color .2s; }
+.credly-link:hover { border-color: var(--pink); color: var(--pink-ink); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+.credly-link svg:first-child { color: var(--orange-ink, var(--pink-ink)); }
+
+/* Guiño final: el cursor >_ aparece al último y parpadea */
+.mark-build .mk-cursor { stroke: var(--text); opacity: 0; animation: mk-cursor-in .01s linear 2.95s forwards, mk-blink 1.05s steps(1, end) 3.1s infinite; }
+@keyframes mk-cursor-in { to { opacity: 1; } }
+@keyframes mk-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mark-build .mk-cursor { animation: none; opacity: 1; } }
+/* El > guiña: el _ se queda fijo */
+.mark-build .mk-cursor { animation: mk-cursor-in .01s linear 2.95s forwards; }
+.mark-build .mk-wink { transform-box: fill-box; transform-origin: 50% 50%; animation: mk-draw var(--d) var(--ease-out) var(--t) forwards, mk-wink 4.5s ease-in-out 3.3s infinite; }
+@keyframes mk-wink {
+  0%, 12%, 100% { scale: 1 1; }
+  5% { scale: 1.15 0.12; }
+  8% { scale: 1.15 0.12; }
+}
+@media (prefers-reduced-motion: reduce) { .mark-build .mk-wink { animation: none; stroke-dashoffset: 0; } }
