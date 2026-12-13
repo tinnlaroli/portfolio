@@ -13,6 +13,7 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/martinlaraolivares',
     instagram: 'https://www.instagram.com/tinnlaroli',
     facebook: 'https://www.facebook.com/tinnlaroli',
+    credly: 'https://www.credly.com/users/martin-lara-olivares',
   },
   /** Perfiles de juego. Añade `steam` o `epic` cuando tengas el ID: se muestran solos. */
   gaming: [
@@ -232,6 +233,7 @@ export const content = {
         { school: 'CBTis No. 47 · Córdoba, Veracruz', degree: 'Técnico en Programación', period: '2023' },
       ],
       certsLabel: 'Certificaciones',
+      credly: 'Ver todas mis insignias en Credly',
       certs: [
         'Scrum Fundamentals Certified (SFC) · SCRUMstudy',
         'Cisco CCNA: Introduction to Networks',
@@ -481,6 +483,7 @@ export const content = {
         { school: 'CBTis No. 47 · Córdoba, Veracruz', degree: 'Programming Technician', period: '2023' },
       ],
       certsLabel: 'Certifications',
+      credly: 'See all my badges on Credly',
       certs: [
         'Scrum Fundamentals Certified (SFC) · SCRUMstudy',
         'Cisco CCNA: Introduction to Networks',

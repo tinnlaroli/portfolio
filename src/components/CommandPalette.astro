@@ -41,6 +41,7 @@ const groups: { title: string; items: Item[] }[] = [
       { label: 'GitHub', icon: 'github', href: site.socials.github, external: true },
       { label: 'LinkedIn', icon: 'linkedin', href: site.socials.linkedin, external: true },
       { label: 'Instagram', icon: 'instagram', href: site.socials.instagram, external: true },
+      { label: 'Credly', icon: 'badge', href: site.socials.credly, external: true, keywords: 'certificaciones certifications insignias badges cisco scrum' },
       ...site.gaming.filter((g) => g.href).map((g) => ({ label: `${g.platform} · ${g.id}`, icon: 'gamepad' as IconName, href: g.href, external: true, keywords: 'games juegos gaming' })),
     ],
   },
