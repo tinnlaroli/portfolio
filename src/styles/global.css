@@ -2737,3 +2737,76 @@ a:hover .tech-row .tech-chip { color: var(--brand, var(--text)); border-color: c
 .marquee-group li { transition: color .2s; }
 .marquee-group li:hover { color: var(--text); }
 .marquee-group li:hover .marquee-icon { color: var(--brand); }
+
+/* ---------- Certificaciones como insignias ---------- */
+.cert-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cert-list li.cert-badge {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  text-align: center;
+  cursor: default;
+  transition: transform .3s var(--spring), border-color .2s, background-color .2s;
+}
+.cert-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 64px;
+  margin-bottom: 6px;
+  color: var(--brand);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 75%, transparent), color-mix(in srgb, var(--brand) 20%, transparent));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: transform .5s var(--spring), background-color .2s;
+}
+.cert-medal::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 16%, var(--surface)), var(--surface));
+  clip-path: inherit;
+  z-index: 0;
+}
+.cert-medal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, #fff 45%, transparent) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .7s var(--ease-out);
+  z-index: 2;
+}
+.cert-medal > * { position: relative; z-index: 1; }
+.cert-medal svg { fill: currentColor; }
+.cert-mark { font-family: var(--font-mono); font-size: .8rem; font-weight: 800; letter-spacing: .02em; }
+.cert-name { color: var(--text); font-size: .8rem; font-weight: 800; line-height: 1.25; }
+.cert-issuer { color: var(--muted); font-family: var(--font-mono); font-size: .68rem; }
+.cert-list li.cert-badge:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); background: color-mix(in srgb, var(--brand) 6%, var(--surface-soft)); }
+.cert-badge:hover .cert-medal { transform: rotate(-6deg) scale(1.06); }
+.cert-badge:hover .cert-medal::after { transform: translateX(120%); }
+.js .cert-list[data-stagger] > .cert-badge { transform: translateY(18px) scale(.9); }
+.js .cert-list[data-stagger].is-visible > .cert-badge { transform: none; }
+.js .cert-list[data-stagger].is-visible > .cert-badge:hover { transform: translateY(-4px); }
+@media (max-width: 560px) { .cert-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Insignias sin tarjeta de fondo */
+.cert-list li.cert-badge,
+.cert-list li.cert-badge:hover { padding: 6px 4px; border-color: transparent; background: none; }
+
+/* Intereses: solo ícono gris; al pasar el mouse toma su color y muestra el nombre */
+.interest-tags.tech-row .interest-chip { width: 46px; height: 46px; padding: 0; border-radius: 14px; }
+.interest-icon { flex: none; fill: none; stroke: var(--muted); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--spring), stroke .25s; }
+.interest-tags.tech-row .interest-chip:hover { border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); background: var(--surface); color: var(--text); }
+.interest-chip:hover .interest-icon { stroke: var(--c); transform: rotate(-10deg) scale(1.15); }
+.tech-row .interest-chip svg.interest-icon { fill: none; }
+
+/* Contadores: salto en cada número y un destello al terminar */
+.count-tick { animation: count-tick .22s var(--spring); }
+@keyframes count-tick { 0% { transform: translateY(-35%) scale(1.15); opacity: .55; } 100% { transform: none; opacity: 1; } }
+.count-done { animation: count-done .6s var(--ease-out); }
+@keyframes count-done { 0% { text-shadow: 0 0 0 transparent; } 40% { text-shadow: 0 0 18px color-mix(in srgb, var(--pink) 70%, transparent); } 100% { text-shadow: 0 0 0 transparent; } }

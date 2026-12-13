@@ -81,7 +81,7 @@ const schema = {
         </ul>
         {project.stats && (
           <dl class="project-stats">
-            {project.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+            {project.stats.map((s) => <div><dt>{s.label}</dt><dd data-count={'count' in s ? s.count : undefined} data-suffix={'count' in s && s.value.endsWith('%') ? '%' : undefined}>{s.value}</dd></div>)}
           </dl>
         )}
         <h3 class="block-label">{u.stack}</h3>
