@@ -48,6 +48,7 @@ const socials = [
       <p class="footer-title">{f.contact}</p>
       <ul role="list">
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(ui[lang].hero.waText)}`} target="_blank" rel="noopener">WhatsApp · {site.whatsapp.display}</a></li>
         <li><a href={site.cv} download>{ui[lang].hero.cv}</a></li>
       </ul>
       <ul class="footer-socials" role="list">
@@ -58,7 +59,9 @@ const socials = [
     </div>
   </div>
 
-  <p class="footer-giant" aria-hidden="true">tinnlaroli<span>.dev</span></p>
+  <p class="footer-giant" aria-hidden="true" data-drop>
+    {[...'tinnlaroli'].map((ch, i) => <span class="drop" style={`--i:${i}`}>{ch}</span>)}<span class="footer-giant-dev">{[...'.dev'].map((ch, i) => <span class="drop" style={`--i:${i + 10}`}>{ch}</span>)}</span>
+  </p>
 
   <div class="wrap footer-bottom">
     <p>© {year} {site.name} ({site.handle}) · {f.built}</p>

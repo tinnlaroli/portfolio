@@ -6,6 +6,8 @@ export const site = {
   name: 'Martín Lara Olivares',
   handle: 'tinnlaroli',
   email: 'martinlaraolivares@gmail.com',
+  /** WhatsApp (mismo número que el CV público). */
+  whatsapp: { number: '522711730136', display: '+52 271 173 0136' },
   /** CV público (sin datos sensibles). Reemplaza el archivo en public/cv/ para actualizarlo. */
   cv: '/cv/Martin_Lara_Olivares_CV.pdf',
   socials: {

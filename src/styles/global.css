@@ -1366,7 +1366,7 @@ kbd {
   -webkit-text-stroke: 1.5px var(--line-strong);
   user-select: none;
 }
-.footer-giant span { -webkit-text-stroke-color: color-mix(in srgb, var(--pink) 60%, transparent); }
+.footer-giant-dev { -webkit-text-stroke-color: color-mix(in srgb, var(--pink) 60%, transparent); }
 .footer-bottom {
   position: relative;
   display: flex;
@@ -2619,3 +2619,121 @@ a.gamer-id:hover { color: var(--purple-ink); }
   8% { scale: 1.15 0.12; }
 }
 @media (prefers-reduced-motion: reduce) { .mark-build .mk-wink { animation: none; stroke-dashoffset: 0; } }
+
+/* Botón de WhatsApp y contacto */
+.button-wa { --btn-bg: #25d366; --btn-fg: #052e16; }
+.button-wa:hover { --btn-bg: #1fb457; }
+.contact-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.contact-tile-wa .icon { color: #25d366 !important; }
+@media (max-width: 1100px) { .contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .contact-row { grid-template-columns: 1fr; } }
+
+/* Botón de contacto que alterna WhatsApp / correo */
+.button-contact { --btn-bg: #25d366; --btn-fg: #052e16; overflow: hidden; transition: background-color .5s var(--ease-out), color .5s var(--ease-out), transform .25s var(--ease-out); }
+.button-contact[data-state='mail'] { --btn-bg: #58a6ff; --btn-fg: #051d4d; }
+.button-contact .swap { display: grid; }
+.button-contact .swap-item { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: transform .55s var(--spring), opacity .35s var(--ease-out); }
+.button-contact .swap-mail { transform: translateY(120%); opacity: 0; }
+.button-contact[data-state='mail'] .swap-wa { transform: translateY(-120%); opacity: 0; }
+.button-contact[data-state='mail'] .swap-mail { transform: none; opacity: 1; }
+.button-contact:hover .icon { transform: none; }
+
+/* ---------- Letras delineadas que caen desde la derecha ---------- */
+[data-drop] .drop { display: inline-block; }
+.js [data-drop] .drop { opacity: 0; transform: translate(60vw, -90%) rotate(38deg); }
+.js [data-drop].is-visible .drop { animation: drop-in 1.15s cubic-bezier(.2, .9, .25, 1) calc(var(--i) * 70ms + 150ms) both; }
+@keyframes drop-in {
+  0% { opacity: 0; transform: translate(60vw, -90%) rotate(38deg); }
+  15% { opacity: 1; }
+  62% { transform: translate(-3%, 8%) rotate(-7deg); }
+  80% { transform: translate(1%, -3%) rotate(2.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- Más apariciones al hacer scroll ---------- */
+/* Fotos del laboratorio: se descubren con una cortina (sobre el hijo, para no ocultar el elemento observado) */
+.js .field-card[data-reveal] { opacity: 1; transform: none; }
+.js .field-card[data-reveal] .field-trigger { clip-path: inset(0 0 100% 0 round var(--radius-lg)); transition: clip-path 1.1s var(--ease-out); transition-delay: calc(var(--d, 0) * 140ms); }
+.js .field-card[data-reveal].is-visible .field-trigger { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+.js .field-card[data-reveal] img { scale: 1.18; transition: scale 1.6s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--d, 0) * 140ms); }
+.js .field-card[data-reveal].is-visible img { scale: 1; }
+/* Barras de nivel de idioma que se llenan una a una */
+.js .lang-meter[data-stagger] > * { opacity: 1; transform: none; }
+.js .lang-meter[data-stagger] > .is-on { border-top-color: var(--line); transition: border-color .35s var(--ease-out), color .35s; transition-delay: calc(var(--i, 0) * 110ms + 250ms); }
+.js .lang-meter[data-stagger].is-visible > .is-on { border-top-color: var(--c); }
+/* Saludo de cada idioma que sube con rebote */
+.js .lang-card[data-reveal] .lang-hello { transform: translateY(40%) rotate(-4deg); opacity: 0; transition: transform .8s var(--spring), opacity .5s; transition-delay: calc(var(--d, 0) * 90ms + 200ms); }
+.js .lang-card[data-reveal].is-visible .lang-hello { transform: none; opacity: 1; }
+/* Tarjeta de jugador: el gamertag se escribe */
+.js .gamer-card[data-reveal] .gamer-tag { clip-path: inset(0 100% 0 0); transition: clip-path 1s steps(7, end) .35s; }
+.js .gamer-card[data-reveal].is-visible .gamer-tag { clip-path: inset(0 -5% 0 0); }
+/* Columnas del footer y tarjetas de contacto: cascada desde abajo */
+.js .footer-top[data-stagger] > *, .js .contact-row[data-stagger] > * { transform: translateY(24px); transition-duration: .7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-drop] .drop, .js [data-drop].is-visible .drop { opacity: 1; transform: none; animation: none; }
+  .js .field-card[data-reveal] .field-trigger { clip-path: none; }
+  .js .field-card[data-reveal] img { scale: 1; }
+  .js .lang-meter[data-stagger] > .is-on { border-top-color: var(--c); }
+  .js .lang-card[data-reveal] .lang-hello, .js .gamer-card[data-reveal] .gamer-tag { transform: none; opacity: 1; clip-path: none; }
+}
+.footer-socials { gap: 6px; }
+.footer-socials .icon-button { width: 36px; height: 36px; }
+
+/* Apariciones más notorias */
+.js [data-reveal] { transform: translateY(56px); filter: blur(6px); transition-duration: 1s; }
+.js [data-reveal='left'] { transform: translateX(-90px); }
+.js [data-reveal='right'] { transform: translateX(90px); }
+.js [data-reveal='scale'] { transform: scale(0.88) translateY(36px); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+.js .field-card[data-reveal] { filter: none; transform: none; }
+.js [data-stagger] > * { transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { filter: none; } }
+
+/* ---------- Íconos de tecnologías ---------- */
+.tech-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-row .tech-chip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  transition: transform .25s var(--ease-out), color .2s, border-color .2s, background-color .2s;
+}
+.tech-row .tech-chip svg { fill: currentColor; }
+.tech-row .tech-chip-text { width: auto; padding: 0 12px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; }
+.tech-row .tech-chip[data-name]::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .18s, transform .18s var(--ease-out);
+}
+.tech-row .tech-chip:hover,
+a:hover .tech-row .tech-chip { color: var(--brand, var(--text)); border-color: color-mix(in srgb, var(--brand, var(--text)) 45%, var(--line)); }
+.tech-row .tech-chip:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--brand, var(--text)) 10%, var(--surface)); }
+.tech-row .tech-chip:hover::after { opacity: 1; transform: translate(-50%, 0); }
+.skill-cloud.tech-row .tech-chip { width: 48px; height: 48px; border-radius: 14px; background: var(--surface-soft); }
+.timeline-body .timeline-tags.tech-row { margin-top: 12px; }
+.timeline-tags.tech-row .tech-chip { width: 34px; height: 34px; border-radius: 10px; }
+.marquee-icon { width: 1.05em; height: 1.05em; margin-right: -36px; fill: currentColor; transition: color .2s; }
+.marquee-group li { transition: color .2s; }
+.marquee-group li:hover { color: var(--text); }
+.marquee-group li:hover .marquee-icon { color: var(--brand); }

@@ -1,0 +1,25 @@
+---
+/** Lista de tecnologías como íconos minimalistas; lo que no tiene ícono queda como texto. */
+import { techIcon } from '../lib/tech';
+
+interface Props {
+  items: readonly string[];
+  label?: string;
+  class?: string;
+  size?: number;
+}
+const { items, label, class: className, size = 18 } = Astro.props;
+---
+<ul class:list={['tech-row', className]} role="list" aria-label={label}>
+  {items.map((name) => {
+    const icon = techIcon(name);
+    return icon ? (
+      <li class="tech-chip" data-name={name} style={`--brand:${icon.color}`}>
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false"><path d={icon.path} /></svg>
+        <span class="visually-hidden">{name}</span>
+      </li>
+    ) : (
+      <li class="tech-chip tech-chip-text">{name}</li>
+    );
+  })}
+</ul>

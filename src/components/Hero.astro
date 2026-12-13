@@ -1,4 +1,5 @@
 ---
+import { techIcon } from '../lib/tech';
 import Icon from './Icon.astro';
 import { content, site, shared, type Lang } from '../i18n/content';
 import { ui } from '../i18n/ui';
@@ -42,13 +43,27 @@ const u = ui[lang].hero;
           {h.primary}
           <Icon name="arrow-down" size={18} />
         </a>
+        <a
+          class="button button-contact"
+          href={`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(u.waText)}`}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${u.waLabel} ${t.a11y.newTab}`}
+          data-contact-swap
+          data-state="wa"
+          data-wa-href={`https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(u.waText)}`}
+          data-wa-label={`${u.waLabel} ${t.a11y.newTab}`}
+          data-mail-href={`mailto:${site.email}?subject=${encodeURIComponent(h.secondary)}`}
+          data-mail-label={u.mailLabel}
+        >
+          <span class="swap" aria-hidden="true">
+            <span class="swap-item swap-wa"><Icon name="whatsapp" size={18} />{u.waShort}</span>
+            <span class="swap-item swap-mail"><Icon name="mail" size={18} />{u.mailShort}</span>
+          </span>
+        </a>
         <a class="button button-ghost button-cv" href={site.cv} download data-magnetic>
           {u.cv}
         </a>
-        <ul class="hero-social" role="list">
-          <li><a class="icon-button" href={site.socials.github} target="_blank" rel="noopener me" aria-label={`GitHub ${t.a11y.newTab}`}><Icon name="github" /></a></li>
-          <li><a class="icon-button" href={site.socials.linkedin} target="_blank" rel="noopener me" aria-label={`LinkedIn ${t.a11y.newTab}`}><Icon name="linkedin" /></a></li>
-        </ul>
       </div>
 
       <button type="button" class="cmd-bar anim-in" style="--i:7" data-palette-open>
@@ -100,10 +115,6 @@ const u = ui[lang].hero;
         </svg>
         <span class="hero-mark-name">tinnlaroli<b>.dev</b></span>
       </div>
-      <a class="hero-cta" href={`#${t.ids.contact}`}>
-        <Icon name="mail" size={18} />
-        {h.secondary}
-      </a>
     </div>
   </div>
 </section>
@@ -111,10 +122,10 @@ const u = ui[lang].hero;
 <section class="stack-marquee" aria-label={t.stackLabel}>
   <div class="marquee-track">
     <ul class="marquee-group" role="list">
-      {shared.stack.map((s) => <li>{s}</li>)}
+      {shared.stack.map((s) => { const ic = techIcon(s); return <li style={ic ? `--brand:${ic.color}` : undefined}>{ic && <svg class="marquee-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={ic.path} /></svg>}{s}</li>; })}
     </ul>
     <ul class="marquee-group" aria-hidden="true">
-      {shared.stack.map((s) => <li>{s}</li>)}
+      {shared.stack.map((s) => { const ic = techIcon(s); return <li style={ic ? `--brand:${ic.color}` : undefined}>{ic && <svg class="marquee-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={ic.path} /></svg>}{s}</li>; })}
     </ul>
   </div>
 </section>

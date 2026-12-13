@@ -1,4 +1,5 @@
 ---
+import TechList from './TechList.astro';
 import SectionHeading from './SectionHeading.astro';
 import { content, type Lang } from '../i18n/content';
 
@@ -22,7 +23,7 @@ const pins = ['pink', 'purple', 'cyan', 'orange'];
           <div class="timeline-body">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            {'tags' in item && item.tags && <p class="timeline-tags">{item.tags}</p>}
+            {'tags' in item && item.tags && <TechList class="timeline-tags" items={item.tags.split(' · ')} />}
           </div>
         </li>
       ))}
