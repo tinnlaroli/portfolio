@@ -57,7 +57,7 @@ We didn't get the next pass, but I left knowing I could compete at that level.
 
 ## WELLTUR: all the way to Brazil
 
-Then came [WELLTUR](/en/projects/welltur/), a platform that recommends wellness experiences with its own recommendation engine, built with an IT and Tourism team.
+Then came [WELLTUR](/en/projects/welltur/), a platform that recommends wellness experiences with its own recommendation engine, built with an IT and Tourism team. I explain how it works inside in [another post](/en/blog/how-welltur-works/).
 
 We went through the **2026 State ExpoCiencias** with a poster, an app and plenty of nerves.
 

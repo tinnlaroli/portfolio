@@ -8,6 +8,11 @@ export const site = {
   email: 'martinlaraolivares@gmail.com',
   /** WhatsApp (mismo número que el CV público). */
   whatsapp: { number: '522711730136', display: '+52 271 173 0136' },
+  /**
+   * Analítica sin cookies con GoatCounter. Pon aquí tu código (lo que va antes de
+   * .goatcounter.com, p. ej. 'tinnlaroli') para activarla; vacío = desactivada.
+   */
+  analytics: { goatcounter: 'tinnlaroli' },
   /** CV público (sin datos sensibles). Reemplaza el archivo en public/cv/ para actualizarlo. */
   cv: '/cv/Martin_Lara_Olivares_CV.pdf',
   socials: {
@@ -125,7 +130,7 @@ export const content = {
           label: 'Proyecto destacado',
           lead: 'Recomendaciones de bienestar pensadas para personas reales y destinos locales.',
           description:
-            'Lideré el desarrollo de una plataforma que recomienda experiencias wellness mediante una app móvil y un motor de recomendación propio. Coordiné un equipo de TI y Turismo, diseñé el flujo de datos y desarrollé modelos que conectan preferencias, estrés y lugares.',
+            'WELLTUR es el módulo de bienestar de SMARTUR. Con un cuestionario corto (qué buscas, cómo te has sentido y dónde), filtra los negocios de la plataforma y te sugiere experiencias wellness locales, explicando por qué. Lideré al equipo de TI y Turismo, diseñé el flujo de datos y desarrollé los modelos que conectan preferencias, estrés y lugares.',
           role: 'Líder de desarrollo',
           team: 'TI + Turismo',
           stats: [
@@ -134,7 +139,7 @@ export const content = {
             { value: '80%', count: 80, label: 'precisión en top 5' },
           ],
           tags: ['Python', 'pandas', 'scikit-learn', 'Flutter', 'FastAPI'],
-          link: { href: 'https://github.com/tinnlaroli', label: 'Conocer el proyecto' },
+          link: { href: 'https://github.com/tinnlaroli/SMARTUR', label: 'Ver el código (monorepo SMARTUR)' },
           award: 'Acreditación internacional a MILSET Brasil 2027 · ExpoCiencias Nacional',
         },
         {
@@ -145,7 +150,7 @@ export const content = {
           label: 'Plataforma digital',
           lead: 'Tecnología para descubrir lo mejor de las Altas Montañas de Veracruz.',
           description:
-            'Lideré el desarrollo con un equipo de TI y Turismo: desde la API y el panel de gestión hasta la app móvil y el recomendador híbrido. Configuré la infraestructura para que los servicios trabajaran en conjunto y pudieran crecer.',
+            'SMARTUR es la plataforma base: los prestadores turísticos se dan de alta, se evalúa y certifica la calidad de sus servicios, y los turistas los descubren, contactan y arman rutas desde la app. Lideré el desarrollo con un equipo de TI y Turismo, desde la API y el panel de gestión hasta la app móvil y el recomendador híbrido, y configuré la infraestructura para que todo funcionara junto. Sobre ella vive WELLTUR, el módulo de bienestar.',
           role: 'Líder de desarrollo',
           team: 'TI + Turismo',
           stats: [
@@ -163,17 +168,17 @@ export const content = {
           year: '2025',
           category: 'Experiencia profesional',
           label: 'Estadía profesional',
-          lead: 'Abrir una tienda en el ERP pasó de ser un trámite manual a un flujo automático.',
+          lead: 'Abrir una tienda en el ERP pasó de 30–40 horas de trabajo manual a menos de cinco minutos.',
           description:
-            'En mi estadía de TSU trabajé como desarrollador web en MDSystems. Automaticé el alta de tiendas en su ERP de principio a fin: registro, cobro con Mercado Pago y aprovisionamiento de una base de datos MySQL propia para cada tienda, en una arquitectura multi-tenant. Fue mi primer contacto con un producto real, con clientes reales esperando del otro lado.',
+            'En mi estadía de TSU trabajé como desarrollador web en MDSystems, sobre su ERP de punto de venta en PHP. Dar de alta una tienda nueva tomaba de 30 a 40 horas de trabajo manual y solo un par de personas sabían hacerlo. Primero corregí el inicio de sesión de usuarios con varias tiendas, que se quedaba atorado al elegir sucursal. Después automaticé el alta de principio a fin: el negocio elige un plan en la landing, se registra, acepta los términos y en ese momento el sistema le crea su propia base de datos MySQL con la tienda, el administrador y los datos fiscales listos para vender; prueba 15 días y después paga con Mercado Pago, que confirma el pago por webhook. Esa última parte la terminé ya como subcontratado, después de la estadía. Fue mi primer contacto con un producto real, con clientes reales esperando del otro lado.',
           role: 'Desarrollador web',
           team: 'MDSystems · Veracruz',
           stats: [
-            { value: '3', count: 3, label: 'etapas automatizadas' },
-            { value: '1', count: 1, label: 'base de datos por tienda' },
+            { value: '30–40 h', label: 'que tomaba dar de alta una tienda a mano' },
+            { value: '4', count: 4, label: 'planes de suscripción' },
             { value: '15', count: 15, label: 'días de prueba gratis' },
           ],
-          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'Ubuntu VPS'],
+          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'AJAX'],
         },
         {
           id: 'kalev',
@@ -181,16 +186,27 @@ export const content = {
           year: '2024',
           category: 'EdTech',
           label: 'Primeros productos',
-          lead: 'Aprendizaje de primaria convertido en una experiencia interactiva.',
+          lead: 'Enseñar según cómo aprende cada estudiante, para que menos abandonen la escuela.',
           description:
-            'Desarrollé una aplicación educativa para niñas y niños de primaria, combinando desarrollo Android y Angular. El proyecto fue acreditado a ExpoCiencias Estatal 2024 y me acercó al diseño de productos centrados en sus usuarios.',
+            'KALEV identifica el estilo de aprendizaje de cada estudiante con el modelo VARK y ayuda a sus docentes a adaptar las actividades. Tenía una app Android con juegos educativos, un panel web en Angular para crear grupos, asignar actividades y generar reportes, y una API en Node.js con PostgreSQL. Lo construí en equipo con María José Bazán Águila, Fernanda Pacheco Banda y Aarón Ochoa Ramírez. Fue acreditado a ExpoCiencias Estatal 2024 y me acercó al diseño de productos centrados en sus usuarios.',
           role: 'Desarrollador',
           team: 'Proyecto académico',
-          tags: ['Android', 'Angular', 'TypeScript', 'Educación'],
+          stats: [
+            { value: '4', count: 4, label: 'estilos de aprendizaje VARK' },
+            { value: '100+', label: 'endpoints documentados' },
+            { value: '4', count: 4, label: 'roles con permisos' },
+          ],
+          tags: ['Android', 'Angular', 'TypeScript', 'Node.js', 'PostgreSQL'],
           link: { href: 'https://github.com/tinnlaroli/KALEV', label: 'Ver proyecto en GitHub' },
           award: 'Acreditado a ExpoCiencias Estatal 2024',
         },
       ] as Project[],
+      moreTitle: 'Más en mi GitHub',
+      more: [
+        { name: 'Plato Sano', href: 'https://dietabetes.vercel.app', repo: 'https://github.com/tinnlaroli/dietabetes', live: 'Abrir app', text: 'PWA para bajar la hemoglobina glucosilada: armas tu plato por puntos de carbohidratos y te avisa si te pasas. Funciona sin conexión.', tags: ['Angular', 'TypeScript', 'PWA'] },
+        { name: 'Rutas', repo: 'https://github.com/tinnlaroli/rutas-san-jose-de-abajo', text: 'App Android para registrar a qué hora pasa el autobús en mi parada y predecir el siguiente con un margen de confianza. Todo local, con SQLite.', tags: ['Flutter', 'SQLite', 'Android'] },
+        { name: 'Refaccionaria Fortino', repo: 'https://github.com/tinnlaroli/Refaccionaria-fortino', text: 'Punto de venta e inventario para una refaccionaria que sigue cobrando aunque se caiga el internet: la PWA guarda todo en el navegador y sincroniza con la API cuando vuelve la conexión. En desarrollo.', tags: ['React', 'PWA', 'Node.js', 'PostgreSQL', 'Docker'] },
+      ],
       art: {
         smartur: { meta: 'Altas Montañas · Veracruz', tagline: 'Turismo con inteligencia local', logoAlt: 'Logotipo de SMARTUR' },
         kalev: { meta: 'Tecnología para aprender', tagline: 'Aprender haciendo' },
@@ -376,7 +392,7 @@ export const content = {
           label: 'Featured project',
           lead: 'Wellness recommendations designed for real people and local destinations.',
           description:
-            'I led a platform that recommends wellness experiences through a mobile app and a custom recommendation engine. I coordinated an IT and Tourism team, designed the data pipeline and built models connecting preferences, stress and places.',
+            'WELLTUR is the wellness module of SMARTUR. With a short questionnaire (what you are looking for, how you have been feeling and where), it filters the platform\'s businesses and suggests local wellness experiences, explaining why. I led the IT and Tourism team, designed the data pipeline and built the models connecting preferences, stress and places.',
           role: 'Development lead',
           team: 'IT + Tourism',
           stats: [
@@ -385,7 +401,7 @@ export const content = {
             { value: '80%', count: 80, label: 'top-5 accuracy' },
           ],
           tags: ['Python', 'pandas', 'scikit-learn', 'Flutter', 'FastAPI'],
-          link: { href: 'https://github.com/tinnlaroli', label: 'Explore the project' },
+          link: { href: 'https://github.com/tinnlaroli/SMARTUR', label: 'View the code (SMARTUR monorepo)' },
           award: 'International accreditation to MILSET Brazil 2027 · National ExpoCiencias',
         },
         {
@@ -396,7 +412,7 @@ export const content = {
           label: 'Digital platform',
           lead: "Technology to discover the best of Veracruz's Altas Montañas.",
           description:
-            'I led development with an IT and Tourism team: from the API and management dashboard to the mobile app and hybrid recommender. I set up the infrastructure so services could work together and scale.',
+            'SMARTUR is the base platform: tourism businesses sign up, the quality of their services is evaluated and certified, and tourists discover them, get in touch and plan routes from the app. I led development with an IT and Tourism team, from the API and management dashboard to the mobile app and hybrid recommender, and set up the infrastructure so everything worked together. WELLTUR, the wellness module, lives on top of it.',
           role: 'Development lead',
           team: 'IT + Tourism',
           stats: [
@@ -414,17 +430,17 @@ export const content = {
           year: '2025',
           category: 'Professional experience',
           label: 'Internship',
-          lead: 'Opening a store in the ERP went from a manual chore to an automated flow.',
+          lead: 'Opening a store in the ERP went from 30–40 hours of manual work to under five minutes.',
           description:
-            'During my TSU internship I worked as a web developer at MDSystems. I automated store onboarding in their ERP end to end: sign-up, payment through Mercado Pago and provisioning a dedicated MySQL database for each store in a multi-tenant architecture. It was my first time building for a real product, with real customers waiting on the other side.',
+            'During my TSU internship I worked as a web developer at MDSystems, on their PHP point-of-sale ERP. Onboarding a new store took 30 to 40 hours of manual work and only a couple of people knew how. First I fixed sign-in for users with several stores, which got stuck when choosing a branch. Then I automated onboarding end to end: the business picks a plan on the landing page, signs up, accepts the terms and right then the system creates its own MySQL database with the store, the admin user and the tax settings ready to sell; it tries it for 15 days and then pays with Mercado Pago, which confirms the payment through a webhook. I finished that last part as a contractor, after the internship. It was my first time building for a real product, with real customers waiting on the other side.',
           role: 'Web developer',
           team: 'MDSystems · Veracruz',
           stats: [
-            { value: '3', count: 3, label: 'automated stages' },
-            { value: '1', count: 1, label: 'database per store' },
+            { value: '30–40 h', label: 'it took to onboard a store by hand' },
+            { value: '4', count: 4, label: 'subscription plans' },
             { value: '15', count: 15, label: 'day free trial' },
           ],
-          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'Ubuntu VPS'],
+          tags: ['PHP', 'MySQL', 'Mercado Pago', 'Multi-tenant', 'AJAX'],
         },
         {
           id: 'kalev',
@@ -432,16 +448,27 @@ export const content = {
           year: '2024',
           category: 'EdTech',
           label: 'Early products',
-          lead: 'Primary-school learning transformed into an interactive experience.',
+          lead: 'Teaching the way each student learns, so fewer drop out.',
           description:
-            'I built an educational app for primary-school students using Android and Angular. The project qualified for the 2024 State ExpoCiencias and introduced me to designing products around the people who use them.',
+            'KALEV identifies each student\'s learning style with the VARK model and helps their teachers adapt activities. It had an Android app with educational games, an Angular web dashboard to create groups, assign activities and generate reports, and a Node.js API with PostgreSQL. I built it as a team with María José Bazán Águila, Fernanda Pacheco Banda and Aarón Ochoa Ramírez. It qualified for the 2024 State ExpoCiencias and introduced me to designing products around the people who use them.',
           role: 'Developer',
           team: 'Academic project',
-          tags: ['Android', 'Angular', 'TypeScript', 'Education'],
+          stats: [
+            { value: '4', count: 4, label: 'VARK learning styles' },
+            { value: '100+', label: 'documented endpoints' },
+            { value: '4', count: 4, label: 'roles with permissions' },
+          ],
+          tags: ['Android', 'Angular', 'TypeScript', 'Node.js', 'PostgreSQL'],
           link: { href: 'https://github.com/tinnlaroli/KALEV', label: 'View project on GitHub' },
           award: 'Accredited to State ExpoCiencias 2024',
         },
       ] as Project[],
+      moreTitle: 'More on my GitHub',
+      more: [
+        { name: 'Plato Sano', href: 'https://dietabetes.vercel.app', repo: 'https://github.com/tinnlaroli/dietabetes', live: 'Open app', text: 'A PWA to lower glycated hemoglobin: build your plate with carb points and it warns you when you go over. Works offline.', tags: ['Angular', 'TypeScript', 'PWA'] },
+        { name: 'Rutas', repo: 'https://github.com/tinnlaroli/rutas-san-jose-de-abajo', text: 'An Android app that logs when the bus passes my stop and predicts the next one with a confidence margin. Fully local, with SQLite.', tags: ['Flutter', 'SQLite', 'Android'] },
+        { name: 'Refaccionaria Fortino', repo: 'https://github.com/tinnlaroli/Refaccionaria-fortino', text: 'Point of sale and inventory for an auto parts store that keeps selling even when the internet drops: the PWA stores everything in the browser and syncs with the API once the connection is back. In progress.', tags: ['React', 'PWA', 'Node.js', 'PostgreSQL', 'Docker'] },
+      ],
       art: {
         smartur: { meta: 'Altas Montañas · Veracruz', tagline: 'Tourism with local intelligence', logoAlt: 'SMARTUR logo' },
         kalev: { meta: 'Technology for learning', tagline: 'Learning by doing' },

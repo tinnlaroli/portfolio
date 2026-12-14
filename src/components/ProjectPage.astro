@@ -8,7 +8,8 @@ import Icon from './Icon.astro';
 import ProjectArt from './ProjectArt.astro';
 import { content, languages, paths, site, type Lang, type ProjectId } from '../i18n/content';
 import { ui } from '../i18n/ui';
-import { gallery, getProject, highlights, projectIds, projectUrl } from '../lib/projects';
+import { decisions, demos, gallery, getProject, highlights, projectIds, projectUrl } from '../lib/projects';
+import { formatDate, getPosts, postUrl, readingTime } from '../lib/blog';
 
 interface Props { lang: Lang; id: ProjectId }
 const { lang, id } = Astro.props;
@@ -18,6 +19,19 @@ const project = getProject(lang, id);
 const other = languages.find((l) => l !== lang)!;
 const alternates = { [lang]: projectUrl(lang, id), [other]: projectUrl(other, id) } as Record<Lang, string>;
 const next = getProject(lang, projectIds[(projectIds.indexOf(id) + 1) % projectIds.length]);
+const demo = demos[id];
+const why = decisions[lang][id] ?? [];
+// La descripción se divide en una oración de entrada y párrafos cortos para que se lea cómodo.
+const sentences = project.description.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
+const aboutLead = sentences[0];
+const aboutRest = sentences.slice(1).reduce<string[][]>((acc, sentence, i) => {
+  if (i % 2 === 0) acc.push([]);
+  acc[acc.length - 1].push(sentence);
+  return acc;
+}, []).map((group) => group.join(' '));
+const projectTag = project.name.toLowerCase();
+const posts = (await getPosts(lang)).filter((p) => p.data.tags.some((tag) => tag.toLowerCase() === projectTag));
+
 
 const shots = await Promise.all(
   gallery[id].map(async (shot) => ({
@@ -72,7 +86,12 @@ const schema = {
     <section class="wrap project-body section-pad" aria-labelledby="about-project">
       <div>
         <p class="eyebrow">{u.about}</p>
-        <h2 id="about-project" class="project-body-title">{project.description}</h2>
+        <h2 id="about-project" class="project-about-lead">{aboutLead}</h2>
+        {aboutRest.length > 0 && (
+          <div class="project-about-text">
+            {aboutRest.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        )}
       </div>
       <div>
         <h3 class="block-label">{u.did}</h3>
@@ -89,12 +108,43 @@ const schema = {
       </div>
     </section>
 
+    {demo && (
+      <section class="wrap project-demo section-pad" aria-labelledby="demo-title" data-reveal>
+        <div class="demo-phone">
+          <video src={demo.video} poster={demo.poster} controls muted playsinline loop preload="none" width="390" height="844" data-demo-video>
+            {u.videoFallback}
+          </video>
+        </div>
+        <div class="demo-copy">
+          <p class="eyebrow">{u.demo}</p>
+          <h2 id="demo-title" class="project-body-title">{demo.title[lang]}</h2>
+          <p class="demo-caption">{demo.caption[lang]}</p>
+        </div>
+      </section>
+    )}
+
+    {why.length > 0 && (
+      <section class="wrap project-decisions section-pad" aria-labelledby="decisions-title">
+        <p class="eyebrow">{u.decisions}</p>
+        <h2 id="decisions-title" class="project-body-title">{u.decisionsTitle}</h2>
+        <ol class="decision-list" role="list">
+          {why.map((d, i) => (
+            <li class="decision">
+              <span class="decision-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{d.title}</h3>
+              <p>{d.why}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
     {shots.length > 0 && <section class="wrap project-gallery-section" aria-labelledby="gallery-title">
       <p class="eyebrow">{u.gallery}</p>
       <h2 id="gallery-title" class="visually-hidden">{u.gallery} · {project.name}</h2>
       <ul class="project-gallery" role="list">
         {shots.map((shot, i) => (
-          <li class:list={['shot', { 'shot-wide': i === 0 && shots.length > 2, 'shot-contain': shot.fit === 'contain' }]}>
+          <li class:list={['shot', { 'shot-wide': i === 0 && shots.length > 2, 'shot-contain': shot.fit === 'contain', 'shot-invert': shot.invert }]}>
             <button type="button" class="shot-trigger" data-lightbox={shot.full.src} data-alt={shot.alt[lang]} data-caption={shot.caption[lang]} aria-label={`${t.a11y.enlarge}: ${shot.caption[lang]}`}>
               <Picture src={shot.src} alt={shot.alt[lang]} formats={['avif', 'webp']} widths={[480, 800, 1200].filter((w) => w <= shot.src.width).concat(shot.src.width < 480 ? [shot.src.width] : [])} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" decoding="async" />
             </button>
@@ -104,6 +154,25 @@ const schema = {
       </ul>
       {shots.length < 3 && <p class="gallery-note">{u.morePhotos}</p>}
     </section>}
+
+    {posts.length > 0 && (
+      <section class="wrap project-posts" aria-labelledby="posts-title">
+        <p class="eyebrow">{u.posts}</p>
+        <h2 id="posts-title" class="project-body-title">{u.postsTitle}</h2>
+        <ul class="project-post-list" role="list">
+          {posts.map((post) => (
+            <li>
+              <a href={postUrl(post)} class="project-post">
+                <span class="project-post-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time> · {readingTime(post.body)} min</span>
+                <span class="project-post-title">{post.data.title}</span>
+                <span class="project-post-text">{post.data.description}</span>
+                <Icon name="arrow-right" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="wrap project-next section-pad">
       <a class="next-card" href={projectUrl(lang, next.id)}>

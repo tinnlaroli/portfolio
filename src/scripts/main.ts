@@ -1,6 +1,7 @@
 import { $, $$, copyText, reducedMotion, root, toast } from './dom';
 import { initTheme } from './theme';
 import { initHero, initIntro } from './hero';
+import { initAnalytics } from './analytics';
 import { initTerminal } from './terminal';
 import { initPalette } from './palette';
 import { initBlog } from './blog';
@@ -143,7 +144,7 @@ const countUp = (el: HTMLElement) => {
 
 /* ---------- Aparición al hacer scroll ---------- */
 // Listas que aparecen en cascada: cada hijo recibe su retraso.
-const staggerEls = $$('.tag-row, .project-stats, .skill-cloud, .terminal-hints, .contact-socials, .gamer-tags, .blog-topics, .article-tags, .education-list, .cert-list, .interest-tags, .contact-row, .footer-top, .lang-meter, .footer-socials');
+const staggerEls = $$('.tag-row, .decision-list, .project-post-list, .project-stats, .skill-cloud, .terminal-hints, .contact-socials, .gamer-tags, .blog-topics, .article-tags, .education-list, .cert-list, .interest-tags, .contact-row, .footer-top, .lang-meter, .footer-socials');
 staggerEls.forEach((list) => {
   list.setAttribute('data-stagger', '');
   Array.from(list.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
@@ -181,6 +182,7 @@ $$<HTMLButtonElement>('[data-lightbox]').forEach((btn) => {
     dialogImg.src = btn.dataset.lightbox!;
     dialogImg.alt = btn.dataset.alt ?? '';
     dialogCaption.textContent = btn.dataset.caption ?? '';
+    dialog.classList.toggle('is-invert', !!btn.closest('.shot-invert'));
     dialog.showModal();
   });
 });
@@ -198,6 +200,7 @@ $$<HTMLButtonElement>('[data-copy]').forEach((btn) => {
 });
 
 initHero();
+initAnalytics();
 initTerminal();
 initPalette();
 initBlog();
