@@ -2,6 +2,7 @@
 title: How I rebuilt my portfolio with Astro
 description: Bilingual routes, optimized images, accessibility and a few interactive touches. What I changed and why.
 date: 2026-12-12
+updated: 2026-12-14
 tags: [Astro, Web, Accessibility]
 translationKey: rebuilding-portfolio
 accent: purple
@@ -42,6 +43,40 @@ A few rules I followed:
 ### The detail I didn't expect
 
 While reviewing the logo I found the pink dot in "m." was falling outside the circle. The cause: `display: grid` turned the letter and the dot into two rows. Switching to `flex` fixed it.
+
+## Update: telling the projects better
+
+A few weeks after publishing this I realized the portfolio looked good, but the projects fell short. They had a description and a couple of images, and nothing else. This is what I added.
+
+### Technical decisions on every project
+
+Each project page now has a "Why it is built this way" section: six or seven decisions with their reasoning. For example, why WELLTUR is a module inside SMARTUR rather than another app, or why every MDSystems store has its own database. I think it says more about how I work than any list of technologies.
+
+### Demos recorded from the real system
+
+The SMARTUR server is no longer online, so I brought everything up locally with Docker (API, database, AI engine and the Flutter app built for web) and recorded the WELLTUR demo straight from the browser using the Chrome DevTools Protocol. The KALEV panel screenshots came the same way: I rebuilt its database from the code and filled it with made-up data.
+
+No real email or name appears in the screenshots. The test users exist only on my machine.
+
+### Images that do not break the design
+
+The diagrams and charts had white or cream backgrounds that looked like patches in dark mode. I removed the backgrounds with a script that flood-fills from the edges and softens the outline, and in dark mode a CSS filter inverts them so they stay readable:
+
+```css
+:root[data-theme='dark'] .shot-invert img {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+```
+
+The `hue-rotate` is the trick: inverting also flips the colors, and rotating the hue 180 degrees brings them back close to the original.
+
+### A share image per post
+
+When you share a post on WhatsApp or LinkedIn a card shows up. Before, every post used the same image. Now each post generates its own at build time with [Satori](https://github.com/vercel/satori), which turns a JSX-like tree into SVG, and `resvg`, which turns that into PNG. It carries the post's title, description, date and accent color.
+
+### Cookie-free analytics
+
+I wanted to know which projects get visited and how often the CV is downloaded, without a cookie banner or sending data to third parties that use it for ads. I chose GoatCounter: no cookies, no personal data and open source. Besides page views, it records events like downloading the CV or opening WhatsApp.
 
 ## What's next
 

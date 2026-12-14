@@ -8,7 +8,7 @@ import Icon from '../Icon.astro';
 import portrait from '../../assets/images/martin-lara-profile.jpg';
 import { blogPaths, content, locales, paths, site, type Lang } from '../../i18n/content';
 import { ui } from '../../i18n/ui';
-import { formatDate, getPosts, getTranslation, postLang, postUrl, readingTime, type Post } from '../../lib/blog';
+import { formatDate, getPosts, getTranslation, postLang, postSlug, postUrl, readingTime, type Post } from '../../lib/blog';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -28,6 +28,7 @@ const translation = await getTranslation(post);
 const alternates: Partial<Record<Lang, string>> = { [lang]: postUrl(post) };
 if (translation) alternates[postLang(translation)] = postUrl(translation);
 const url = `${site.url}${postUrl(post)}`;
+const ogImage = `/og/blog/${lang}/${postSlug(post)}.png`;
 
 const schema = {
   '@type': 'BlogPosting',
@@ -43,7 +44,7 @@ const schema = {
   author: { '@id': `${site.url}/#person` },
   publisher: { '@id': `${site.url}/#person` },
   isPartOf: { '@id': `${site.url}${blogPaths[lang]}#blog` },
-  image: `${site.url}/og-${lang}.jpg`,
+  image: `${site.url}${ogImage}`,
   wordCount: post.body?.split(/\s+/).length,
 };
 ---
@@ -53,6 +54,8 @@ const schema = {
   description={post.data.description}
   alternates={alternates}
   ogType="article"
+  ogImage={ogImage}
+  ogAlt={post.data.title}
   schema={schema}
   article={{ published: post.data.date, modified: post.data.updated, tags: post.data.tags }}
 >

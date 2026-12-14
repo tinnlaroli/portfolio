@@ -35,5 +35,28 @@ const u = ui[lang].project;
         </li>
       ))}
     </ul>
+
+    <div class="more-projects" data-reveal>
+      <h3 class="block-label">{p.moreTitle}</h3>
+      <ul class="more-list" role="list">
+        {p.more.map((m, i) => (
+          <li class="more-item" style={`--d:${i}`}>
+            <div class="more-bar" aria-hidden="true">
+              <span class="more-dots"><i></i><i></i><i></i></span>
+              <span class="more-path">{m.repo.replace('https://github.com/', '')}</span>
+            </div>
+            <div class="more-body">
+              <h4>{m.name}</h4>
+              <p>{m.text}</p>
+              <TechList class="tag-row" items={m.tags} label={p.stackLabel} size={16} />
+              <div class="more-links">
+                {'href' in m && m.href && <a href={m.href} target="_blank" rel="noopener" class="more-live">{m.live}<Icon name="arrow-up-right" size={16} /><span class="visually-hidden">{t.a11y.newTab}</span></a>}
+                <a href={m.repo} target="_blank" rel="noopener" class="more-repo"><Icon name="github" size={16} />GitHub<span class="visually-hidden">: {m.name} {t.a11y.newTab}</span></a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>

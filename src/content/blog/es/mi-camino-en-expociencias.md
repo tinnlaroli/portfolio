@@ -57,7 +57,7 @@ No ganamos el siguiente pase, pero salí de ahí sabiendo que podía competir a 
 
 ## WELLTUR: hasta Brasil
 
-Luego vino [WELLTUR](/proyectos/welltur/), una plataforma que recomienda experiencias de bienestar con un motor de recomendación propio, hecha con un equipo de TI y Turismo.
+Luego vino [WELLTUR](/proyectos/welltur/), una plataforma que recomienda experiencias de bienestar con un motor de recomendación propio, hecha con un equipo de TI y Turismo. Cómo funciona por dentro lo cuento en [otro artículo](/blog/como-funciona-welltur/).
 
 Pasamos por **ExpoCiencias Estatal 2026** con un cartel, una app y muchos nervios.
 

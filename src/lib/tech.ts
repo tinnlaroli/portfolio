@@ -1,5 +1,5 @@
 import {
-  siAndroid, siAngular, siCisco, siDatacamp, siGithub, siAstro, siDocker, siFastapi, siFlutter, siGithubactions, siLinux,
+  siAndroid, siAngular, siSqlite, siPwa, siCisco, siDatacamp, siGithub, siAstro, siDocker, siFastapi, siFlutter, siGithubactions, siLinux,
   siMercadopago, siMysql, siNodedotjs, siPandas, siPhp, siPostgresql, siPython, siReact,
   siScikitlearn, siTypescript, siUbuntu,
 } from 'simple-icons';
@@ -12,7 +12,7 @@ const map: Record<string, SimpleIcon> = {
   'Node.js': siNodedotjs, FastAPI: siFastapi, PostgreSQL: siPostgresql, Docker: siDocker,
   'scikit-learn': siScikitlearn, Linux: siLinux, 'GitHub Actions': siGithubactions, pandas: siPandas,
   PHP: siPhp, MySQL: siMysql, 'Mercado Pago': siMercadopago, 'Ubuntu VPS': siUbuntu, Ubuntu: siUbuntu,
-  Android: siAndroid, Angular: siAngular, Cisco: siCisco, DataCamp: siDatacamp, GitHub: siGithub,
+  Android: siAndroid, Angular: siAngular, SQLite: siSqlite, PWA: siPwa, Cisco: siCisco, DataCamp: siDatacamp, GitHub: siGithub,
 };
 
 /** Colores de marca muy oscuros no se verían en modo oscuro: se usa el color del texto. */

@@ -19,6 +19,7 @@ interface Props {
   schema?: Record<string, unknown>;
   ogType?: 'profile' | 'website' | 'article';
   ogImage?: string;
+  ogAlt?: string;
   article?: { published: Date; modified?: Date; tags?: string[] };
 }
 
@@ -112,7 +113,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta property="og:image:alt" content={Astro.props.ogAlt ?? t.meta.ogAlt} />
     <meta property="og:locale" content={locales[lang].replace('-', '_')} />
     {languages.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={locales[l].replace('-', '_')} />)}
     {ogType === 'profile' && (
@@ -160,6 +161,14 @@ const jsonLd = {
     <Font cssVariable="--font-code" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {site.analytics.goatcounter && (
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${site.analytics.goatcounter}.goatcounter.com/count`}
+        src="https://gc.zgo.at/count.js"
+      ></script>
+    )}
     <slot name="head" />
   </head>
   <body>
