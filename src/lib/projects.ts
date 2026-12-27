@@ -23,12 +23,17 @@ import smarturApp from '../assets/images/smartur-app-explora.png';
 import wellturIntro from '../assets/images/welltur-app-intro.png';
 import wellturObjetivos from '../assets/images/welltur-app-objetivos.png';
 import wellturResultados from '../assets/images/welltur-app-resultados.png';
+import mivaroRecorrido from '../assets/images/mivaro-recorrido.png';
+import mivaroCartera from '../assets/images/mivaro-cartera.png';
+import mivaroMes from '../assets/images/mivaro-mes.png';
+import mivaroPropia from '../assets/images/mivaro-propia.png';
+import mivaroContexto from '../assets/images/mivaro-contexto.png';
 import { content, type Lang, type ProjectId } from '../i18n/content';
 
 /** Rutas de las páginas de proyecto por idioma. */
 export const projectPaths: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 export const projectUrl = (lang: Lang, id: ProjectId) => `${projectPaths[lang]}${id}/`;
-export const projectIds: ProjectId[] = ['welltur', 'smartur', 'mdsystems', 'kalev'];
+export const projectIds: ProjectId[] = ['welltur', 'smartur', 'mivaro', 'mdsystems', 'kalev'];
 
 type Shot = { src: ImageMetadata; caption: Record<Lang, string>; alt: Record<Lang, string>; fit?: 'contain'; invert?: boolean };
 
@@ -126,6 +131,39 @@ export const gallery: Record<ProjectId, Shot[]> = {
       alt: { es: 'Logotipo de SMARTUR', en: 'SMARTUR logo' },
     },
   ],
+  mivaro: [
+    {
+      src: mivaroRecorrido,
+      fit: 'contain',
+      caption: { es: 'Inicio con un gasto por aprobar, anotar, movimientos y el mes en modo oscuro', en: 'Home with an expense to approve, quick entry, transactions and the month in dark mode' },
+      alt: { es: 'Cuatro pantallas de MiVaro: inicio, anotar un gasto, lista de movimientos y resumen del mes en modo oscuro', en: 'Four MiVaro screens: home, adding an expense, transaction list and monthly summary in dark mode' },
+    },
+    {
+      src: mivaroCartera,
+      fit: 'contain',
+      caption: { es: 'Cartera: tarjetas, efectivo e inversiones', en: 'Wallet: cards, cash and investments' },
+      alt: { es: 'Tres pantallas de la cartera: tarjetas apiladas, valor de las inversiones y gráfica anual de una acción', en: 'Three wallet screens: stacked cards, investment value and a one-year stock chart' },
+    },
+    {
+      src: mivaroMes,
+      fit: 'contain',
+      caption: { es: 'En qué se fue el mes, con límites por categoría', en: 'Where the month went, with limits per category' },
+      alt: { es: 'Resumen del mes con barras, mosaico de gastos y detalle de una categoría', en: 'Monthly summary with bars, an expense treemap and the detail of one category' },
+    },
+    {
+      src: mivaroPropia,
+      fit: 'contain',
+      caption: { es: 'Categorías propias, diseños de tarjeta y ajustes', en: 'Custom categories, card designs and settings' },
+      alt: { es: 'Pantallas de categorías y grupos, diseño de una tarjeta y ajustes en modo oscuro', en: 'Categories and groups, card design and settings screens' },
+    },
+    {
+      src: mivaroContexto,
+      fit: 'contain',
+      invert: true,
+      caption: { es: 'Con qué habla la app: no hay un servidor de MiVaro en medio', en: 'What the app talks to: there is no MiVaro server in between' },
+      alt: { es: 'Diagrama de contexto: los bancos envían notificaciones a MiVaro, que se conecta con la hoja de Google opcional, CoinGecko, DataBursatil y GitHub Releases', en: 'Context diagram: banks send notifications to MiVaro, which connects to the optional Google Sheet, CoinGecko, DataBursatil and GitHub Releases' },
+    },
+  ],
   mdsystems: [
     {
       src: mdsPrueba,
@@ -196,6 +234,15 @@ export const gallery: Record<ProjectId, Shot[]> = {
 /** Video de demostración grabado de la app real (en public/media). */
 export type Demo = { video: string; poster: string; title: Record<Lang, string>; caption: Record<Lang, string> };
 export const demos: Partial<Record<ProjectId, Demo>> = {
+  mivaro: {
+    video: '/media/mivaro-demo.mp4',
+    poster: '/media/mivaro-demo.jpg',
+    title: { es: 'Del aviso del banco al resumen del mes', en: 'From the bank alert to the monthly summary' },
+    caption: {
+      es: 'Las pantallas reales de la app, versión 0.3.7, con datos inventados. Registra un gasto detectado, anota otro a mano, elimina uno deslizándolo, recorre las tarjetas y las inversiones, y termina viendo en qué se fue el mes. La detección aparece simulada: aquí no hay un banco conectado.',
+      en: 'The app’s real screens, version 0.3.7, with made-up data. It approves a detected expense, adds another by hand, swipes one away, goes through cards and investments, and ends on where the month went. Detection is simulated: there is no bank connected here.',
+    },
+  },
   welltur: {
     video: '/media/welltur-demo.mp4',
     poster: '/media/welltur-demo.jpg',
@@ -218,6 +265,14 @@ export const decisions: Record<Lang, Partial<Record<ProjectId, Decision[]>>> = {
       { title: 'Un modelo bayesiano jerárquico', why: 'Con 137 respuestas, estimar por separado el efecto del estrés en 8 tipos de experiencia dejaba varios efectos ruidosos que había que descartar. Al compartir una distribución común, los efectos débiles se encogen en lugar de perderse. Lo comparamos contra la popularidad con validación cruzada por persona (nDCG@3 y log-loss).' },
       { title: 'El catálogo sale del DENUE del INEGI', why: 'Es la fuente oficial de negocios: filtramos los 57 municipios de las Altas Montañas por código SCIAN y marcamos MiPyMEs. Las etiquetas de bienestar se proponen por reglas y la app las muestra como "por verificar", sin fingir una precisión que no tienen.' },
       { title: 'Cada sugerencia explica su porqué', why: 'Una recomendación de bienestar sin explicación genera desconfianza. Cada tarjeta dice qué preferencia cumple y de dónde viene el dato.' },
+    ],
+    mivaro: [
+      { title: 'Leer el aviso, no entrar al banco', why: 'Conectarse a un banco suele implicar pedir la contraseña o pasar por un tercero. El teléfono ya recibe el dato en una notificación, así que MiVaro la lee ahí mismo y solo si viene de una app que elegiste.' },
+      { title: 'Nada se registra sin tu aprobación', why: 'El texto de un aviso puede engañar: un retiro, un pase entre cuentas propias o un cobro repetido parecen gastos. La app propone y advierte; la persona registra, edita o ignora.' },
+      { title: 'Kotlin decide y Flutter pinta', why: 'Los avisos llegan con la app cerrada, cuando Flutter no está corriendo. Por eso la detección, la base de datos y la sincronización viven en Kotlin, y las pantallas solo piden datos y mandan acciones.' },
+      { title: 'Primero el teléfono; la hoja es opcional', why: 'Todo se guarda primero en SQLite y las pantallas nunca esperan a la red. Los cambios se quedan en una bandeja de salida con un id único, así que reintentar no duplica movimientos en la hoja de Google.' },
+      { title: 'El dinero en centavos enteros', why: 'Guardar pesos con decimales acumula errores de redondeo. Cada monto es un entero con su moneda, y sumar dos monedas distintas falla de inmediato en lugar de dar un total falso.' },
+      { title: 'Desconfiar del permiso', why: 'Android puede cortar la lectura de avisos aunque el permiso siga dado. La app comprueba la conexión, no solo el permiso; avisa si se cayó, intenta reconectarse y repasa lo que sigue en la barra.' },
     ],
     mdsystems: [
       { title: 'Una base de datos por tienda', why: 'Los datos de cada negocio quedan separados: una consulta mal hecha o un error en una tienda no toca a las demás, y respaldar o dar de baja a un cliente es mover una sola base. La base principal solo guarda quién es cada cliente y a qué base conectarse.' },
@@ -253,6 +308,14 @@ export const decisions: Record<Lang, Partial<Record<ProjectId, Decision[]>>> = {
       { title: 'A hierarchical Bayesian model', why: 'With 137 answers, estimating the stress effect on 8 experience types separately left several noisy effects that had to be discarded. Sharing a common distribution shrinks weak effects instead of losing them. We compared it against popularity with per-person cross-validation (nDCG@3 and log-loss).' },
       { title: 'The catalog comes from INEGI\'s DENUE', why: 'It is the official business registry: we filtered the 57 Altas Montañas municipalities by SCIAN code and flagged micro and small businesses. Wellness labels are proposed by rules and the app shows them as "to be verified", without faking precision.' },
       { title: 'Every suggestion explains itself', why: 'A wellness recommendation without a reason breeds distrust. Each card says which preference it meets and where the data comes from.' },
+    ],
+    mivaro: [
+      { title: 'Read the alert, not the bank', why: 'Connecting to a bank usually means asking for a password or going through a third party. The phone already gets the data in a notification, so MiVaro reads it right there, and only if it comes from an app you picked.' },
+      { title: 'Nothing is saved without your approval', why: 'The text of an alert can mislead: a withdrawal, a transfer between your own accounts or a repeated charge all look like expenses. The app suggests and warns; the person approves, edits or ignores.' },
+      { title: 'Kotlin decides, Flutter draws', why: 'Alerts arrive with the app closed, when Flutter is not running. That is why detection, the database and syncing live in Kotlin, while the screens only ask for data and send actions.' },
+      { title: 'The phone comes first; the sheet is optional', why: 'Everything is saved to SQLite first and screens never wait for the network. Changes sit in an outbox with a unique id, so retrying does not duplicate transactions in the Google Sheet.' },
+      { title: 'Money in whole cents', why: 'Storing money as decimals builds up rounding errors. Every amount is an integer with its currency, and adding two different currencies fails right away instead of giving a false total.' },
+      { title: 'Do not trust the permission', why: 'Android can cut off notification access even while the permission is still granted. The app checks the connection, not just the permission; it warns you if it dropped, tries to reconnect and goes over what is still in the tray.' },
     ],
     mdsystems: [
       { title: 'One database per store', why: 'Each business keeps its data apart: a bad query or a bug in one store does not touch the others, and backing up or removing a customer means moving a single database. The main database only stores who each customer is and which database to connect to.' },
@@ -298,6 +361,12 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Desplegué 6 servicios con Docker y Nginx en un VPS, con CI/CD en GitHub Actions.',
       'El proyecto fue acreditado a ExpoCiencias Nacional 2025.',
     ],
+    mivaro: [
+      'Diseñé la app completa: marca, modo claro y oscuro, gestos y pantallas en Flutter.',
+      'Programé en Kotlin el detector que lee los avisos con la app cerrada y propone monto, comercio y categoría.',
+      'Construí una base local con SQLite y SQLDelight, con sincronización opcional a una hoja de Google.',
+      'Publiqué versiones instalables: GitHub Actions corre las pruebas, compila y firma, y la app avisa cuando hay una nueva.',
+    ],
     mdsystems: [
       'Corregí el inicio de sesión de usuarios con varias tiendas: la sesión mezclaba la base principal con la del cliente y el sistema se atoraba al elegir sucursal.',
       'Automaticé el alta completa: registro con validación en vivo (AJAX), aceptación de términos, creación de la base y pago con Mercado Pago (planes básico y premium, mensual o anual).',
@@ -327,6 +396,12 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Collaborated on the hybrid recommendation engine (Python/FastAPI): collaborative filtering, TF-IDF and ML.',
       'Deployed 6 services with Docker and Nginx on a VPS, with CI/CD on GitHub Actions.',
       'The project was accredited to National ExpoCiencias 2025.',
+    ],
+    mivaro: [
+      'Designed the whole app: brand, light and dark modes, gestures and screens in Flutter.',
+      'Wrote the Kotlin detector that reads alerts with the app closed and suggests amount, merchant and category.',
+      'Built a local SQLite and SQLDelight database with optional syncing to a Google Sheet.',
+      'Shipped installable releases: GitHub Actions runs the tests, builds and signs, and the app tells you when there is a new one.',
     ],
     mdsystems: [
       'Fixed sign-in for users with several stores: the session mixed the main database with the customer one and the system got stuck choosing a branch.',

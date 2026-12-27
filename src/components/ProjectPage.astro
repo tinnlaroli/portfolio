@@ -70,9 +70,19 @@ const schema = {
         <div><dt>{u.year}</dt><dd>{project.year}</dd></div>
       </dl>
       <div class="project-page-actions anim-in" style="--i:5">
+        {project.download && (
+          <a class="button button-primary" href={project.download.href} target="_blank" rel="noopener">
+            {project.download.label}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
+          </a>
+        )}
         {project.link && (
-          <a class="button button-primary" href={project.link.href} target="_blank" rel="noopener">
+          <a class:list={['button', project.download ? 'button-ghost' : 'button-primary']} href={project.link.href} target="_blank" rel="noopener">
             {u.repo}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
+          </a>
+        )}
+        {project.docs && (
+          <a class="button button-ghost" href={project.docs.href} target="_blank" rel="noopener">
+            {project.docs.label}<Icon name="arrow-up-right" size={18} /><span class="visually-hidden">{t.a11y.newTab}</span>
           </a>
         )}
         {project.award && <p class="project-award">{project.award}</p>}
