@@ -35,7 +35,7 @@ export const blogPaths: Record<Lang, string> = { es: '/blog/', en: '/en/blog/' }
 export const paths: Record<Lang, string> = { es: '/', en: '/en/' };
 export const locales: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
 
-export type ProjectId = 'welltur' | 'smartur' | 'mdsystems' | 'kalev';
+export type ProjectId = 'welltur' | 'smartur' | 'mivaro' | 'mdsystems' | 'kalev';
 
 export interface Project {
   id: ProjectId;
@@ -50,6 +50,8 @@ export interface Project {
   stats?: { value: string; count?: number; decimals?: number; label: string }[];
   tags: string[];
   link?: { href: string; label: string };
+  download?: { href: string; label: string };
+  docs?: { href: string; label: string };
   award?: string;
 }
 
@@ -161,6 +163,27 @@ export const content = {
           tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Flutter'],
           link: { href: 'https://github.com/tinnlaroli/SMARTUR', label: 'Ver repositorio en GitHub' },
           award: 'Acreditado a ExpoCiencias Nacional 2025',
+        },
+        {
+          id: 'mivaro',
+          name: 'MiVaro',
+          year: '2026',
+          category: 'Finanzas personales',
+          label: 'Código abierto',
+          lead: 'Tu banco te avisa. MiVaro lo anota, si tú dices que sí.',
+          description:
+            'MiVaro es una app de Android que convierte la notificación de tu banco en un gasto registrado, sin pedirte la contraseña del banco ni crear una cuenta. Lee el aviso dentro del teléfono, saca el monto y el comercio, propone una categoría y espera tu decisión. Nada se registra sin que lo apruebes. También junta tus tarjetas, tu efectivo y tus inversiones, te dice en qué se fue el mes y, si quieres, copia todo a tu propia hoja de Google. La idea viene de un proyecto anterior para mi familia y de unas cuentas llevadas en una hoja de cálculo. Es gratuita, de código abierto y cualquiera puede instalarla. Sigue en desarrollo: la detección con avisos reales de cada banco todavía está a prueba.',
+          role: 'Diseño y desarrollo',
+          team: 'Proyecto personal',
+          stats: [
+            { value: '147', count: 147, label: 'pruebas automáticas' },
+            { value: '0', label: 'servidores, anuncios o cuentas de usuario' },
+            { value: '99', count: 99, label: 'iconos para tus categorías' },
+          ],
+          tags: ['Flutter', 'Kotlin', 'Android', 'SQLite', 'Google Apps Script', 'GitHub Actions'],
+          link: { href: 'https://github.com/tinnlaroli/mivaro', label: 'Ver el código en GitHub' },
+          download: { href: 'https://github.com/tinnlaroli/mivaro/releases/latest', label: 'Descargar para Android' },
+          docs: { href: 'https://github.com/tinnlaroli/mivaro/tree/main/docs/tecnica', label: 'Documentación técnica' },
         },
         {
           id: 'mdsystems',
@@ -423,6 +446,27 @@ export const content = {
           tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Flutter'],
           link: { href: 'https://github.com/tinnlaroli/SMARTUR', label: 'View the GitHub repository' },
           award: 'Accredited to National ExpoCiencias 2025',
+        },
+        {
+          id: 'mivaro',
+          name: 'MiVaro',
+          year: '2026',
+          category: 'Personal finance',
+          label: 'Open source',
+          lead: 'Your bank notifies you. MiVaro writes it down, if you say yes.',
+          description:
+            'MiVaro is an Android app that turns your bank’s notification into a logged expense, without asking for your bank password or creating an account. It reads the notification on the phone, pulls out the amount and the merchant, suggests a category and waits for your call. Nothing is saved until you approve it. It also gathers your cards, cash and investments, shows where the month went and, if you want, copies everything to your own Google Sheet. The idea comes from an earlier project for my family and from accounts kept in a spreadsheet. It is free, open source and anyone can install it. It is still in development: detection with real notifications from each bank is still being tested.',
+          role: 'Design and development',
+          team: 'Personal project',
+          stats: [
+            { value: '147', count: 147, label: 'automated tests' },
+            { value: '0', label: 'servers, ads or user accounts' },
+            { value: '99', count: 99, label: 'icons for your categories' },
+          ],
+          tags: ['Flutter', 'Kotlin', 'Android', 'SQLite', 'Google Apps Script', 'GitHub Actions'],
+          link: { href: 'https://github.com/tinnlaroli/mivaro', label: 'View the code on GitHub' },
+          download: { href: 'https://github.com/tinnlaroli/mivaro/releases/latest', label: 'Download for Android' },
+          docs: { href: 'https://github.com/tinnlaroli/mivaro/tree/main/docs/tecnica', label: 'Technical docs (Spanish)' },
         },
         {
           id: 'mdsystems',

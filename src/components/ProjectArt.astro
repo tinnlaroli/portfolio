@@ -4,6 +4,8 @@ import wellturLogo from '../assets/images/welltur-logo.png';
 import smarturLogo from '../assets/images/smartur-logo.png';
 import kalevGame from '../assets/images/kalev-game.png';
 import kalevLogo from '../assets/images/kalev-logo.png';
+import mivaroInicio from '../assets/images/mivaro-inicio.png';
+import mivaroLogo from '../assets/brand/mivaro.svg?raw';
 import type { Lang, ProjectId } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -12,7 +14,7 @@ const { id, lang, index, label } = Astro.props;
 const a = ui[lang].projectArt;
 const fmt = (n: number) => n.toLocaleString('en-US');
 const services = ['smartur-api', 'smartur-plataforma', 'smartur-modelo', 'smartur-landing', 'smartur-movil', 'postgres'];
-const files = { welltur: a.welltur.file, smartur: a.smartur.file, mdsystems: a.mdsystems.file, kalev: a.kalev.file };
+const files = { welltur: a.welltur.file, smartur: a.smartur.file, mivaro: a.mivaro.file, mdsystems: a.mdsystems.file, kalev: a.kalev.file };
 ---
 <div class:list={['window', `window-${id}`]}>
   <div class="window-bar" aria-hidden="true">
@@ -60,6 +62,26 @@ const files = { welltur: a.welltur.file, smartur: a.smartur.file, mdsystems: a.m
             <li style={`--i:${i}`}><span class="st-name">{name}</span><span class="st-status">● {a.smartur.running}</span></li>
           ))}
         </ul>
+      </div>
+    )}
+
+    {id === 'mivaro' && (
+      <div class="mv">
+        <div class="mv-flow">
+          <div class="mv-item" style="--i:0">
+            <span class="mv-step">{a.mivaro.steps[0]}</span>
+            <div class="mv-alert" lang="es"><i></i><span><strong>Tu banco</strong>Compra por $85.00 en Didi</span></div>
+          </div>
+          <div class="mv-item" style="--i:1">
+            <span class="mv-step">{a.mivaro.steps[1]}</span>
+            <div class="mv-ticket" lang="es"><span class="mv-logo" aria-hidden="true" set:html={mivaroLogo} /><span><strong>$85 · Didi</strong>Transporte y viajes</span></div>
+          </div>
+          <div class="mv-item" style="--i:2">
+            <span class="mv-step">{a.mivaro.steps[2]}</span>
+            <div class="mv-actions" lang="es"><b>Registrar</b><span>Editar</span><span>Ignorar</span></div>
+          </div>
+        </div>
+        <Picture src={mivaroInicio} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="190px" class="mv-phone" loading="lazy" />
       </div>
     )}
 
