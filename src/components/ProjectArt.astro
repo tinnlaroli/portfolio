@@ -6,6 +6,8 @@ import kalevGame from '../assets/images/kalev-game.png';
 import kalevLogo from '../assets/images/kalev-logo.png';
 import mivaroInicio from '../assets/images/mivaro-inicio.png';
 import mivaroLogo from '../assets/brand/mivaro.svg?raw';
+import cotarAntes from '../assets/images/cotar-antes.jpg';
+import cotarDespues from '../assets/images/cotar-despues.jpg';
 import type { Lang, ProjectId } from '../i18n/content';
 import { ui } from '../i18n/ui';
 
@@ -14,7 +16,7 @@ const { id, lang, index, label } = Astro.props;
 const a = ui[lang].projectArt;
 const fmt = (n: number) => n.toLocaleString('en-US');
 const services = ['smartur-api', 'smartur-plataforma', 'smartur-modelo', 'smartur-landing', 'smartur-movil', 'postgres'];
-const files = { welltur: a.welltur.file, smartur: a.smartur.file, mivaro: a.mivaro.file, mdsystems: a.mdsystems.file, kalev: a.kalev.file };
+const files = { welltur: a.welltur.file, smartur: a.smartur.file, mivaro: a.mivaro.file, cotar: a.cotar.file, mdsystems: a.mdsystems.file, kalev: a.kalev.file };
 ---
 <div class:list={['window', `window-${id}`]}>
   <div class="window-bar" aria-hidden="true">
@@ -82,6 +84,19 @@ const files = { welltur: a.welltur.file, smartur: a.smartur.file, mivaro: a.miva
           </div>
         </div>
         <Picture src={mivaroInicio} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="190px" class="mv-phone" loading="lazy" />
+      </div>
+    )}
+
+    {id === 'cotar' && (
+      <div class="ct">
+        <Picture src={cotarDespues} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 600px" loading="lazy" />
+        <div class="ct-before">
+          <Picture src={cotarAntes} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 600px" loading="lazy" />
+        </div>
+        <span class="ct-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6" /></svg></span>
+        <span class="ct-tag ct-tag-before">{a.cotar.before}</span>
+        <span class="ct-tag ct-tag-after">{a.cotar.after}</span>
+        <span class="ct-saved"><b>✓</b> {a.cotar.saved}</span>
       </div>
     )}
 

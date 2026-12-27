@@ -35,7 +35,7 @@ export const blogPaths: Record<Lang, string> = { es: '/blog/', en: '/en/blog/' }
 export const paths: Record<Lang, string> = { es: '/', en: '/en/' };
 export const locales: Record<Lang, string> = { es: 'es-MX', en: 'en-US' };
 
-export type ProjectId = 'welltur' | 'smartur' | 'mivaro' | 'mdsystems' | 'kalev';
+export type ProjectId = 'welltur' | 'smartur' | 'mivaro' | 'cotar' | 'mdsystems' | 'kalev';
 
 export interface Project {
   id: ProjectId;
@@ -184,6 +184,26 @@ export const content = {
           link: { href: 'https://github.com/tinnlaroli/mivaro', label: 'Ver el código en GitHub' },
           download: { href: 'https://github.com/tinnlaroli/mivaro/releases/latest', label: 'Descargar para Android' },
           docs: { href: 'https://github.com/tinnlaroli/mivaro/tree/main/docs/tecnica', label: 'Documentación técnica' },
+        },
+        {
+          id: 'cotar',
+          name: 'Cotar',
+          year: '2026',
+          category: 'Fotos de obra',
+          label: 'App web',
+          lead: 'Qué había antes, qué se hizo y cómo quedó.',
+          description:
+            'Cotar es una app web que guarda las fotos de una remodelación por etapas y las compara con un deslizador. Las fotos de una obra suelen acabar revueltas entre el carrete y los chats; aquí cada una queda en su etapa, con su momento y su fecha. La palomita de guardada aparece solo cuando el servidor comprobó que el archivo llegó a la nube. También lleva las compras de materiales, descarga la obra completa en un ZIP y crea enlaces de solo lectura que se pueden apagar. Se instala en el teléfono como app y tiene una guía de tres pasos, pensada para alguien de 60 años. Está en línea, pero el registro sigue cerrado: falta probarla a fondo en teléfonos reales.',
+          role: 'Diseño y desarrollo',
+          team: 'Proyecto personal',
+          stats: [
+            { value: '50', count: 50, label: 'pruebas automáticas' },
+            { value: '30', count: 30, label: 'días para recuperar lo borrado' },
+            { value: '0', label: 'contraseñas: se entra con un código' },
+          ],
+          tags: ['React', 'TypeScript', 'Fastify', 'PostgreSQL', 'Cloudinary', 'Tailwind CSS', 'PWA'],
+          link: { href: 'https://github.com/tinnlaroli/cotar', label: 'Ver el código en GitHub' },
+          docs: { href: 'https://github.com/tinnlaroli/cotar/blob/main/docs/02-arquitectura-y-api.md', label: 'Arquitectura y API' },
         },
         {
           id: 'mdsystems',
@@ -467,6 +487,26 @@ export const content = {
           link: { href: 'https://github.com/tinnlaroli/mivaro', label: 'View the code on GitHub' },
           download: { href: 'https://github.com/tinnlaroli/mivaro/releases/latest', label: 'Download for Android' },
           docs: { href: 'https://github.com/tinnlaroli/mivaro/tree/main/docs/tecnica', label: 'Technical docs (Spanish)' },
+        },
+        {
+          id: 'cotar',
+          name: 'Cotar',
+          year: '2026',
+          category: 'Building-work photos',
+          label: 'Web app',
+          lead: 'What was there, what was done and how it turned out.',
+          description:
+            'Cotar is a web app that keeps the photos of a renovation by stage and compares them with a slider. Photos of building work usually end up scattered between the camera roll and chats; here each one sits in its stage, with its moment and its date. The saved checkmark appears only once the server has verified that the file reached the cloud. It also tracks material purchases, downloads the whole project as a ZIP and creates read-only links you can switch off. It installs on the phone like an app and has a three-step guide, designed for someone aged 60. It is live, but sign-up is still closed: it needs thorough testing on real phones.',
+          role: 'Design and development',
+          team: 'Personal project',
+          stats: [
+            { value: '50', count: 50, label: 'automated tests' },
+            { value: '30', count: 30, label: 'days to recover deleted items' },
+            { value: '0', label: 'passwords: you sign in with a code' },
+          ],
+          tags: ['React', 'TypeScript', 'Fastify', 'PostgreSQL', 'Cloudinary', 'Tailwind CSS', 'PWA'],
+          link: { href: 'https://github.com/tinnlaroli/cotar', label: 'View the code on GitHub' },
+          docs: { href: 'https://github.com/tinnlaroli/cotar/blob/main/docs/02-arquitectura-y-api.md', label: 'Architecture and API (Spanish)' },
         },
         {
           id: 'mdsystems',

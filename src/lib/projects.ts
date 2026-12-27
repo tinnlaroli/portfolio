@@ -28,12 +28,17 @@ import mivaroCartera from '../assets/images/mivaro-cartera.png';
 import mivaroMes from '../assets/images/mivaro-mes.png';
 import mivaroPropia from '../assets/images/mivaro-propia.png';
 import mivaroContexto from '../assets/images/mivaro-contexto.png';
+import cotarRecorrido from '../assets/images/cotar-recorrido.png';
+import cotarRespaldo from '../assets/images/cotar-respaldo.png';
+import cotarCompartir from '../assets/images/cotar-compartir.png';
+import cotarSencilla from '../assets/images/cotar-sencilla.png';
+import cotarVerificacion from '../assets/images/cotar-verificacion.png';
 import { content, type Lang, type ProjectId } from '../i18n/content';
 
 /** Rutas de las páginas de proyecto por idioma. */
 export const projectPaths: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 export const projectUrl = (lang: Lang, id: ProjectId) => `${projectPaths[lang]}${id}/`;
-export const projectIds: ProjectId[] = ['welltur', 'smartur', 'mivaro', 'mdsystems', 'kalev'];
+export const projectIds: ProjectId[] = ['welltur', 'smartur', 'mivaro', 'cotar', 'mdsystems', 'kalev'];
 
 type Shot = { src: ImageMetadata; caption: Record<Lang, string>; alt: Record<Lang, string>; fit?: 'contain'; invert?: boolean };
 
@@ -164,6 +169,39 @@ export const gallery: Record<ProjectId, Shot[]> = {
       alt: { es: 'Diagrama de contexto: los bancos envían notificaciones a MiVaro, que se conecta con la hoja de Google opcional, CoinGecko, DataBursatil y GitHub Releases', en: 'Context diagram: banks send notifications to MiVaro, which connects to the optional Google Sheet, CoinGecko, DataBursatil and GitHub Releases' },
     },
   ],
+  cotar: [
+    {
+      src: cotarRecorrido,
+      fit: 'contain',
+      caption: { es: 'Tus obras, una etapa, el comparador y lo que ve un invitado', en: 'Your projects, one stage, the comparison and what a guest sees' },
+      alt: { es: 'Cuatro pantallas de Cotar: inicio, etapa Fachada, comparador de antes y después, y vista pública', en: 'Four Cotar screens: home, the Facade stage, the before and after comparison, and the public view' },
+    },
+    {
+      src: cotarRespaldo,
+      fit: 'contain',
+      caption: { es: 'De elegir la foto al ✓: la fecha dice de dónde salió', en: 'From picking the photo to the checkmark: the date says where it came from' },
+      alt: { es: 'Pantallas para agregar una foto, el aviso de foto guardada y el visor con la fecha de la cámara', en: 'Screens for adding a photo, the saved notice and the viewer with the camera date' },
+    },
+    {
+      src: cotarCompartir,
+      fit: 'contain',
+      caption: { es: 'Compartir avisa qué se verá y qué queda oculto', en: 'Sharing tells you what will be visible and what stays hidden' },
+      alt: { es: 'Pantallas de la obra, el panel para compartir y el enlace visto por un invitado', en: 'Project screen, share panel and the link as a guest sees it' },
+    },
+    {
+      src: cotarSencilla,
+      fit: 'contain',
+      caption: { es: 'Una pregunta por pantalla y ayuda con pasos', en: 'One question per screen, and step-by-step help' },
+      alt: { es: 'Primer paso de la guía inicial y panel de ayuda ilustrada', en: 'First step of the initial guide and the illustrated help panel' },
+    },
+    {
+      src: cotarVerificacion,
+      fit: 'contain',
+      invert: true,
+      caption: { es: 'El camino de una foto hasta que se puede dar por guardada', en: 'A photo’s path until it can be called saved' },
+      alt: { es: 'Diagrama de secuencia: el teléfono pide firma a la API, sube a Cloudinary, y la API comprueba el archivo antes de mostrar el visto bueno', en: 'Sequence diagram: the phone gets a signature from the API, uploads to Cloudinary, and the API verifies the file before showing the checkmark' },
+    },
+  ],
   mdsystems: [
     {
       src: mdsPrueba,
@@ -243,6 +281,15 @@ export const demos: Partial<Record<ProjectId, Demo>> = {
       en: 'The app’s real screens, version 0.3.7, with made-up data. It approves a detected expense, adds another by hand, swipes one away, goes through cards and investments, and ends on where the month went. Detection is simulated: there is no bank connected here.',
     },
   },
+  cotar: {
+    video: '/media/cotar-demo.mp4',
+    poster: '/media/cotar-demo.jpg',
+    title: { es: 'De la foto suelta a la obra ordenada', en: 'From a loose photo to an organized project' },
+    caption: {
+      es: 'Las pantallas reales de la app con una obra inventada; las fotos son ilustraciones. Agrega la foto final, espera a que se compruebe, compara el antes y el después, y comparte la obra con un enlace. Se grabó en local, con una nube simulada, y va un poco acelerado.',
+      en: 'The app’s real screens with a made-up project; the photos are illustrations. It adds the final photo, waits for it to be verified, compares before and after, and shares the project with a link. Recorded locally with a simulated cloud, and slightly sped up.',
+    },
+  },
   welltur: {
     video: '/media/welltur-demo.mp4',
     poster: '/media/welltur-demo.jpg',
@@ -273,6 +320,14 @@ export const decisions: Record<Lang, Partial<Record<ProjectId, Decision[]>>> = {
       { title: 'Primero el teléfono; la hoja es opcional', why: 'Todo se guarda primero en SQLite y las pantallas nunca esperan a la red. Los cambios se quedan en una bandeja de salida con un id único, así que reintentar no duplica movimientos en la hoja de Google.' },
       { title: 'El dinero en centavos enteros', why: 'Guardar pesos con decimales acumula errores de redondeo. Cada monto es un entero con su moneda, y sumar dos monedas distintas falla de inmediato en lugar de dar un total falso.' },
       { title: 'Desconfiar del permiso', why: 'Android puede cortar la lectura de avisos aunque el permiso siga dado. La app comprueba la conexión, no solo el permiso; avisa si se cayó, intenta reconectarse y repasa lo que sigue en la barra.' },
+    ],
+    cotar: [
+      { title: 'El ✓ sale hasta comprobarlo', why: 'Quien ve "guardada" puede borrar la foto de su teléfono. Por eso el teléfono sube el archivo directo a la nube, pero es la API quien pregunta si existe y si su formato y tamaño coinciden. Hasta entonces dice "Comprobando que llegó bien".' },
+      { title: 'Reintentar no duplica', why: 'En una obra la señal se corta. Cada foto conserva su intento: al reintentar, primero se pregunta si ya había llegado, y confirmar dos veces devuelve la misma foto.' },
+      { title: 'El aislamiento vive en la base', why: 'Cada consulta corre con la identidad de la persona y PostgreSQL filtra las filas (Row-Level Security). Si la API tuviera un error, la base seguiría negando las obras ajenas.' },
+      { title: 'El enlace público no puede leer tablas', why: 'Usa un rol aparte que solo ejecuta funciones hechas para compartir. No entrega notas, compras, ubicación ni fotos privadas, y al apagarlo deja de responder.' },
+      { title: 'El original no se expone', why: 'Una foto puede traer las coordenadas de una casa. Las vistas salen sin metadatos y con una firma que cubre su tamaño, así que cambiar la dirección no lleva al original.' },
+      { title: 'Un código, no un enlace mágico', why: 'En iPhone, el enlace del correo abre Safari y la sesión no llega a la app instalada. Un código de seis dígitos funciona igual en todos lados y no deja contraseñas que guardar.' },
     ],
     mdsystems: [
       { title: 'Una base de datos por tienda', why: 'Los datos de cada negocio quedan separados: una consulta mal hecha o un error en una tienda no toca a las demás, y respaldar o dar de baja a un cliente es mover una sola base. La base principal solo guarda quién es cada cliente y a qué base conectarse.' },
@@ -316,6 +371,14 @@ export const decisions: Record<Lang, Partial<Record<ProjectId, Decision[]>>> = {
       { title: 'The phone comes first; the sheet is optional', why: 'Everything is saved to SQLite first and screens never wait for the network. Changes sit in an outbox with a unique id, so retrying does not duplicate transactions in the Google Sheet.' },
       { title: 'Money in whole cents', why: 'Storing money as decimals builds up rounding errors. Every amount is an integer with its currency, and adding two different currencies fails right away instead of giving a false total.' },
       { title: 'Do not trust the permission', why: 'Android can cut off notification access even while the permission is still granted. The app checks the connection, not just the permission; it warns you if it dropped, tries to reconnect and goes over what is still in the tray.' },
+    ],
+    cotar: [
+      { title: 'The checkmark waits for proof', why: 'Someone who sees "saved" may delete the photo from their phone. So the phone uploads straight to the cloud, but the API is the one that asks whether the file exists and its format and size match. Until then it says it is still checking.' },
+      { title: 'Retrying does not duplicate', why: 'Signal drops on a building site. Each photo keeps its attempt: a retry first asks whether it had already arrived, and confirming twice returns the same photo.' },
+      { title: 'Isolation lives in the database', why: 'Every query runs as the signed-in person and PostgreSQL filters the rows (Row-Level Security). If the API had a bug, the database would still refuse other people’s projects.' },
+      { title: 'The public link cannot read tables', why: 'It uses a separate role that can only run functions made for sharing. It never returns notes, purchases, location or private photos, and it stops responding once switched off.' },
+      { title: 'The original is not exposed', why: 'A photo can carry the coordinates of a home. Views come without metadata and with a signature that covers their size, so editing the address does not lead to the original.' },
+      { title: 'A code, not a magic link', why: 'On iPhone, the link in the email opens Safari and the session never reaches the installed app. A six-digit code works the same everywhere and leaves no passwords to store.' },
     ],
     mdsystems: [
       { title: 'One database per store', why: 'Each business keeps its data apart: a bad query or a bug in one store does not touch the others, and backing up or removing a customer means moving a single database. The main database only stores who each customer is and which database to connect to.' },
@@ -367,6 +430,13 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Construí una base local con SQLite y SQLDelight, con sincronización opcional a una hoja de Google.',
       'Publiqué versiones instalables: GitHub Actions corre las pruebas, compila y firma, y la app avisa cuando hay una nueva.',
     ],
+    cotar: [
+      'Diseñé la app completa: marca, pantallas, animaciones y una guía para la primera vez.',
+      'Construí la API con Fastify y Zod, con los mismos esquemas en el servidor y en la web.',
+      'Protegí los datos con tres roles de PostgreSQL y reglas por fila, con pruebas que intentan leer obras ajenas.',
+      'Ensayé la recuperación: base vacía y un original borrado de la nube, restaurado idéntico desde la segunda copia.',
+      'La publiqué en Render y Neon: solo se despliega si pasan las pruebas en GitHub Actions.',
+    ],
     mdsystems: [
       'Corregí el inicio de sesión de usuarios con varias tiendas: la sesión mezclaba la base principal con la del cliente y el sistema se atoraba al elegir sucursal.',
       'Automaticé el alta completa: registro con validación en vivo (AJAX), aceptación de términos, creación de la base y pago con Mercado Pago (planes básico y premium, mensual o anual).',
@@ -402,6 +472,13 @@ export const highlights: Record<Lang, Record<ProjectId, string[]>> = {
       'Wrote the Kotlin detector that reads alerts with the app closed and suggests amount, merchant and category.',
       'Built a local SQLite and SQLDelight database with optional syncing to a Google Sheet.',
       'Shipped installable releases: GitHub Actions runs the tests, builds and signs, and the app tells you when there is a new one.',
+    ],
+    cotar: [
+      'Designed the whole app: brand, screens, animations and a first-time guide.',
+      'Built the API with Fastify and Zod, sharing the same schemas between server and web.',
+      'Protected the data with three PostgreSQL roles and row-level rules, with tests that try to read other people’s projects.',
+      'Rehearsed recovery: an empty database and an original deleted from the cloud, restored identically from the second copy.',
+      'Shipped it on Render and Neon: it only deploys if the tests pass on GitHub Actions.',
     ],
     mdsystems: [
       'Fixed sign-in for users with several stores: the session mixed the main database with the customer one and the system got stuck choosing a branch.',
